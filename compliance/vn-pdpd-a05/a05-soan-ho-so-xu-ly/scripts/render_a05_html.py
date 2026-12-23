@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Render official A4 HTML dossiers (Nghị định 30/2020/NĐ-CP) from a05-profile.json
-for both dpia-generator (Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý xử lý
-DLCN, Mẫu 03a) and dtia-cross-border (Mẫu 01a, Mẫu 09, Phụ lục DPA).
+for both a05-soan-ho-so-xu-ly (Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý xử lý
+DLCN, Mẫu 03a) and a05-chuyen-du-lieu-nuoc-ngoai (Mẫu 01a, Mẫu 09, Phụ lục DPA).
 
 Pure Python 3 standard library. Does not require any third-party packages.
 """
@@ -668,7 +668,7 @@ def resolve_template_files(
     profile: dict[str, Any],
 ) -> list[Path]:
     dpia_templates_dir = script_path.parent.parent / "templates"
-    dtia_templates_dir = script_path.parent.parent.parent / "dtia-cross-border" / "templates"
+    dtia_templates_dir = script_path.parent.parent.parent / "a05-chuyen-du-lieu-nuoc-ngoai" / "templates"
 
     trigger_type = str((profile.get("processing") or {}).get("updateTriggerType") or "initial")
     dpia_files = [

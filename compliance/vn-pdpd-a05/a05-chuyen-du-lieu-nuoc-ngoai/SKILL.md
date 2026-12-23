@@ -1,5 +1,5 @@
 ---
-name: dtia-cross-border
+name: a05-chuyen-du-lieu-nuoc-ngoai
 description: >-
   Khám phá toàn bộ kho mã nguồn, cấu hình, hạ tầng và hỏi xác nhận doanh nghiệp về
   các dịch vụ Cloud, SaaS, API, AI, Push, Email, Analytics đặt máy chủ ở nước ngoài
@@ -11,7 +11,7 @@ description: >-
   chuẩn A4 Nghị định 30/2020 gồm Mẫu số 01a, Mẫu số 09 (Phần A & B) và Phụ lục DPA.
 ---
 
-# DTIA Cross-Border — Khám phá Cloud/SaaS & Soạn Hồ sơ Chuyển DLCN Xuyên biên giới (Bước 3/4 Hồ sơ A05)
+# A05 Chuyển Dữ liệu Nước ngoài (DTIA) — Quét Cloud/SaaS, Mẫu 01a, Mẫu 09 & DPA (Bước 3/4)
 
 ## Tệp tham chiếu, biểu mẫu & công cụ đi kèm
 - **[`references/huong-dan-dtia-mau09.md`](./references/huong-dan-dtia-mau09.md)** — Phân tích 03 tình huống cấu thành chuyển DLCN xuyên biên giới, 04 trường hợp **miễn trừ bắt buộc** theo Khoản 6 Điều 20 Luật 91/2025/QH15, bảng tham chiếu Cloud/SaaS/AI phổ biến và hướng dẫn điền `Mẫu số 01a` + `Mẫu số 09`. **Đọc trước khi rà soát.**
@@ -46,15 +46,15 @@ Trước khi quyết định doanh nghiệp có phải nộp DTIA hay không, **
 Với mỗi bên nhận thuộc diện bắt buộc lập DTIA, điền đầy đủ thông tin đã xác nhận: tên pháp nhân, quốc gia, địa chỉ trụ sở, quan hệ pháp lý, dịch vụ & region, mục đích chuyển, danh mục DLCN chuyển đi, số lượng chủ thể ước tính, phương thức truyền mã hóa, thời hạn lưu trữ tại bên nhận, tham chiếu Hợp đồng/DPA, biện pháp bảo vệ, đánh giá rủi ro và **ý kiến thẩm định của DPO**.
 
 ### Bước 5 — Xuất biểu mẫu HTML chuẩn A4 (Nghị định 30/2020/NĐ-CP)
-Dùng script render chung từ `dpia-generator`:
+Dùng script render chung từ `a05-soan-ho-so-xu-ly`:
 ```bash
-python3 <dpia-generator-dir>/scripts/render_a05_html.py --profile a05-profile.json --out ./ho-so-a05 --suite dtia
+python3 <a05-soan-ho-so-xu-ly-dir>/scripts/render_a05_html.py --profile a05-profile.json --out ./ho-so-a05 --suite dtia
 ```
 
-### Bước 6 — Chuyển bước Kiểm tra chéo (`a05-checklist-reviewer`)
+### Bước 6 — Chuyển bước Kiểm tra chéo (`a05-kiem-tra-ho-so`)
 - Kiểm tra hạn nộp **60 ngày** kể từ ngày đầu tiên chuyển DLCN xuyên biên giới.
 - Trường hợp chủ thể nộp là **cá nhân**, đổi `Mẫu số 01a` sang `Mẫu số 01b` theo Phụ lục NĐ 356/2025/NĐ-CP.
-- Chạy `a05-checklist-reviewer` để thẩm định nhất quán chéo giữa DPIA, DTIA, DPO và Phụ lục DPA trước khi ký số nộp Cục A05.
+- Chạy `a05-kiem-tra-ho-so` để thẩm định nhất quán chéo giữa DPIA, DTIA, DPO và Phụ lục DPA trước khi ký số nộp Cục A05.
 
 ## Quy tắc an toàn & chống lộ bí mật
 - Script quét chỉ đọc tên thư viện, tên miền, tên biến môi trường và **tự động che toàn bộ giá trị secret/token/service-account email**.

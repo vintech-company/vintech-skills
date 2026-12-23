@@ -1,5 +1,5 @@
 ---
-name: a05-checklist-reviewer
+name: a05-kiem-tra-ho-so
 description: >-
   Kiểm tra chéo và thẩm định độc lập toàn bộ bộ Hồ sơ Bảo vệ Dữ liệu Cá nhân
   (DPIA — Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý xử lý DLCN; DTIA — Mẫu 01a,
@@ -10,7 +10,7 @@ description: >-
   giữa các tệp, chống sót placeholder và phát hiện khai khống/biểu mẫu cũ NĐ 13/2023.
 ---
 
-# A05 Checklist Reviewer — Kiểm tra Chéo & Thẩm định Hồ sơ trước khi nộp Cục A05 (Bước 4/4)
+# A05 Kiểm tra Hồ sơ — Thẩm định Chéo trước khi nộp Cục A05 (Bước 4/4)
 
 ## Tệp tham chiếu, biểu mẫu & công cụ đi kèm
 - **[`references/checklist-tham-dinh-a05-qd778.md`](./references/checklist-tham-dinh-a05-qd778.md)** — Bảng kiểm đầy đủ theo Quyết định `778/QĐ-BCA-A05`, bảng mốc thời hạn bắt buộc (`60 ngày`, `10 ngày`, `06 tháng`, `72 giờ`, `15 ngày`, `30 ngày`), danh sách lỗi hay bị Cục A05 yêu cầu bổ sung và hướng dẫn kênh nộp chính thức. **Đọc trước khi thẩm định.**

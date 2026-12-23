@@ -1,5 +1,5 @@
 ---
-name: data-mapping-audit
+name: a05-ra-soat-du-lieu
 description: >-
   Khám phá toàn diện kho mã nguồn, kiến trúc hệ thống, database schema (SQL, JPA,
   Prisma, TypeORM, DTO), frontend forms, mobile app, hạ tầng và quy trình nghiệp vụ
@@ -8,10 +8,10 @@ description: >-
   Bắt buộc đối chiếu bằng chứng trong code và hỏi xác nhận người dùng mọi thông tin
   chưa rõ (chống tuyệt đối ảo giác/suy diễn), xác định DLCN cơ bản (Điều 3) vs nhạy
   cảm (Điều 4), vai trò xử lý, miễn giảm DN nhỏ/khởi nghiệp (Điều 38 Luật 91 & Điều 41
-  NĐ 356), và xuất ROPA + a05-profile.json cho dpia-generator và dtia-cross-border.
+  NĐ 356), và xuất ROPA + a05-profile.json cho a05-soan-ho-so-xu-ly và a05-chuyen-du-lieu-nuoc-ngoai.
 ---
 
-# Data Mapping Audit — Khám phá Hệ thống & Phân loại Dữ liệu Cá nhân (Bước 1/4 Hồ sơ A05)
+# A05 Rà soát Dữ liệu — Khám phá Hệ thống & Phân loại Dữ liệu Cá nhân (Bước 1/4)
 
 ## Tệp tham chiếu & công cụ đi kèm
 - **[`references/phan-loai-dlcn-nd356.md`](./references/phan-loai-dlcn-nd356.md)** — Bảng chuẩn 11 nhóm DLCN cơ bản (Điều 3), 12 nhóm DLCN nhạy cảm (Điều 4), quy tắc dữ liệu trẻ em, ma trận xác định vai trò và điều kiện miễn giảm 5 năm (Điều 38 Luật 91/2025/QH15 & Điều 41 NĐ 356/2025/NĐ-CP). **Đọc trước khi phân loại.**

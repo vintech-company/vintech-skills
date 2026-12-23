@@ -52,4 +52,4 @@ flowchart LR
 - [ ] Bổ sung cơ chế thu thập & lưu vết đồng ý (consent log) cho mọi điểm thu thập DLCN.
 - [ ] Rà soát ẩn bớt trường nhạy cảm (ảnh CCCD, sức khỏe, tài chính) và áp dụng phân quyền tối thiểu.
 - [ ] Ký Quyết định phân công DPO đủ chuẩn (Cao đẳng+, ≥ 2 năm kinh nghiệm, đào tạo chuyên môn).
-- [ ] Chốt danh sách dịch vụ Cloud/SaaS nước ngoài và chuyển sang bước `dtia-cross-border`.
+- [ ] Chốt danh sách dịch vụ Cloud/SaaS nước ngoài và chuyển sang bước `a05-chuyen-du-lieu-nuoc-ngoai`.

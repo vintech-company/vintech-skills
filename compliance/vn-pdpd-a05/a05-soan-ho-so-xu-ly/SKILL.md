@@ -1,5 +1,5 @@
 ---
-name: dpia-generator
+name: a05-soan-ho-so-xu-ly
 description: >-
   Soạn thảo trọn bộ Hồ sơ Đánh giá tác động xử lý dữ liệu cá nhân (DPIA) nộp
   Cục A05 (Bộ Công an) theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (Điều 9, 10,
@@ -12,7 +12,7 @@ description: >-
   Quyết định chỉ định DPO, Bản đồng ý xử lý DLCN đính kèm và Mẫu số 03a cập nhật.
 ---
 
-# DPIA Generator — Soạn Hồ sơ Đánh giá Tác động Xử lý DLCN (Bước 2/4 Hồ sơ A05)
+# A05 Soạn Hồ sơ Xử lý (DPIA) — Mẫu 02a, Mẫu 10, QĐ DPO & Bản đồng ý (Bước 2/4)
 
 ## Tệp tham chiếu, biểu mẫu & công cụ đi kèm
 - **[`references/huong-dan-dpia-mau10.md`](./references/huong-dan-dpia-mau10.md)** — Hướng dẫn đầy đủ cấu trúc `Mẫu số 02a`, `Mẫu số 10` (đủ 12 mục Phần A, Phần B các bên liên quan, Ma trận rủi ro, Bản đồng ý đính kèm), tiêu chuẩn DPO theo NĐ 356/2025, hạn 60 ngày và quy tắc cập nhật `Mẫu số 03a`. **Đọc trước khi soạn nội dung.**
@@ -26,7 +26,7 @@ description: >-
 ## Quy trình thực hiện 05 bước
 
 ### Bước 1 — Nạp `a05-profile.json` & Cổng Xác nhận Chống Ảo Giác
-- Nếu chưa chạy `data-mapping-audit`, **bắt buộc khám phá mã nguồn/hệ thống trước** để nắm chính xác kiến trúc, loại DLCN, luồng dữ liệu, tích hợp đối tác và biện pháp bảo mật thực tế.
+- Nếu chưa chạy `a05-ra-soat-du-lieu`, **bắt buộc khám phá mã nguồn/hệ thống trước** để nắm chính xác kiến trúc, loại DLCN, luồng dữ liệu, tích hợp đối tác và biện pháp bảo mật thực tế.
 - Nếu còn bất kỳ trường nào chưa rõ (thông tin ĐKKD, DPO, số lượng chủ thể dữ liệu, ngày bắt đầu xử lý, danh sách Bên xử lý Phần B, thực trạng MFA/DR/eKYC/pentest), **PHẢI hỏi người dùng xác nhận từng điểm trước khi điền**.
 - **Nguyên tắc trung thực tuyệt đối:** Chỉ ghi vào mục biện pháp đang áp dụng những gì thực sự đã triển khai trên hệ thống. Biện pháp nào chưa làm (VD: chưa có MFA, chưa có site DR riêng, chưa pentest) phải ghi minh bạch vào `processing.notImplementedYetOrPlanned` (*"Kế hoạch tăng cường — không kê khai như đã áp dụng"*).
 - **Kiểm tra miễn giảm (Điều 38 Luật 91 & Điều 41 NĐ 356):** Nếu DN nhỏ/siêu nhỏ/khởi nghiệp và KHÔNG dính 03 tiêu chí loại trừ (không kinh doanh dịch vụ xử lý DLCN, không xử lý DLCN nhạy cảm, < 100.000 chủ thể), báo rõ quyền miễn giảm 5 năm (2026–2030) để người dùng quyết định có tiếp tục lập tự nguyện hay không.
@@ -53,8 +53,8 @@ python3 <skill-dir>/scripts/render_a05_html.py --profile a05-profile.json --out 
 - Đính kèm bản sao **GCN đăng ký doanh nghiệp**, bản sao **Hợp đồng xử lý/hạ tầng/DPA** (nếu có) và ảnh chụp giao diện consent thực tế (khi đã triển khai UI).
 
 ### Bước 5 — Chuyển tiếp rà soát Cross-Border & Kiểm định chéo
-- Nếu hệ thống dùng Cloud/SaaS/API/Push/Email nước ngoài → chạy skill `dtia-cross-border`.
-- Trước khi ký số/nộp Cục A05 → **luôn chạy skill `a05-checklist-reviewer`** để kiểm tra chéo thời hạn 60 ngày, đủ giấy tờ QĐ 778/QĐ-BCA-A05, sự nhất quán địa chỉ/MST/DPO giữa mọi tệp và chống sót placeholder.
+- Nếu hệ thống dùng Cloud/SaaS/API/Push/Email nước ngoài → chạy skill `a05-chuyen-du-lieu-nuoc-ngoai`.
+- Trước khi ký số/nộp Cục A05 → **luôn chạy skill `a05-kiem-tra-ho-so`** để kiểm tra chéo thời hạn 60 ngày, đủ giấy tờ QĐ 778/QĐ-BCA-A05, sự nhất quán địa chỉ/MST/DPO giữa mọi tệp và chống sót placeholder.
 
 ## Quy tắc chống bịa đặt & an toàn hồ sơ
 - Tuyệt đối không bịa số ĐKKD, MST, tên/chứng chỉ DPO, hợp đồng đối tác hay biện pháp bảo mật chưa tồn tại.

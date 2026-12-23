@@ -16,29 +16,29 @@ Bộ 4 kỹ năng chuyên sâu (`SKILL.md` + biểu mẫu HTML chuẩn A4 theo *
 ## Quy trình 04 giai đoạn (4 Skill độc lập, liên kết qua `a05-profile.json`)
 
 ```text
-[1] data-mapping-audit   ──► Quét DB/code/quy trình → ROPA + a05-profile.json
+[1] a05-ra-soat-du-lieu   ──► Quét DB/code/quy trình → ROPA + a05-profile.json
          │
-         ├──► [2] dpia-generator      ──► Mẫu 02a + Mẫu 10 + QĐ phân công DPO + Mẫu 03a
+         ├──► [2] a05-soan-ho-so-xu-ly      ──► Mẫu 02a + Mẫu 10 + QĐ phân công DPO + Mẫu 03a
          │
-         └──► [3] dtia-cross-border   ──► Quét Cloud/SaaS nước ngoài → Mẫu 01a + Mẫu 09 + Phụ lục DPA
+         └──► [3] a05-chuyen-du-lieu-nuoc-ngoai   ──► Quét Cloud/SaaS nước ngoài → Mẫu 01a + Mẫu 09 + Phụ lục DPA
                        │
                        ▼
-              [4] a05-checklist-reviewer ──► Thẩm định chéo QĐ 778/QĐ-BCA-A05, hạn 60/10 ngày & 6 tháng → PASS/FAIL
+              [4] a05-kiem-tra-ho-so ──► Thẩm định chéo QĐ 778/QĐ-BCA-A05, hạn 60/10 ngày & 6 tháng → PASS/FAIL
 ```
 
 | # | Skill | Thư mục | Sản phẩm đầu ra chính |
 |---|---|---|---|
-| 1 | [`data-mapping-audit`](./data-mapping-audit/SKILL.md) | `data-mapping-audit/` | Bảng kiểm kê DLCN (ROPA), phân loại Điều 3/4 NĐ 356, xác định vai trò, đánh giá miễn giảm Điều 41, file `a05-profile.json` |
-| 2 | [`dpia-generator`](./dpia-generator/SKILL.md) | `dpia-generator/` | `Mẫu 02a`, `Mẫu 10` (Phần A đủ 12 mục + Ma trận rủi ro + Phần B), `QĐ chỉ định DPO`, `Bản đồng ý xử lý DLCN`, `Mẫu 03a` (HTML chuẩn A4 NĐ 30/2020) |
-| 3 | [`dtia-cross-border`](./dtia-cross-border/SKILL.md) | `dtia-cross-border/` | Báo cáo quét Cloud/SaaS nước ngoài, lọc miễn trừ K6 Điều 20 Luật 91, `Mẫu 01a`, `Mẫu 09`, `Phụ lục DPA` |
-| 4 | [`a05-checklist-reviewer`](./a05-checklist-reviewer/SKILL.md) | `a05-checklist-reviewer/` | Báo cáo kiểm tra chéo trước nộp A05 (đủ giấy tờ, năng lực DPO, hạn 60 ngày/10 ngày/6 tháng, chống lọt `{{placeholder}}`/CCCD thật) |
+| 1 | [`a05-ra-soat-du-lieu`](./a05-ra-soat-du-lieu/SKILL.md) | `a05-ra-soat-du-lieu/` | Bảng kiểm kê DLCN (ROPA), phân loại Điều 3/4 NĐ 356, xác định vai trò, đánh giá miễn giảm Điều 41, file `a05-profile.json` |
+| 2 | [`a05-soan-ho-so-xu-ly`](./a05-soan-ho-so-xu-ly/SKILL.md) | `a05-soan-ho-so-xu-ly/` | `Mẫu 02a`, `Mẫu 10` (Phần A đủ 12 mục + Ma trận rủi ro + Phần B), `QĐ chỉ định DPO`, `Bản đồng ý xử lý DLCN`, `Mẫu 03a` (HTML chuẩn A4 NĐ 30/2020) |
+| 3 | [`a05-chuyen-du-lieu-nuoc-ngoai`](./a05-chuyen-du-lieu-nuoc-ngoai/SKILL.md) | `a05-chuyen-du-lieu-nuoc-ngoai/` | Báo cáo quét Cloud/SaaS nước ngoài, lọc miễn trừ K6 Điều 20 Luật 91, `Mẫu 01a`, `Mẫu 09`, `Phụ lục DPA` |
+| 4 | [`a05-kiem-tra-ho-so`](./a05-kiem-tra-ho-so/SKILL.md) | `a05-kiem-tra-ho-so/` | Báo cáo kiểm tra chéo trước nộp A05 (đủ giấy tờ, năng lực DPO, hạn 60 ngày/10 ngày/6 tháng, chống lọt `{{placeholder}}`/CCCD thật) |
 
 ## Cài đặt nhanh
 ```bash
-npx -y skills add vintech-company/vschool-skills --skill data-mapping-audit --full-depth -g
-npx -y skills add vintech-company/vschool-skills --skill dpia-generator --full-depth -g
-npx -y skills add vintech-company/vschool-skills --skill dtia-cross-border --full-depth -g
-npx -y skills add vintech-company/vschool-skills --skill a05-checklist-reviewer --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill a05-ra-soat-du-lieu --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill a05-soan-ho-so-xu-ly --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill a05-chuyen-du-lieu-nuoc-ngoai --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill a05-kiem-tra-ho-so --full-depth -g
 ```
 
 ## Lưu ý pháp lý & Bảo mật
