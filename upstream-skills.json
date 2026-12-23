@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "vn-tmdt-compliance",
+      "repo": "https://github.com/vbc-official/vn-tmdt-compliance.git",
+      "branch": "main",
+      "sourcePath": "skills/vn-tmdt-compliance",
+      "targetPath": "compliance/vn-tmdt-compliance",
+      "includeFiles": [
+        "LICENSE"
+      ]
+    }
+  ]
+}

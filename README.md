@@ -10,20 +10,29 @@ Tương thích với **Claude Code**, **Codex CLI**, **Antigravity**, **Cursor**
 
 ```text
 vschool-skills/
-└── ui/
-    └── dashboard/
-        └── vschool-ui/        # Design System ERP / CMS của Vschool (v2.0)
+├── .github/workflows/
+│   └── sync-upstream.yml          # Tự động đồng bộ skill nguồn ngoài hằng ngày (tạo PR duyệt)
+├── scripts/
+│   ├── sync-upstream.sh           # Lệnh chạy đồng bộ thủ công & cài vào máy local
+│   └── sync-upstream.py
+├── upstream-skills.json           # Danh sách khai báo các repo skill đồng bộ từ bên ngoài
+├── ui/
+│   └── dashboard/
+│       └── vschool-ui/            # Design System ERP / CMS của Vschool (v2.0)
+└── compliance/
+    └── vn-tmdt-compliance/        # Chuẩn hóa pháp lý Website TMĐT VN (đồng bộ từ vbc-official)
 ```
 
-> *Lưu ý: Kho đang trong giai đoạn khởi tạo, các nhóm skill UI khác (landing, mobile, portal...) và các skill hỗ trợ kỹ thuật/vận hành của Vintech sẽ tiếp tục được bổ sung.*
+> *Lưu ý: Kho đang tiếp tục mở rộng cho các nhóm skill UI khác (landing, mobile, portal...) và các skill hỗ trợ kỹ thuật/vận hành của Vintech.*
 
 ---
 
 ## Danh sách Skill hiện có
 
-| Nhóm | Tên skill | Đường dẫn | Mô tả |
-|---|---|---|---|
-| **UI / Dashboard** | [`vschool-ui`](./ui/dashboard/vschool-ui/SKILL.md) | `ui/dashboard/vschool-ui/` | Bộ Design System chuẩn hóa cho giao diện ERP/CMS của Vschool (`Quicksand`, bảng dày chuẩn Excel, theme mặc định School Crimson `#B9392E` + biến thể Internal Sky `#009BE5`, Mobile-First `320px → 1920px+`, WCAG AA, kèm [`DESIGN.md`](./ui/dashboard/vschool-ui/DESIGN.md), [`tokens.css`](./ui/dashboard/vschool-ui/tokens.css) và [`preview.html`](./ui/dashboard/vschool-ui/preview.html)). |
+| Nhóm | Tên skill | Đường dẫn | Nguồn | Mô tả |
+|---|---|---|---|---|
+| **UI / Dashboard** | [`vschool-ui`](./ui/dashboard/vschool-ui/SKILL.md) | `ui/dashboard/vschool-ui/` | Nội bộ Vintech | Design System chuẩn hóa cho giao diện ERP/CMS của Vschool (`Quicksand`, bảng dày chuẩn Excel, School Crimson `#B9392E` + Internal Sky `#009BE5`, Mobile-First `320px → 1920px+`, WCAG AA, kèm [`DESIGN.md`](./ui/dashboard/vschool-ui/DESIGN.md), [`tokens.css`](./ui/dashboard/vschool-ui/tokens.css), [`preview.html`](./ui/dashboard/vschool-ui/preview.html)). |
+| **Compliance / Pháp lý** | [`vn-tmdt-compliance`](./compliance/vn-tmdt-compliance/SKILL.md) | `compliance/vn-tmdt-compliance/` | [vbc-official/vn-tmdt-compliance](https://github.com/vbc-official/vn-tmdt-compliance) *(MIT)* | Kiểm tra & chuẩn hóa pháp lý website TMĐT Việt Nam theo Luật TMĐT 2025, NĐ 248/2026/NĐ-CP và xuất trọn bộ PDF hồ sơ chuẩn NĐ 30/2020/NĐ-CP (Tích xanh / Tích đỏ `online.gov.vn`). |
 
 ---
 
@@ -31,11 +40,12 @@ vschool-skills/
 
 ### Cách 1: Cài qua CLI `skills` (Khuyên dùng)
 ```bash
-# Cài riêng skill vschool-ui
-npx -y skills add vintech-company/vschool-skills --skill vschool-ui --full-depth -g
-
-# Hoặc cài toàn bộ skill trong repo
+# Cài toàn bộ skill trong repo cho tất cả coding agent
 npx -y skills add vintech-company/vschool-skills --full-depth -g
+
+# Hoặc cài riêng từng skill
+npx -y skills add vintech-company/vschool-skills --skill vschool-ui --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill vn-tmdt-compliance --full-depth -g
 ```
 
 ### Cách 2: Cài thủ công (1 nguồn dùng chung mọi agent)
@@ -43,18 +53,47 @@ npx -y skills add vintech-company/vschool-skills --full-depth -g
 git clone git@github.com:vintech-company/vschool-skills.git /tmp/vschool-skills
 mkdir -p ~/.agents/skills ~/.claude/skills
 
-# Copy skill vào thư mục chuẩn chung (~/.agents/skills)
 cp -r /tmp/vschool-skills/ui/dashboard/vschool-ui ~/.agents/skills/vschool-ui
+cp -r /tmp/vschool-skills/compliance/vn-tmdt-compliance ~/.agents/skills/vn-tmdt-compliance
 
-# Symlink sang Claude Code
 ln -sfn ../../.agents/skills/vschool-ui ~/.claude/skills/vschool-ui
+ln -sfn ../../.agents/skills/vn-tmdt-compliance ~/.claude/skills/vn-tmdt-compliance
 
 rm -rf /tmp/vschool-skills
 ```
 
 ---
 
-## Quy ước bổ sung skill mới
-- Đặt mỗi skill vào đúng thư mục nhóm (VD: `ui/<loại>/<tên-skill>/`, hoặc `<nhóm-hỗ-trợ>/<tên-skill>/`).
+## Cơ chế đồng bộ Skill từ repo ngoài (`upstream-skills.json`)
+
+Các skill mở từ bên ngoài được khai báo tập trung trong [`upstream-skills.json`](./upstream-skills.json) và theo dõi phiên bản commit gốc qua file `UPSTREAM.json` trong từng thư mục skill.
+
+### 1. Đồng bộ tự động qua GitHub Actions
+- Workflow [`.github/workflows/sync-upstream.yml`](./.github/workflows/sync-upstream.yml) tự kiểm tra upstream **hằng ngày lúc 09:00 (GMT+7)** và hỗ trợ chạy tay bất cứ lúc nào qua tab **Actions → Sync Upstream Skills → Run workflow**.
+- Khi upstream có commit mới, workflow tự tạo/cập nhật **Pull Request** (`chore/sync-upstream-skills` → `main`) để đội ngũ kiểm tra diff (đặc biệt các script trong `tools/`) trước khi merge.
+- *(Yêu cầu bật 1 lần trên GitHub: **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.)*
+
+### 2. Chạy đồng bộ thủ công trên máy
+```bash
+# Kiểm tra xem upstream có bản mới không (không sửa file)
+./scripts/sync-upstream.sh --check
+
+# Đồng bộ tất cả skill trong upstream-skills.json vào repo
+./scripts/sync-upstream.sh
+
+# Đồng bộ và cập nhật luôn vào ~/.agents/skills + symlink ~/.claude/skills trên máy hiện tại
+./scripts/sync-upstream.sh --install-local
+
+# Chỉ đồng bộ 1 skill cụ thể
+./scripts/sync-upstream.sh --only vn-tmdt-compliance
+```
+
+### 3. Thêm repo skill ngoài mới cần đồng bộ
+Chỉ cần thêm 1 mục vào mảng `skills` trong [`upstream-skills.json`](./upstream-skills.json) (`name`, `repo`, `branch`, `sourcePath`, `targetPath`, `includeFiles`) rồi chạy `./scripts/sync-upstream.sh`.
+
+---
+
+## Quy ước bổ sung skill nội bộ mới
+- Đặt mỗi skill vào đúng thư mục nhóm (VD: `ui/<loại>/<tên-skill>/`, `compliance/<tên-skill>/`, hoặc `<nhóm-hỗ-trợ>/<tên-skill>/`).
 - Mỗi thư mục skill bắt buộc có file `SKILL.md` kèm YAML frontmatter (`name`, `description`) trùng với tên thư mục skill.
 - Cập nhật thêm 1 dòng vào bảng **Danh sách Skill hiện có** trong file `README.md` này.

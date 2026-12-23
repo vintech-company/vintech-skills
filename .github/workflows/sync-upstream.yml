@@ -1,0 +1,106 @@
+name: Sync Upstream Skills
+
+on:
+  schedule:
+    # Daily at 02:00 UTC (09:00 GMT+7)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: 'Optional: sync only one skill name (leave empty for all)'
+        required: false
+        default: ''
+      force:
+        description: 'Force re-sync even if commit SHA matches'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vschool-skills
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run upstream sync
+        env:
+          INPUT_SKILL: ${{ github.event.inputs.skill }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          args=()
+          if [ -n "$INPUT_SKILL" ]; then
+            args+=(--only "$INPUT_SKILL")
+          fi
+          if [ "$INPUT_FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          ./scripts/sync-upstream.sh "${args[@]}"
+
+      - name: Check for updates
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "All upstream skills are already up to date."
+          fi
+
+      - name: Create or update Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/sync-upstream-skills"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore(skills): sync upstream skills"
+          git push origin "$BRANCH" --force
+
+          SUMMARY=$(python3 -c '
+          import json, glob
+          lines = []
+          for p in sorted(glob.glob("**/UPSTREAM.json", recursive=True)):
+              m = json.load(open(p, encoding="utf-8"))
+              lines.append(f"- **`{m[\"name\"]}`**: `{m[\"commit\"][:8]}` ({m[\"commitDate\"]}) — {m[\"commitMessage\"]} ([repo]({m[\"repo\"]}))")
+          print("\n".join(lines))
+          ')
+
+          BODY=$(cat <<EOF
+          ## Upstream Skills Sync
+
+          Automated sync triggered from \`upstream-skills.json\`.
+
+          ### Synced versions
+          ${SUMMARY}
+
+          > **Review checklist:** Upstream repos may contain executable scripts (\`tools/\`). Review the file diff before merging into \`main\`.
+          EOF
+          )
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body "$BODY"
+            echo "Updated existing PR #$EXISTING_PR"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(skills): sync upstream skills" \
+              --body "$BODY"
+          fi
