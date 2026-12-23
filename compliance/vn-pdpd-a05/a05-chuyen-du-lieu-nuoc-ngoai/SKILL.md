@@ -3,59 +3,60 @@ name: a05-chuyen-du-lieu-nuoc-ngoai
 description: >-
   Khám phá toàn bộ kho mã nguồn, cấu hình, hạ tầng và hỏi xác nhận doanh nghiệp về
   các dịch vụ Cloud, SaaS, API, AI, Push, Email, Analytics đặt máy chủ ở nước ngoài
-  (AWS, Google Cloud, Firebase, Azure, Cloudflare, OpenAI, Sentry, SendGrid, Stripe...)
-  để lập Hồ sơ Đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới (DTIA) nộp
-  Cục A05 (Bộ Công an) theo Điều 20 Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP và
-  Quyết định 778/QĐ-BCA-A05 (09/02/2026). Lọc 04 trường hợp miễn trừ (Khoản 6 Điều 20),
-  cấm tự suy diễn/ảo giác về region hay chứng nhận nhà cung cấp, và xuất biểu mẫu HTML
-  chuẩn A4 Nghị định 30/2020 gồm Mẫu số 01a, Mẫu số 09 (Phần A & B) và Phụ lục DPA.
+  (AWS, GCP, Firebase, APNs, Azure, Cloudflare, OpenAI, DeepSeek, Sentry, SendGrid,
+  Stripe, Auth0, HubSpot...) để lập Hồ sơ Đánh giá tác động chuyển dữ liệu cá nhân
+  xuyên biên giới (DTIA) nộp Cục A05 (Bộ Công an) theo Điều 20 Luật 91/2025/QH15,
+  Điều 17–18 Nghị định 356/2025/NĐ-CP, QĐ 778/QĐ-BCA-A05 và NĐ xử phạt 330/2026/NĐ-CP
+  (Điều 56: phạt 30–100tr đến 5% doanh thu / 3 tỷ). Lọc đủ 08 trường hợp miễn trừ
+  (K6 Điều 20 Luật 91 & K3 Điều 17 NĐ 356), lưu ý SME/HKD KHÔNG được miễn DTIA, và
+  xuất biểu mẫu HTML chuẩn A4 gồm Mẫu 01a, Mẫu 09 và Phụ lục DPA riêng từng bên nhận.
 ---
 
 # A05 Chuyển Dữ liệu Nước ngoài (DTIA) — Quét Cloud/SaaS, Mẫu 01a, Mẫu 09 & DPA (Bước 3/4)
 
 ## Tệp tham chiếu, biểu mẫu & công cụ đi kèm
-- **[`references/huong-dan-dtia-mau09.md`](./references/huong-dan-dtia-mau09.md)** — Phân tích 03 tình huống cấu thành chuyển DLCN xuyên biên giới, 04 trường hợp **miễn trừ bắt buộc** theo Khoản 6 Điều 20 Luật 91/2025/QH15, bảng tham chiếu Cloud/SaaS/AI phổ biến và hướng dẫn điền `Mẫu số 01a` + `Mẫu số 09`. **Đọc trước khi rà soát.**
-- **[`templates/mau-01a-thong-bao-dtia-to-chuc.html`](./templates/mau-01a-thong-bao-dtia-to-chuc.html)** — Mẫu số 01a: Thông báo gửi Hồ sơ đánh giá tác động chuyển DLCN xuyên biên giới (tổ chức) chuẩn A4 NĐ 30/2020.
-- **[`templates/mau-09-bao-cao-dtia.html`](./templates/mau-09-bao-cao-dtia.html)** — Mẫu số 09: Báo cáo Đánh giá tác động chuyển DLCN xuyên biên giới đầy đủ Phần A (Bên chuyển & DPO) và Phần B (từng Bên nhận ở nước ngoài, mục đích, loại DLCN, rủi ro, biện pháp bảo vệ và ý kiến DPO).
-- **[`templates/phu-luc-thoa-thuan-dpa.html`](./templates/phu-luc-thoa-thuan-dpa.html)** — Phụ lục Thỏa thuận xử lý và chuyển giao dữ liệu cá nhân (DPA) dùng để ký bổ sung ràng buộc trách nhiệm với bên nhận nước ngoài / bên xử lý dữ liệu.
-- **[`scripts/scan_cross_border_services.py`](./scripts/scan_cross_border_services.py)** — Script Python (stdlib thuần) quét tự động mã nguồn, dependencies, Docker, file cấu hình để phát hiện các dịch vụ Cloud/SaaS/API/AI nước ngoài (đã tự động ẩn secret, API key và service account email).
+- **[`references/huong-dan-dtia-mau09.md`](./references/huong-dan-dtia-mau09.md)** — Phân tích 03 tình huống chuyển DLCN xuyên biên giới (`Điều 17 NĐ 356`), **đủ 08 trường hợp miễn trừ** (`K6 Điều 20 Luật 91` & `K3 Điều 17 NĐ 356`), **07 điều khoản bắt buộc của Thỏa thuận chuyển giao DPA**, chế tài `Điều 56 NĐ 330/2026/NĐ-CP` và hướng dẫn điền `Mẫu 01a` + `Mẫu 09`. **Đọc trước khi rà soát.**
+- **[`templates/mau-01a-thong-bao-dtia-to-chuc.html`](./templates/mau-01a-thong-bao-dtia-to-chuc.html)** — Mẫu số 01a: Thông báo gửi Hồ sơ ĐGTĐ chuyển DLCN xuyên biên giới (tổ chức) chuẩn A4 NĐ 30/2020.
+- **[`templates/mau-09-bao-cao-dtia.html`](./templates/mau-09-bao-cao-dtia.html)** — Mẫu số 09: Báo cáo ĐGTĐ chuyển DLCN xuyên biên giới (Phần A Bên chuyển & DPO; Phần B từng Bên nhận, đánh giá mức độ bảo vệ tương đương của pháp luật nước nhận, cơ chế khiếu nại/bồi thường, đánh giá rủi ro và ý kiến DPO; tách riêng ghi chú luồng miễn trừ).
+- **[`templates/phu-luc-thoa-thuan-dpa.html`](./templates/phu-luc-thoa-thuan-dpa.html)** — Phụ lục Thỏa thuận chuyển giao & xử lý DLCN (DPA) đủ 07 điều khoản bắt buộc (`Điều 17 NĐ 356`), tự động xuất **01 tệp riêng cho mỗi Bên nhận** (không trộn lẫn các nhà cung cấp vào 1 hợp đồng!), khóa thời hạn Bên B xóa dữ liệu **≤ 10 ngày** để Bên A đảm bảo mốc 20–30 ngày (`Điều 5 NĐ 356`).
+- **[`scripts/scan_cross_border_services.py`](./scripts/scan_cross_border_services.py)** — Script Python (stdlib thuần) quét tự động mã nguồn, dependencies, Docker, file cấu hình cho 24 nhóm dịch vụ Cloud/SaaS/AI/Push/Analytics nước ngoài (giữ nguyên tên biến môi trường hợp lệ, tự động che bí mật YAML/ENV/URI/JSON).
 
 ## Quy trình thực hiện 06 bước
 
 ### Bước 1 — Khám phá toàn bộ hệ thống & Quét tự động (Chế độ chỉ đọc)
-Chạy script trên toàn bộ kho mã nguồn (backend, frontend, mobile, infra):
 ```bash
 python3 <skill-dir>/scripts/scan_cross_border_services.py <path-to-repo> --out dtia-cloud-scan.md --json dtia-cloud-scan.json
 ```
-Sau khi quét, đọc trực tiếp các file tích hợp phát hiện được để kiểm chứng: dịch vụ đó **thực sự có chạy trên production không** hay chỉ là thư viện tồn dư/môi trường test, và **payload gửi đi thực tế có chứa DLCN không** (VD: FCM push có gửi tên học sinh/số tiền học phí không, hay chỉ gửi ID?).
+Sau khi quét, đọc trực tiếp mã nguồn tích hợp để xác minh dịch vụ có chạy trên production thật không và **payload gửi đi có chứa DLCN thật không** (VD: FCM/APNs push có kèm tên/học phí không, Sentry có bật PII scrubbing chưa?).
 
 ### Bước 2 — Cổng Hỏi & Xác nhận Bắt buộc với Người dùng (Chống Ảo Giác)
-Trước khi quyết định doanh nghiệp có phải nộp DTIA hay không, **PHẢI trình bày danh sách phát hiện từ code và hỏi xác nhận**:
-1. Dịch vụ nào phát hiện trong code thực tế đang bật trên môi trường Production, dùng ở **region/quốc gia nào**?
-2. Ngoài code, doanh nghiệp có dùng thêm phần mềm SaaS nước ngoài nào chứa dữ liệu khách hàng/học sinh/nhân sự không (Google Workspace, Microsoft 365, CRM, Email Marketing, Helpdesk, công cụ AI, công cụ sao lưu)?
-3. Có tổ chức/cá nhân nào đặt trụ sở ở nước ngoài (công ty mẹ, đối tác kỹ thuật thuê ngoài) truy cập từ xa vào cơ sở dữ liệu đặt tại Việt Nam không?
-4. Doanh nghiệp đã chấp thuận/ký DPA điện tử hoặc hợp đồng với từng nhà cung cấp chưa, và **ngày đầu tiên bắt đầu chuyển DLCN ra nước ngoài** là ngày nào (để tính hạn **60 ngày** theo Điều 20 Luật 91/2025/QH15)?
-*(Tuyệt đối không tự đoán region, địa chỉ pháp nhân, chứng nhận ISO/SOC hay tình trạng ký DPA nếu chưa kiểm chứng từ tài liệu chính thức/người dùng!)*
+Trình bày danh sách dịch vụ phát hiện từ code và **hỏi người dùng xác nhận**:
+1. Dịch vụ nào đang bật thật trên Production và đặt ở **region/quốc gia nào**?
+2. Ngoài code, doanh nghiệp có dùng thêm SaaS nước ngoài chứa dữ liệu khách hàng/học sinh/nhân sự không (Google Workspace, M365, HubSpot, Zendesk, CRM, Email Marketing, công cụ AI, sao lưu)?
+3. Có tổ chức/cá nhân ở nước ngoài (công ty mẹ, kỹ sư thuê ngoài) truy cập từ xa vào CSDL tại Việt Nam không?
+4. Doanh nghiệp đã có **Hợp đồng/Thỏa thuận chuyển giao (DPA)** đáp ứng đủ 07 điều khoản Điều 17 NĐ 356 chưa (lưu ý: thiếu thỏa thuận ràng buộc bị phạt tới 50–100 triệu theo **Điều 56 NĐ 330/2026/NĐ-CP**!), và **ngày đầu tiên chuyển DLCN ra nước ngoài** là ngày nào (tính hạn **60 ngày**)?
+- **Cảnh báo bắt buộc cho SME / Khởi nghiệp / Siêu nhỏ / HKD:** Điều 38 Luật 91 **KHÔNG miễn Điều 20 (DTIA)**! Ngay cả khi được miễn DPIA, nếu chuyển DLCN khách hàng ra nước ngoài không thuộc diện miễn trừ vẫn **bắt buộc nộp DTIA (`Mẫu 01a/01b + Mẫu 09`)**.
 
-### Bước 3 — Lọc Miễn trừ (Khoản 6 Điều 20 Luật 91/2025/QH15)
-Đối chiếu từng dịch vụ đã xác nhận với [`references/huong-dan-dtia-mau09.md`](./references/huong-dan-dtia-mau09.md):
-- **04 trường hợp MIỄN lập DTIA:** (1) Cơ quan nhà nước thực hiện công vụ; (2) Tổ chức **chỉ lưu trữ DLCN của chính nhân viên mình trên dịch vụ cloud** (`"isEmployeeCloudOnlyExemption": true`); (3) Chủ thể dữ liệu tự chuyển dữ liệu của mình ra nước ngoài; (4) Trường hợp khác do Chính phủ quy định.
-- **Lưu ý quan trọng:** Nếu toàn bộ production lưu tại Trung tâm dữ liệu trong nước Việt Nam (FPT/Viettel/VNPT/CMC...) và KHÔNG phát sinh bất kỳ luồng chuyển DLCN ra nước ngoài nào (hoặc chỉ có lưu trữ cloud nhân viên nội bộ được miễn), đặt `"hasCrossBorderTransfer": false` trong `a05-profile.json`, ghi rõ tại Mục II.10 của `Mẫu số 10` và **không cần nộp `Mẫu 01a/09`**!
+### Bước 3 — Lọc đủ 08 Trường hợp Miễn trừ (`K6 Điều 20 Luật 91` & `K3 Điều 17 NĐ 356/2025`)
+Gán trường `exemptionBasis` chính xác cho từng luồng theo [`references/huong-dan-dtia-mau09.md`](./references/huong-dan-dtia-mau09.md):
+- **03 nhóm tại K6 Điều 20 Luật 91:** (`state_agency`) Cơ quan nhà nước công vụ; (`employee_cloud`) Tổ chức chỉ lưu DLCN của **chính nhân viên mình** trên cloud; (`self_transfer`) Chủ thể tự chuyển dữ liệu của mình.
+- **05 nhóm bổ sung tại K3 Điều 17 NĐ 356:** (`journalism_media`) Báo chí, truyền thông hợp pháp; (`public_data`) DLCN đã công khai theo PL; (`emergency`) Tình huống khẩn cấp bảo vệ tính mạng/sức khỏe/tài sản hoặc nghĩa vụ PL; (`hr_cross_border`) Quản lý nhân sự xuyên biên giới theo quy chế lao động/TƯLĐTT; (`travel_logistics_payment_visa`) Ký kết HĐ/thủ tục vận chuyển xuyên biên giới, logistics, chuyển tiền, thanh toán, khách sạn, xin visa, xin học bổng.
+- Các luồng không thuộc 08 nhóm trên đặt `"exemptionBasis": "none"` → **bắt buộc lập DTIA**.
 
 ### Bước 4 — Cập nhật khối `crossBorder` trong `a05-profile.json`
-Với mỗi bên nhận thuộc diện bắt buộc lập DTIA, điền đầy đủ thông tin đã xác nhận: tên pháp nhân, quốc gia, địa chỉ trụ sở, quan hệ pháp lý, dịch vụ & region, mục đích chuyển, danh mục DLCN chuyển đi, số lượng chủ thể ước tính, phương thức truyền mã hóa, thời hạn lưu trữ tại bên nhận, tham chiếu Hợp đồng/DPA, biện pháp bảo vệ, đánh giá rủi ro và **ý kiến thẩm định của DPO**.
+Điền đầy đủ cho từng bên nhận thuộc diện DTIA: tên pháp nhân, quốc gia, địa chỉ trụ sở, quan hệ pháp lý, dịch vụ & region, mục đích, danh mục DLCN (trích đúng `Điều 3` / `Khoản 1 điểm a–m Điều 4 NĐ 356`), số lượng chủ thể, phương thức truyền, thời hạn lưu/xóa, tham chiếu Hợp đồng/DPA, **đánh giá mức độ bảo vệ tương đương của pháp luật nước nhận (`recipientLawAdequacy`)**, biện pháp bảo vệ của Bên nhận, **cơ chế khiếu nại/tranh chấp/bồi thường (`disputeResolution`)**, đánh giá rủi ro và **ý kiến thẩm định của DPO**.
 
 ### Bước 5 — Xuất biểu mẫu HTML chuẩn A4 (Nghị định 30/2020/NĐ-CP)
 Dùng script render chung từ `a05-soan-ho-so-xu-ly`:
 ```bash
 python3 <a05-soan-ho-so-xu-ly-dir>/scripts/render_a05_html.py --profile a05-profile.json --out ./ho-so-a05 --suite dtia
 ```
+Khi có từ 2 bên nhận nước ngoài trở lên, script tự xuất **01 tệp `phu-luc-thoa-thuan-dpa-01-<tên>.html` riêng cho từng bên nhận**.
 
 ### Bước 6 — Chuyển bước Kiểm tra chéo (`a05-kiem-tra-ho-so`)
-- Kiểm tra hạn nộp **60 ngày** kể từ ngày đầu tiên chuyển DLCN xuyên biên giới.
-- Trường hợp chủ thể nộp là **cá nhân**, đổi `Mẫu số 01a` sang `Mẫu số 01b` theo Phụ lục NĐ 356/2025/NĐ-CP.
-- Chạy `a05-kiem-tra-ho-so` để thẩm định nhất quán chéo giữa DPIA, DTIA, DPO và Phụ lục DPA trước khi ký số nộp Cục A05.
+- Kiểm tra hạn nộp **60 ngày** từ ngày đầu tiên chuyển DLCN ra nước ngoài (nếu chủ thể là cá nhân, đổi `Mẫu 01a` sang `Mẫu 01b`).
+- Chạy `a05-kiem-tra-ho-so` để thẩm định nhất quán chéo trước khi ký số nộp Cục A05.
 
 ## Quy tắc an toàn & chống lộ bí mật
-- Script quét chỉ đọc tên thư viện, tên miền, tên biến môi trường và **tự động che toàn bộ giá trị secret/token/service-account email**.
-- Không bịa địa chỉ trụ sở, số hợp đồng hay chứng nhận bảo mật của nhà cung cấp nước ngoài.
+- Script quét tự động che bí mật ENV/YAML/URI/JSON credential nhưng vẫn giữ nguyên tên biến môi trường để đối chiếu kỹ thuật.
+- Không bịa địa chỉ trụ sở, region, số hợp đồng hay chứng nhận ISO/SOC của nhà cung cấp nước ngoài.

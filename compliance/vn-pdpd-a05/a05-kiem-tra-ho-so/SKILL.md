@@ -2,20 +2,21 @@
 name: a05-kiem-tra-ho-so
 description: >-
   Kiểm tra chéo và thẩm định độc lập toàn bộ bộ Hồ sơ Bảo vệ Dữ liệu Cá nhân
-  (DPIA — Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý xử lý DLCN; DTIA — Mẫu 01a,
-  Mẫu 09, Phụ lục DPA; Cập nhật Mẫu 03a) trước khi nộp Cục A05 (Bộ Công an) theo
-  Luật 91/2025/QH15 (Điều 9, 10, 14, 17, 19, 20, 21, 22, 23, 25, 38), Nghị định
-  356/2025/NĐ-CP và Quyết định 778/QĐ-BCA-A05 (09/02/2026). Tự động kiểm tra đủ
-  giấy tờ, năng lực DPO, hạn 60 ngày / 10 ngày / 6 tháng, nhất quán địa chỉ/MST/DPO
-  giữa các tệp, chống sót placeholder và phát hiện khai khống/biểu mẫu cũ NĐ 13/2023.
+  (DPIA — Mẫu 02a/02b, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý xử lý DLCN; DTIA —
+  Mẫu 01a/01b, Mẫu 09, Phụ lục DPA; Cập nhật Mẫu 03a/03b) trước khi nộp Cục A05
+  (Bộ Công an) theo Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP, Quyết định
+  778/QĐ-BCA-A05 (09/02/2026) và Nghị định xử phạt 330/2026/NĐ-CP (19/08/2026).
+  Tự động kiểm tra đủ giấy tờ QĐ 778 (gồm chứng minh năng lực & Thỏa thuận bảo mật
+  DPO K5 Đ13), chuẩn DPO nội bộ/thuê ngoài Đ13–16, SLA quyền chủ thể Đ5, hạn 60/10
+  ngày & 6 tháng, nhất quán tên/MST/ĐKKD/địa chỉ/NĐD/DPO, chống sót dữ liệu mẫu.
 ---
 
 # A05 Kiểm tra Hồ sơ — Thẩm định Chéo trước khi nộp Cục A05 (Bước 4/4)
 
 ## Tệp tham chiếu, biểu mẫu & công cụ đi kèm
-- **[`references/checklist-tham-dinh-a05-qd778.md`](./references/checklist-tham-dinh-a05-qd778.md)** — Bảng kiểm đầy đủ theo Quyết định `778/QĐ-BCA-A05`, bảng mốc thời hạn bắt buộc (`60 ngày`, `10 ngày`, `06 tháng`, `72 giờ`, `15 ngày`, `30 ngày`), danh sách lỗi hay bị Cục A05 yêu cầu bổ sung và hướng dẫn kênh nộp chính thức. **Đọc trước khi thẩm định.**
-- **[`templates/bao-cao-ra-soat-ho-so-a05.template.md`](./templates/bao-cao-ra-soat-ho-so-a05.template.md)** — Mẫu Báo cáo Thẩm định chéo trước nộp Cục A05 (`PASS / WARN / FAIL`, bảng thời hạn và danh sách việc cần xử lý).
-- **[`scripts/validate_a05_dossier.py`](./scripts/validate_a05_dossier.py)** — Script Python (stdlib thuần) tự động kiểm định `a05-profile.json` và toàn bộ thư mục HTML đã xuất (bao gồm kiểm tra nhất quán chéo MST/địa chỉ/DPO giữa các tệp).
+- **[`references/checklist-tham-dinh-a05-qd778.md`](./references/checklist-tham-dinh-a05-qd778.md)** — Bảng kiểm đầy đủ theo QĐ `778/QĐ-BCA-A05`, bảng mốc thời hạn bắt buộc (`60 ngày`, `10 ngày`, `06 tháng`, `02 ngày LV / 10 / 15 / 20 / 30 ngày Điều 5`, `72 giờ Mẫu 08`, `15 ngày thẩm định không tính lễ/Tết`, `30 ngày bổ sung`), bảng chế tài **`Nghị định 330/2026/NĐ-CP`** và địa chỉ/kênh nộp chính thức. **Đọc trước khi thẩm định.**
+- **[`templates/bao-cao-ra-soat-ho-so-a05.template.md`](./templates/bao-cao-ra-soat-ho-so-a05.template.md)** — Mẫu Báo cáo Thẩm định chéo trước nộp Cục A05 (`PASS / WARN / FAIL`).
+- **[`scripts/validate_a05_dossier.py`](./scripts/validate_a05_dossier.py)** — Script Python (stdlib thuần) tự động kiểm định `a05-profile.json` và toàn bộ thư mục HTML đã xuất.
 
 ## Quy trình thẩm định độc lập 04 bước
 
@@ -28,32 +29,27 @@ python3 <skill-dir>/scripts/validate_a05_dossier.py \
 ```
 Script trả về mã thoát `0` khi đạt (`0 FAIL`) và `1` nếu còn lỗi chặn (`FAIL`), kiểm tra tự động:
 - Căn cứ pháp lý đúng Luật `91/2025/QH15` + NĐ `356/2025/NĐ-CP` (cảnh báo nếu lẫn NĐ `13/2023`);
-- Đầy đủ thông tin pháp nhân, Phần B các bên liên quan, và **0 placeholder** `[CẦN DOANH NGHIỆP ĐIỀN...]` / `{{...}}`;
-- Năng lực DPO đạt đủ 03 tiêu chuẩn NĐ 356/2025 (Cao đẳng+, ≥ 2 năm kinh nghiệm, đã đào tạo chuyên môn) hoặc có hợp đồng DPO ngoài;
-- Chính xác mốc **60 ngày** cho DPIA (Điều 21 Luật 91) và DTIA (Điều 20 Luật 91), cũng như **10 ngày / 06 tháng** cập nhật (Điều 22 Luật 91 & Điều 20 NĐ 356);
-- Đủ tệp HTML bắt buộc (`Mẫu 02a`, `Mẫu 10`, `QĐ DPO`, `Bản đồng ý xử lý DLCN`, và `Mẫu 01a`/`Mẫu 09` nếu có chuyển xuyên biên giới, `Mẫu 03a` nếu cập nhật);
-- **Kiểm tra nhất quán chéo:** MST, tên công ty, địa chỉ trụ sở và email DPO có xuất hiện nhất quán trên các biểu mẫu đã xuất hay bị lệch (rất hay gặp giữa `Mẫu 02a` và `Bản đồng ý`!).
+- Đầy đủ thông tin pháp nhân, Phần B các bên liên quan, **0 placeholder** (`[CẦN DOANH NGHIỆP ĐIỀN]`, `[TODO]`, `[TBD]`, `[...]`, `{{...}}`) và **0 dấu vết dữ liệu ví dụ (`SAMPLE-LEFTOVER`: `example.vn` / `example.com`)**;
+- Đủ chuẩn DPO theo **Điều 13–16 NĐ 356**:
+  - *Nội bộ:* Cao đẳng+, ≥ 2 năm kể từ tốt nghiệp, đã đào tạo, **đã ký Thỏa thuận bảo mật K5 Điều 13** (phạt 10–20tr theo Đ57 NĐ 330/2026 nếu thiếu!), và có **giấy tờ chứng minh năng lực DPO**;
+  - *Thuê ngoài:* Cá nhân ≥ 3 năm chuyên sâu (`Điều 15`) hoặc tổ chức ≥ 3 nhân sự đạt chuẩn (`Điều 16`);
+- Chính xác mốc thời hạn: **60 ngày** khi nộp lần đầu (`initial`), **10 ngày** tính từ `changeEventDate` khi cập nhật đột xuất (`urgent_10d`), và chu kỳ **06 tháng** khi cập nhật định kỳ (`periodic_6m`) — không báo lỗi oan hạn 60 ngày khi nộp `Mẫu 03a`!;
+- Phân tách đúng miễn trừ `K2 Điều 38` (DN nhỏ/khởi nghiệp — 5 năm) vs `K3 Điều 38` (HKD/DN siêu nhỏ — vô thời hạn) và cảnh báo **KHÔNG miễn DTIA (`Điều 20`)**;
+- Kiểm tra nhất quán chéo (`html.unescape`) **6 trường cốt lõi** (`nameVi`, `taxCode`, `businessLicenseNo`, `headquartersAddress`, `legalRepresentative.fullName`, `dpo.email`) trên toàn bộ tệp HTML đã xuất.
 
 ### Bước 2 — Thẩm định Chống Ảo Giác & Đối chiếu thực tế (Adversarial Review)
-Đối chiếu [`references/checklist-tham-dinh-a05-qd778.md`](./references/checklist-tham-dinh-a05-qd778.md) và **hỏi xác nhận lại người dùng** đối với các điểm rủi ro pháp lý nghiêm trọng nhất:
-1. **Chống khai khống kỹ thuật (Zero-Hallucination Audit):** Rà từng biện pháp trong `Mẫu 10` mục II.11 (MFA, DR, WAF, SIEM, mã hóa at-rest, pentest, quy trình xóa 30 ngày, trực sự cố 72 giờ). Biện pháp nào thực tế chưa có trên production **phải chuyển sang mục "Kế hoạch tăng cường"**, tuyệt đối không kê khai như đã vận hành!
-2. **Nhất quán giữa bộ hồ sơ giấy & bản số:** Đối chiếu tên doanh nghiệp, MST, số ĐKKD, địa chỉ trụ sở/giao dịch, người đại diện pháp luật và DPO giữa bản sao GCNĐKDN và toàn bộ tệp PDF.
-3. **Đúng số điều luật 2026:** Kiểm tra không trích nhầm số điều (VD: đồng ý = Điều 9, rút đồng ý = Điều 10, xóa/hủy = Điều 14, chuyển giao = Điều 17, xử lý không cần đồng ý = Điều 19, DTIA = Điều 20, DPIA = Điều 21, cập nhật = Điều 22, sự cố 72 giờ = Điều 23, tuyển dụng/nhân sự = Điều 25, miễn giảm DN nhỏ = Điều 38 Luật 91/2025/QH15 & Điều 41 NĐ 356/2025/NĐ-CP).
-4. **Dữ liệu trẻ em & DLCN nhạy cảm:** Nếu có dữ liệu học sinh dưới 16 tuổi hoặc sức khỏe/tài chính/ảnh CCCD, kiểm tra cơ chế đồng ý của cha/mẹ/người giám hộ và mục đánh giá `2.3` (ngưỡng >100.000 DLCN cơ bản hoặc >10.000 DLCN nhạy cảm).
-5. **Thể thức Nghị định 30/2020/NĐ-CP & Thẩm quyền ký:** Kiểm tra bản PDF không vỡ bảng, không tách chữ ký sang trang trắng, đúng lề A4 (`20/20/30/15mm`), đúng người đại diện pháp luật ký (hoặc kèm Giấy ủy quyền hợp lệ) và đóng dấu/ký số.
+Đối chiếu [`references/checklist-tham-dinh-a05-qd778.md`](./references/checklist-tham-dinh-a05-qd778.md) và **hỏi xác nhận lại người dùng**:
+1. **Chống khai khống (`Điều 55 NĐ 330/2026`: phạt 50–100tr + buộc dừng xử lý):** Rà từng biện pháp trong Mục II.11 `Mẫu 10` (MFA, DR, WAF, SIEM, mã hóa, pentest). Hạng mục chưa có thật trên production phải chuyển sang mục *"Kế hoạch tăng cường"*.
+2. **Đúng trích dẫn pháp luật 2026:** DLCN nhạy cảm là **`Khoản 1 điểm a–m Điều 4 NĐ 356`** (không ghi `Điều 4.4..4.12`); trẻ em là **`Điều 24 Luật 91`** (công bố đời sống riêng tư trẻ đủ 7 tuổi cần đồng ý của CẢ trẻ VÀ cha/mẹ); xóa/hủy chung là **`Điều 14 Luật 91`** + SLA **`Điều 5 NĐ 356`** (`02 ngày làm việc / 10 ngày / 15–20 ngày / 20–30 ngày xóa`); tuyển dụng/NLĐ là **`Điều 25 Luật 91`**; AI/Big Data/Cloud là **`Điều 29 Luật 91`**.
+3. **Đủ bộ hồ sơ giấy & số theo QĐ `778/QĐ-BCA-A05`:** Xác nhận bản sao **giấy tờ chứng minh năng lực DPO**, **Thỏa thuận bảo mật DPO (K5 Đ13)**, **Hợp đồng/DPA đủ 07 điều khoản Điều 17 NĐ 356** (cho từng bên nhận nước ngoài), và thể thức A4 NĐ 30/2020 + đúng thẩm quyền ký.
 
 ### Bước 3 — Xuất Báo cáo Thẩm định (`PASS / WARN / FAIL`)
-Tổng hợp kết quả theo [`templates/bao-cao-ra-soat-ho-so-a05.template.md`](./templates/bao-cao-ra-soat-ho-so-a05.template.md):
-- Còn **FAIL** → **CHƯA ĐƯỢC NỘP**, ghi rõ từng lỗi chặn và cách sửa cụ thể.
-- Chỉ còn **WARN** → trình DPO/Pháp chế xác nhận trước khi ký.
-- **PASS** → chuyển bước đóng gói và nộp hồ sơ.
+Tổng hợp kết quả theo [`templates/bao-cao-ra-soat-ho-so-a05.template.md`](./templates/bao-cao-ra-soat-ho-so-a05.template.md): còn **FAIL** → **CHƯA ĐƯỢC NỘP**; chỉ còn **WARN** → trình DPO/Pháp chế chốt; **PASS** → đóng gói và nộp hồ sơ.
 
-### Bước 4 — Hướng dẫn nộp hồ sơ & Lưu trữ hậu kiểm
-1. Nộp qua **Cổng Dịch vụ công Bộ Công an** (`dichvucong.bocongan.gov.vn`) / **Cổng thông tin quốc gia về BVDLCN** (`baovedlcn.gov.vn`), hoặc nộp trực tiếp / bưu chính tới **Cục A05 — Bộ Công an**.
-2. Theo dõi phản hồi thẩm định trong **15 ngày**; nếu có yêu cầu hoàn thiện thì bổ sung trong thời hạn **30 ngày**.
-3. Lưu **01 bộ bản gốc** tại trụ sở kèm biên nhận nộp hồ sơ.
-4. Đặt lịch rà soát định kỳ **06 tháng/lần**, cập nhật đột xuất **10 ngày** khi có biến động và quy trình thông báo sự cố **72 giờ** (Điều 23 Luật 91/2025/QH15).
+### Bước 4 — Hướng dẫn nộp hồ sơ & Hậu kiểm
+1. Nộp trực tuyến qua **Cổng DVC Bộ Công an** (`dichvucong.bocongan.gov.vn`) / **Cổng thông tin quốc gia về BVDLCN** (`baovedlcn.gov.vn`), hoặc nộp trực tiếp/bưu chính tới **Cục A05 — Bộ Công an**.
+2. Theo dõi thẩm định trong **15 ngày (không tính ngày nghỉ lễ, Tết)**; bổ sung trong **30 ngày** nếu có yêu cầu.
+3. Lưu **01 bộ bản gốc** tại trụ sở, đặt lịch rà soát định kỳ **06 tháng**, cập nhật đột xuất **10 ngày** và sẵn sàng quy trình sự cố **72 giờ theo `Mẫu số 08`** (`Điều 28–29 NĐ 356`).
 
-## Quy tắc bảo mật trước & sau rà soát
+## Quy tắc bảo mật
 - Tuyệt đối không commit `a05-profile.json`, bản sao ĐKKD, QĐ DPO hay thư mục hồ sơ chứa thông tin thật lên kho Git công khai.
-- Kiểm tra cảnh báo chuỗi 12 chữ số dạng CCCD từ script để tránh đính kèm nhầm dữ liệu cá nhân thật không cần thiết.

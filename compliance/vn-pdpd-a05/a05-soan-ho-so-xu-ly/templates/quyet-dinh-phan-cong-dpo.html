@@ -2,11 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Quyết định phân công Bộ phận / Nhân sự Bảo vệ Dữ liệu Cá nhân (DPO)</title>
+  <title>Quyết định chỉ định Bộ phận / Nhân sự Bảo vệ Dữ liệu Cá nhân (DPO)</title>
   <style>
     @page {
       size: A4 portrait;
       margin: 20mm 15mm 20mm 30mm;
+      @top-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 12pt; }
+    }
+    @page :first {
+      @top-center { content: none; }
     }
     * { box-sizing: border-box; }
     body {
@@ -38,29 +42,22 @@
     @media print {
       body { background: #fff; }
       .draft-banner { display: none !important; }
-      .page {
-        width: auto;
-        min-height: auto;
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
-      }
+      .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
     }
-    .header-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 14pt;
-    }
-    .header-table td {
-      vertical-align: top;
-      text-align: center;
-      padding: 0 4pt;
-    }
+    .header-table { width: 100%; border-collapse: collapse; margin-bottom: 14pt; }
+    .header-table td { vertical-align: top; text-align: center; padding: 0 4pt; }
     .org-name { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
-    .doc-no { margin-top: 6pt; font-size: 12.5pt; }
+    .rule-org { border: 0; border-top: 1px solid #000; width: 35%; margin: 3pt auto 5pt auto; }
+    .doc-no { margin-top: 4pt; font-size: 12.5pt; }
     .motto-top { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
-    .motto-sub { font-size: 13pt; font-weight: bold; }
-    .rule-short { border: 0; border-top: 1px solid #000; width: 45%; margin: 3pt auto 6pt auto; }
+    .motto-sub {
+      display: inline-block;
+      font-size: 13pt;
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2pt;
+      margin-bottom: 6pt;
+    }
     .place-date { font-style: italic; font-size: 12.5pt; }
     .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 14pt 0 4pt 0; }
     .doc-subtitle { text-align: center; font-size: 13pt; font-weight: bold; margin: 0 0 10pt 0; }
@@ -86,7 +83,7 @@
 </head>
 <body>
   <div class="draft-banner">
-    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — QUYẾT ĐỊNH PHÂN CÔNG BỘ PHẬN / NHÂN SỰ BẢO VỆ DLCN (DPO) ĐÁP ỨNG TIÊU CHUẨN NGHỊ ĐỊNH 356/2025/NĐ-CP.
+    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — QUYẾT ĐỊNH CHỈ ĐỊNH DPO THEO ĐIỀU 33 LUẬT 91/2025/QH15 &amp; ĐIỀU 13–14 NĐ 356/2025/NĐ-CP.
   </div>
 
   <div class="page">
@@ -94,78 +91,59 @@
       <tr>
         <td style="width: 44%;">
           <div class="org-name">{{computed.orgNameUpper}}</div>
-          <hr class="rule-short" style="width: 35%;" />
+          <hr class="rule-org" />
           <div class="doc-no">Số: {{dpo.decisionNo}}</div>
         </td>
         <td style="width: 56%;">
           <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
-          <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
-          <hr class="rule-short" />
+          <div><span class="motto-sub">Độc lập - Tự do - Hạnh phúc</span></div>
           <div class="place-date">{{documentMeta.city}}, {{computed.dpoDecisionDateVn}}</div>
         </td>
       </tr>
     </table>
 
     <div class="doc-title">QUYẾT ĐỊNH</div>
-    <div class="doc-subtitle">Về việc phân công Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân (DPO)</div>
+    <div class="doc-subtitle">Về việc chỉ định Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân (DPO)</div>
 
     <div class="issuer-title">{{computed.legalRepTitleUpper}} {{computed.orgNameUpper}}</div>
 
     <p class="can-cu">Căn cứ Luật Doanh nghiệp hiện hành và Điều lệ tổ chức, hoạt động của {{organization.nameVi}};</p>
-    <p class="can-cu">Căn cứ {{legalBasis.law}};</p>
-    <p class="can-cu">Căn cứ {{legalBasis.decree}} quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân;</p>
-    <p class="can-cu">Xét yêu cầu tổ chức công tác bảo vệ dữ liệu cá nhân và năng lực chuyên môn của nhân sự tại đơn vị;</p>
+    <p class="can-cu">Căn cứ Điều 33 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;</p>
+    <p class="can-cu">Căn cứ Điều 13 và Điều 14 {{legalBasis.decree}} quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân;</p>
+    <p class="can-cu">Xét yêu cầu tổ chức công tác bảo vệ dữ liệu cá nhân và hồ sơ năng lực chuyên môn của nhân sự tại đơn vị;</p>
 
     <div class="decision-word">QUYẾT ĐỊNH:</div>
 
+    <p class="indent"><strong>Điều 1. Chỉ định Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân</strong></p>
     <p class="indent">
-      <strong>Điều 1. Phân công Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân</strong>
-    </p>
-    <p class="indent">
-      Phân công <strong>{{dpo.departmentName}}</strong> là Bộ phận chịu trách nhiệm bảo vệ dữ liệu cá nhân của {{organization.nameVi}}, đồng thời chỉ định Ông/Bà có thông tin dưới đây giữ vai trò Nhân sự phụ trách bảo vệ dữ liệu cá nhân (DPO):
+      Chỉ định <strong>{{dpo.departmentName}}</strong> là Bộ phận chịu trách nhiệm bảo vệ dữ liệu cá nhân của {{organization.nameVi}} (MST: {{organization.taxCode}}), đồng thời chỉ định Ông/Bà có thông tin dưới đây là Nhân sự phụ trách bảo vệ dữ liệu cá nhân (DPO):
     </p>
 
     <table class="info-grid">
-      <tr>
-        <td class="label">Họ và tên nhân sự phụ trách</td>
-        <td><strong>{{dpo.fullName}}</strong></td>
-      </tr>
-      <tr>
-        <td class="label">Chức danh / Vị trí công tác</td>
-        <td>{{dpo.title}}</td>
-      </tr>
-      <tr>
-        <td class="label">Điện thoại / Email công vụ</td>
-        <td>{{dpo.phone}} | {{dpo.email}}</td>
-      </tr>
-      <tr>
-        <td class="label">Trình độ đào tạo</td>
-        <td>{{dpo.educationLevel}} (đáp ứng yêu cầu từ Cao đẳng trở lên theo NĐ 356/2025/NĐ-CP)</td>
-      </tr>
-      <tr>
-        <td class="label">Kinh nghiệm công tác</td>
-        <td>{{dpo.yearsOfExperience}} năm trong lĩnh vực {{dpo.experienceDomain}} (đáp ứng yêu cầu tối thiểu 02 năm)</td>
-      </tr>
-      <tr>
-        <td class="label">Đào tạo chuyên môn BVDLCN</td>
-        <td>Đã hoàn thành đào tạo: <strong>{{computed.dpoTrainingVi}}</strong> — {{dpo.trainingCertificateNote}}</td>
-      </tr>
+      <tr><td class="label">Họ và tên nhân sự phụ trách</td><td><strong>{{dpo.fullName}}</strong></td></tr>
+      <tr><td class="label">Chức danh / Vị trí công tác</td><td>{{dpo.title}}</td></tr>
+      <tr><td class="label">Điện thoại / Email công vụ</td><td>{{dpo.phone}} | {{dpo.email}}</td></tr>
+      <tr><td class="label">Trình độ đào tạo (K2 Điều 13)</td><td>{{dpo.educationLevel}} (đáp ứng yêu cầu từ Cao đẳng trở lên theo NĐ 356/2025/NĐ-CP)</td></tr>
+      <tr><td class="label">Kinh nghiệm công tác (K2 Điều 13)</td><td>{{computed.dpoYearsFmt}} năm kể từ thời điểm tốt nghiệp trong lĩnh vực {{dpo.experienceDomain}} (đáp ứng tối thiểu 02 năm)</td></tr>
+      <tr><td class="label">Đào tạo bồi dưỡng BVDLCN (K2 Điều 13)</td><td>{{computed.dpoTrainingVi}} — {{dpo.trainingCertificateNote}}</td></tr>
+      <tr><td class="label">Thỏa thuận bảo mật DPO (K5 Điều 13)</td><td>{{computed.dpoConfidentialityVi}}</td></tr>
     </table>
 
-    <p class="indent">
-      <strong>Điều 2. Nhiệm vụ và quyền hạn của Bộ phận / Nhân sự bảo vệ dữ liệu cá nhân</strong>
-    </p>
+    <p class="indent"><strong>Điều 2. Chức năng, nhiệm vụ và quyền hạn (Điều 14 NĐ 356/2025/NĐ-CP)</strong></p>
     <ol>
-      <li>Tham mưu cho Lãnh đạo doanh nghiệp xây dựng, ban hành và giám sát việc thực thi Quy chế nội bộ, chính sách bảo mật và quy trình xử lý dữ liệu cá nhân tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</li>
-      <li>Chủ trì rà soát danh mục dữ liệu cá nhân (ROPA), lập và cập nhật định kỳ 06 tháng hoặc đột xuất trong 10 ngày đối với Hồ sơ Đánh giá tác động xử lý DLCN (Mẫu số 10) và Hồ sơ Đánh giá tác động chuyển DLCN xuyên biên giới (Mẫu số 09) gửi Cục A05 (Bộ Công an).</li>
-      <li>Làm đầu mối tiếp nhận, xử lý yêu cầu thực hiện quyền của chủ thể dữ liệu (quyền được biết, đồng ý, truy cập, chỉnh sửa, rút lại sự đồng ý, xóa dữ liệu) và đầu mối làm việc chính thức với Cục A05 (Bộ Công an).</li>
-      <li>Giám sát an toàn hệ thống thông tin, rà soát hợp đồng/phụ lục xử lý dữ liệu (DPA) với đối tác, nhà cung cấp dịch vụ trong nước và nước ngoài; tổ chức đào tạo nhận thức bảo vệ dữ liệu định kỳ cho nhân sự.</li>
-      <li>Điều phối ứng phó sự cố lộ lọt/vi phạm dữ liệu cá nhân và thực hiện nghĩa vụ thông báo tới Cục A05 (Bộ Công an) trong thời hạn <strong>72 giờ</strong> kể từ khi phát hiện vi phạm theo luật định.</li>
+      <li>Tham mưu cho Lãnh đạo doanh nghiệp xây dựng, ban hành và giám sát việc thực thi Quy chế nội bộ, chính sách bảo mật và quy trình xử lý dữ liệu cá nhân tuân thủ Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</li>
+      <li>Chủ trì rà soát danh mục DLCN (ROPA), lập, lưu trữ và cập nhật định kỳ 06 tháng hoặc đột xuất trong 10 ngày đối với Báo cáo DPIA (Mẫu số 10) và Báo cáo DTIA (Mẫu số 09) gửi Cục A05 (Bộ Công an).</li>
+      <li>Làm đầu mối tiếp nhận, giải quyết yêu cầu thực hiện quyền của chủ thể dữ liệu đúng thời hạn Điều 5 NĐ 356/2025 (phản hồi thủ tục trong 02 ngày làm việc, xem/sửa trong 10 ngày, rút đồng ý/hạn chế trong 15–20 ngày, xóa dữ liệu trong 20–30 ngày) và đầu mối làm việc chính thức với Cục A05.</li>
+      <li>Giám sát an toàn hệ thống, rà soát hợp đồng/phụ lục xử lý dữ liệu (DPA) với đối tác trong nước và nước ngoài; đề xuất kế hoạch đào tạo, bồi dưỡng nhận thức bảo vệ DLCN định kỳ (Khoản 6 Điều 13 NĐ 356/2025).</li>
+      <li>Điều phối ứng phó sự cố lộ lọt/vi phạm DLCN, lập biên bản xác nhận (Khoản 2 Điều 23 Luật 91), gửi Thông báo vi phạm theo <strong>Mẫu số 08</strong> tới Cục A05 trong <strong>72 giờ</strong> (Điều 28 NĐ 356) và thông báo trực tiếp chủ thể trong 72 giờ nếu sự cố liên quan dữ liệu vị trí hoặc sinh trắc học (Điều 29 NĐ 356).</li>
     </ol>
 
+    <p class="indent"><strong>Điều 3. Nghĩa vụ bảo mật và điều kiện bảo đảm (Khoản 5 &amp; 6 Điều 13 NĐ 356/2025)</strong></p>
     <p class="indent">
-      <strong>Điều 3. Hiệu lực thi hành</strong>
+      Nhân sự bảo vệ DLCN và các thành viên thuộc {{dpo.departmentName}} (nếu có — đều phải đáp ứng tiêu chuẩn Khoản 2 Điều 13) có nghĩa vụ ký và tuân thủ <strong>Thỏa thuận trách nhiệm bảo mật</strong> với doanh nghiệp. Doanh nghiệp có trách nhiệm bảo đảm nguồn lực, quyền độc lập chuyên môn và tổ chức đào tạo, bồi dưỡng định kỳ cho lực lượng bảo vệ DLCN.
     </p>
+
+    <p class="indent"><strong>Điều 4. Hiệu lực thi hành</strong></p>
     <p class="indent">
       Quyết định này có hiệu lực kể từ ngày ký. Các phòng, ban, bộ phận liên quan thuộc {{organization.nameVi}} và Ông/Bà <strong>{{dpo.fullName}}</strong> chịu trách nhiệm thi hành Quyết định này./.
     </p>
@@ -174,7 +152,7 @@
       <tr>
         <td class="noi-nhan">
           <strong><em>Nơi nhận:</em></strong><br />
-          - Như Điều 3;<br />
+          - Như Điều 4;<br />
           - Cục A05 — Bộ Công an (đính kèm hồ sơ DPIA/DTIA);<br />
           - Lưu: VT, Nhân sự, BVDLCN.
         </td>

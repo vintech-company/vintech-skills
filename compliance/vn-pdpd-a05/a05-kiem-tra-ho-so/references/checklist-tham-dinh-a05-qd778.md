@@ -1,6 +1,11 @@
-# Bảng Kiểm Thẩm Định Hồ Sơ Cục A05 — Theo Quyết Định 778/QĐ-BCA-A05 (2026)
+# Bảng Kiểm Thẩm Định Hồ Sơ Cục A05 — Chuẩn Pháp Luật 2026
 
-> **Căn cứ:** Luật Bảo vệ dữ liệu cá nhân `91/2025/QH15` (`01/01/2026`), Nghị định `356/2025/NĐ-CP` (`01/01/2026`), Quyết định `778/QĐ-BCA-A05` (`09/02/2026`) và Nghị định `30/2020/NĐ-CP`.
+> **Căn cứ pháp lý hiệu lực tính đến 12/2026:**
+> - **Luật Bảo vệ dữ liệu cá nhân số `91/2025/QH15`** (hiệu lực `01/01/2026`).
+> - **Nghị định `356/2025/NĐ-CP`** (hiệu lực `01/01/2026`, thay thế hoàn toàn NĐ `13/2023/NĐ-CP`).
+> - **Quyết định `778/QĐ-BCA-A05`** (ban hành `09/02/2026` — công bố 06 TTHC mới, thẩm quyền tập trung tại **Cục A05 — Bộ Công an**, không phân cấp Công an cấp tỉnh).
+> - **Nghị định `330/2026/NĐ-CP`** (ban hành & hiệu lực **`19/08/2026`** — xử phạt vi phạm hành chính lĩnh vực an ninh mạng & BVDLCN).
+> - **Nghị định `30/2020/NĐ-CP`** (thể thức văn bản hành chính A4).
 
 ---
 
@@ -8,62 +13,48 @@
 
 | Nghĩa vụ / Thủ tục | Thời hạn luật định | Căn cứ pháp lý | Ghi chú kiểm tra |
 |---|---|---|---|
-| **Nộp Hồ sơ DPIA lần đầu** (`Mẫu 02a/02b` + `Mẫu 10`) | **Trong vòng 60 ngày** kể từ ngày đầu tiên xử lý DLCN | Điều 21 Luật 91/2025, NĐ 356/2025, QĐ 778/QĐ-BCA-A05 | Kiểm tra `submissionDate - firstProcessingDate <= 60` |
-| **Nộp Hồ sơ DTIA lần đầu** (`Mẫu 01a/01b` + `Mẫu 09`) | **Trong vòng 60 ngày** kể từ ngày đầu tiên chuyển DLCN xuyên biên giới | Điều 20 Luật 91/2025, NĐ 356/2025, QĐ 778 | Kiểm tra `submissionDate - firstTransferDate <= 60` |
-| **Cập nhật hồ sơ định kỳ** (`Mẫu 03a/03b` + `Mẫu 09/10`) | **06 tháng / lần** khi phát sinh mục đích mới hoặc thay đổi Bên kiểm soát/Xử lý/Bên thứ ba | Điều 22 Luật 91/2025 & Khoản 1 Điều 20 NĐ 356/2025 | Lập lịch nhắc định kỳ cho DPO |
-| **Cập nhật hồ sơ đột xuất** (`Mẫu 03a/03b` + `Mẫu 09/10`) | **Trong vòng 10 ngày** khi tổ chức lại/sáp nhập/giải thể/phá sản, đổi đơn vị dịch vụ DPO, hoặc đổi ngành nghề liên quan DLCN | Điều 22 Luật 91/2025 & Điều 20 NĐ 356/2025 | Ưu tiên xử lý ngay khi có biến động ĐKKD/DPO |
-| **Thông báo vi phạm/lộ lọt DLCN** | **Trong vòng 72 giờ** kể từ khi phát hiện vi phạm | Điều 23 Luật 91/2025 & NĐ 356/2025 | Bắt buộc có trong Quy chế nội bộ & Phụ lục DPA |
-| **Thời hạn Cục A05 thẩm định** | **15 ngày** kể từ ngày nhận đủ hồ sơ hợp lệ | QĐ 778/QĐ-BCA-A05 | Theo dõi trạng thái trên Cổng DVC Bộ Công an |
-| **Thời hạn hoàn thiện khi A05 yêu cầu bổ sung** | **30 ngày** kể từ ngày nhận văn bản yêu cầu | NĐ 356/2025 & QĐ 778 | Không bỏ sót thông báo qua email/bưu chính |
+| **Nộp DPIA lần đầu** (`Mẫu 02a/02b` + `Mẫu 10`) | **Trong vòng 60 ngày** từ ngày đầu tiên xử lý DLCN | K1 Điều 21 Luật 91; Điều 19 NĐ 356 | Áp dụng cho Bên kiểm soát / K&XL (Bên xử lý lập & lưu theo K3 Đ21) |
+| **Nộp DTIA lần đầu** (`Mẫu 01a/01b` + `Mẫu 09`) | **Trong vòng 60 ngày** từ ngày đầu tiên chuyển xuyên biên giới | Điều 20 Luật 91; Điều 17–18 NĐ 356 | SME / siêu nhỏ / HKD **KHÔNG** được miễn nghĩa vụ này |
+| **Cập nhật định kỳ** (`Mẫu 03a/03b` + `Mẫu 09/10`) | **06 tháng / lần** khi có mục đích mới hoặc đổi Bên kiểm soát/Xử lý/Bên thứ ba | Điều 22 Luật 91; K1 Điều 20 NĐ 356 | Không tính lỗi quá hạn 60 ngày cho lần cập nhật |
+| **Cập nhật đột xuất** (`Mẫu 03a/03b` + `Mẫu 09/10`) | **Trong vòng 10 ngày (ngày lịch)** khi tổ chức lại/giải thể/phá sản, đổi DV DPO, đổi ngành nghề DLCN | Điều 22 Luật 91; K2 Điều 20 NĐ 356 | Tính từ `changeEventDate` |
+| **Thực hiện quyền chủ thể dữ liệu** | Phản hồi thủ tục **02 ngày làm việc**; xem/sửa **10 ngày**; rút đồng ý/hạn chế **15 ngày** (**20 ngày** nếu có bên xử lý); **xóa 20 ngày** (**30 ngày** nếu có bên xử lý) | Điều 4, 10, 14 Luật 91; **Điều 5 NĐ 356** | Gia hạn tối đa 01 lần ≤ 20 ngày trong trường hợp phức tạp |
+| **Thông báo sự cố vi phạm DLCN** | **Trong vòng 72 giờ** gửi A05 theo **`Mẫu số 08`** + lập biên bản xác nhận; đồng thời báo trực tiếp chủ thể trong **72 giờ** nếu lộ dữ liệu vị trí/sinh trắc học | Điều 23 Luật 91; **Điều 28–29 NĐ 356** | Phạt 40–70tr theo Đ54 NĐ 330/2026 nếu chậm/không báo |
+| **Cục A05 thẩm định & yêu cầu bổ sung** | Thẩm định **15 ngày (không tính ngày nghỉ lễ, Tết)**; bổ sung trong **30 ngày** | QĐ `778/QĐ-BCA-A05`; NĐ 356 | Theo dõi liên tục trên Cổng DVC Bộ Công an |
 
 ---
 
-## 2. Danh mục giấy tờ bắt buộc theo từng thủ tục (QĐ 778/QĐ-BCA-A05)
+## 2. Chế tài xử phạt trọng yếu theo `Nghị định 330/2026/NĐ-CP` (19/08/2026 — mức tổ chức; cá nhân = 1/2)
 
-### 2.1. Thủ tục nộp Hồ sơ Đánh giá tác động xử lý DLCN (DPIA)
-- [ ] **Thông báo gửi hồ sơ:** `Mẫu số 02a` (tổ chức) hoặc `Mẫu số 02b` (cá nhân) — đúng số văn bản, ngày, kính gửi Cục A05 (Bộ Công an), ký & đóng dấu/ký số.
-- [ ] **Báo cáo DPIA:** `Mẫu số 10` — đầy đủ **Phần A** (I. Thông tin chung & DPO 8.1–8.3; II. 12 mục hoạt động xử lý; III. Đánh giá tác động `2.1`/`2.2`/`2.3` kèm ngưỡng >100.000 cơ bản / >10.000 nhạy cảm + Ma trận Rủi ro; IV. Phụ lục đính kèm) và **Phần B** (Bên kiểm soát / Bên xử lý / Bên thứ ba).
-- [ ] **Bản sao Giấy chứng nhận đăng ký doanh nghiệp / Quyết định thành lập** (rõ nét, khớp thông tin pháp nhân mới nhất).
-- [ ] **Bản sao Quyết định chỉ định Bộ phận/Nhân sự DPO** (nội bộ) HOẶC **Bản sao Hợp đồng thuê tổ chức dịch vụ bảo vệ DLCN** (bên ngoài).
-- [ ] **Biểu mẫu Bản đồng ý xử lý DLCN (Consent Form)** đính kèm (đúng Điều 9, 10, 14, 19 Luật 91/2025, mặc định không tích sẵn, khớp địa chỉ/MST/DPO với Mẫu 02a & Mẫu 10).
-- [ ] **Bản sao Hợp đồng / Phụ lục xử lý dữ liệu (DPA)** với Bên xử lý hoặc Bên thứ ba (nếu có).
-
-### 2.2. Thủ tục nộp Hồ sơ Đánh giá tác động chuyển DLCN xuyên biên giới (DTIA)
-- [ ] **Thông báo gửi hồ sơ:** `Mẫu số 01a` (tổ chức) hoặc `Mẫu số 01b` (cá nhân).
-- [ ] **Báo cáo DTIA:** `Mẫu số 09` — đầy đủ Phần A (Bên chuyển & DPO) và Phần B (từng Bên nhận ở nước ngoài, quốc gia, địa chỉ, mục đích, loại DLCN, số lượng chủ thể, đánh giá rủi ro, biện pháp bảo vệ, **ý kiến của DPO**).
-- [ ] **Bản sao Giấy chứng nhận đăng ký doanh nghiệp / Quyết định thành lập**.
-- [ ] **Bản sao Quyết định phân công DPO** hoặc **Hợp đồng dịch vụ DPO**.
-- [ ] **Bản sao Hợp đồng / Thỏa thuận / Phụ lục DPA** thể hiện ràng buộc trách nhiệm giữa Bên chuyển và Bên nhận ở nước ngoài.
-
-### 2.3. Thủ tục cập nhật Hồ sơ (DPIA / DTIA)
-- [ ] **Thông báo cập nhật:** `Mẫu số 03a` (tổ chức) hoặc `Mẫu số 03b` (cá nhân).
-- [ ] **Báo cáo cập nhật:** `Mẫu số 10` và/hoặc `Mẫu số 09` thể hiện rõ phần nội dung thay đổi.
-- [ ] **Tài liệu chứng minh thay đổi:** ĐKKD mới, Quyết định DPO mới, DPA mới...
+| Điều khoản | Hành vi vi phạm tiêu biểu | Mức phạt tiền (tổ chức) & Biện pháp khắc phục |
+|---|---|---|
+| **Điều 54** | Chậm/không thông báo vi phạm DLCN trong 72 giờ | **40 – 70 triệu đồng** |
+| **Điều 55** | Không lập/không gửi/không cập nhật DPIA; **làm giả số liệu / khai sai thông tin DPIA** | **20 – 30 triệu** (không lập/nộp); **50 – 100 triệu đồng + buộc dừng hoạt động xử lý DLCN** (khai sai/làm giả) |
+| **Điều 56** | Không lập/nộp DTIA; không có hợp đồng/DPA ràng buộc; làm lộ mất dữ liệu hoặc tiếp tục chuyển trái phép | **30 – 100 triệu đồng**; trường hợp nghiêm trọng: **1% – 5% doanh thu** năm trước tại VN (hoặc tới **3 tỷ đồng**) |
+| **Điều 57** | Không bố trí DPO; DPO không đủ chuẩn Đ13–16; **không ký Thỏa thuận bảo mật với DPO (K5 Đ13)** | **10 – 30 triệu đồng** + buộc kiện toàn nhân sự & ký thỏa thuận bảo mật |
 
 ---
 
-## 3. Tiêu chuẩn bắt buộc đối với Nhân sự / Bộ phận DPO (NĐ 356/2025/NĐ-CP)
-Khi tổ chức tự bố trí DPO nội bộ, bắt buộc kiểm tra đủ **03 điều kiện**:
-1. **Bằng cấp:** Tốt nghiệp từ **Cao đẳng trở lên**.
-2. **Thâm niên:** Tối thiểu **02 năm kinh nghiệm** làm việc liên quan đến pháp chế, công nghệ thông tin, an ninh mạng, quản trị rủi ro hoặc bảo vệ dữ liệu.
-3. **Đào tạo:** Đã hoàn thành **đào tạo chuyên môn, nghiệp vụ về bảo vệ dữ liệu cá nhân** theo quy định.
+## 3. Danh mục giấy tờ theo QĐ `778/QĐ-BCA-A05`
 
-*(Nếu doanh nghiệp chưa có nhân sự nội bộ đủ chuẩn → phải thuê tổ chức cung cấp dịch vụ bảo vệ DLCN bên ngoài có hợp đồng rõ ràng.)*
+### 3.1. Thủ tục DPIA (`Mẫu 02a/02b` + `Mẫu 10`)
+- [ ] **Thông báo gửi hồ sơ:** `Mẫu số 02a` (tổ chức) / `Mẫu số 02b` (cá nhân) — **01 bản chính**.
+- [ ] **Báo cáo DPIA:** `Mẫu số 10` — **01 bản chính** đủ **Phần A** (I. Thông tin chung & DPO; II. 12 mục + SLA Điều 5 + AI/Big Data Điều 29; III. Tác động 2.1/2.2/2.3 với ngưỡng >100.000 cơ bản / >10.000 nhạy cảm + Ma trận rủi ro; IV. Phụ lục) và **Phần B** (Bên kiểm soát / Bên xử lý / Bên thứ ba).
+- [ ] **Quyết định / Văn bản chỉ định DPO** (nội bộ) hoặc **Hợp đồng dịch vụ BVDLCN** (thuê ngoài) — **01 bản sao**.
+- [ ] **Giấy tờ chứng minh năng lực DPO** (bằng Cao đẳng+, xác nhận thâm niên ≥ 2 năm nội bộ / ≥ 3 năm cá nhân ngoài kể từ tốt nghiệp, chứng nhận đào tạo, hoặc danh sách ≥ 3 nhân sự tổ chức ngoài theo Đ13–16) & **Thỏa thuận trách nhiệm bảo mật DPO (K5 Điều 13)** — **bản sao**.
+- [ ] **Hợp đồng / Thỏa thuận xử lý DLCN (DPA)** với Bên xử lý/Bên thứ ba (nếu có) — **01 bản sao**.
+- [ ] **Tài liệu bổ trợ/đối chiếu:** Biểu mẫu **Bản đồng ý tách từng mục đích** (khi xử lý dựa trên đồng ý theo Điều 9 Luật 91 & Điều 6 NĐ 356), bản sao GCNĐKDN, Quy chế nội bộ BVDLCN/ATTT.
+
+### 3.2. Thủ tục DTIA (`Mẫu 01a/01b` + `Mẫu 09`)
+- [ ] **Thông báo:** `Mẫu số 01a` (tổ chức) / `Mẫu số 01b` (cá nhân) — **01 bản chính**.
+- [ ] **Báo cáo DTIA:** `Mẫu số 09` — **01 bản chính** đủ Phần A & Phần B (gồm đánh giá mức độ bảo vệ tương đương của pháp luật nước nhận, cơ chế khiếu nại/bồi thường và ý kiến DPO; số bên nhận khớp 100% với `Mẫu 01a`).
+- [ ] **Bản sao QĐ DPO / HĐ dịch vụ DPO** + **giấy tờ chứng minh năng lực DPO**.
+- [ ] **Bản sao Hợp đồng / Phụ lục DPA** đủ **07 điều khoản Điều 17 NĐ 356** cho **từng Bên nhận ở nước ngoài**.
+
+### 3.3. Thủ tục Cập nhật (`Mẫu 03a/03b`)
+- [ ] `Mẫu số 03a/03b` (ghi rõ Số/Ngày hồ sơ trước, loại DPIA/DTIA, bảng đối chiếu Nội dung cũ → Nội dung mới) + `Mẫu 10`/`Mẫu 09` cập nhật + tài liệu chứng minh thay đổi.
 
 ---
 
-## 4. Các lỗi phổ biến nhất khiến hồ sơ bị Cục A05 yêu cầu bổ sung
-1. **Nhầm biểu mẫu cũ của NĐ 13/2023/NĐ-CP** (nộp `Mẫu 03` / `Mẫu 04` cũ thay vì `Mẫu 02a/10` hoặc `Mẫu 01a/09` theo NĐ 356/2025 & QĐ 778/QĐ-BCA-A05).
-2. **Sót ký tự mẫu / chỗ trống** (`[CẦN DOANH NGHIỆP ĐIỀN]`, `{{...}}`, `...`) hoặc sai lệch tên công ty/MST/địa chỉ giữa các tệp.
-3. **Không khai báo DLCN nhạy cảm thực tế có xử lý:** Quên ảnh CCCD (Điều 4.9), dữ liệu sức khỏe học sinh (Điều 4.4), lịch sử giao dịch ngân hàng/học phí (Điều 4.10), theo dõi hành vi/cookie (Điều 4.11) hoặc dữ liệu trẻ em (Điều 4.12).
-4. **Mục đích xử lý và biện pháp bảo mật ghi quá chung chung:** Chỉ ghi 1–2 dòng *"phục vụ hoạt động kinh doanh"* và *"bảo mật theo quy định pháp luật"* mà không nêu cơ chế kỹ thuật cụ thể.
-5. **Thiếu đánh giá tác động 03 khía cạnh (`2.1`, `2.2`, `2.3`)** trong `Mẫu 10` hoặc thiếu **ý kiến DPO** trong `Mẫu 09`.
-6. **Không có bằng chứng ràng buộc pháp lý (DPA)** với nhà cung cấp Cloud/SaaS ở nước ngoài.
-7. **Người ký không đúng thẩm quyền:** Phó Giám đốc/Trưởng phòng ký thay nhưng không đính kèm Giấy ủy quyền hợp lệ của Người đại diện pháp luật.
-
----
-
-## 5. Kênh nộp hồ sơ chính thức tới Cục A05 (Bộ Công an)
-- **Trực tuyến (Khuyến nghị):** Cổng Dịch vụ công Bộ Công an (`https://dichvucong.bocongan.gov.vn`) hoặc Cổng thông tin quốc gia về bảo vệ dữ liệu cá nhân (`https://baovedlcn.gov.vn`) — ký số bằng chữ ký số tổ chức.
-- **Trực tiếp hoặc qua dịch vụ bưu chính công ích:** Nộp bộ hồ sơ bản giấy có ký sống & đóng dấu đỏ tới **Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05) — Bộ Công an**.
-- **Lưu ý hậu kiểm:** Luôn lưu 01 bản chính tại trụ sở doanh nghiệp và giữ mã biên nhận nộp hồ sơ để phục vụ thanh tra, kiểm tra.
+## 4. Kênh nộp chính thức tới Cục A05 (Bộ Công an)
+- **Trực tuyến (Khuyến nghị):** Cổng Dịch vụ công Bộ Công an (`https://dichvucong.bocongan.gov.vn`) hoặc Cổng thông tin quốc gia về bảo vệ DLCN (`https://baovedlcn.gov.vn`) — ký số bằng chữ ký số tổ chức.
+- **Trực tiếp hoặc qua bưu chính:** Nộp 01 bộ bản giấy ký sống, đóng dấu đỏ tới **Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05) — Bộ Công an** (*Lô E2, KĐT mới Cầu Giấy, đường Dương Đình Nghệ, Cầu Giấy, Hà Nội — xác nhận lại địa giới phường/xã cập nhật trên `dichvucong.bocongan.gov.vn` trước khi gửi bưu chính*).

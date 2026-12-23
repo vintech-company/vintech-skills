@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "2026.3",
+  "legalBasis": {
+    "law": "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Điều 4, 8, 9, 10, 14, 17, 19, 20, 21, 22, 23, 24, 25, 29, 33, 38)",
+    "decree": "Nghị định số 356/2025/NĐ-CP ngày 31/12/2025",
+    "decision": "Quyết định số 778/QĐ-BCA-A05 ngày 09/02/2026 của Bộ Công an",
+    "sanctionsDecree": "Nghị định số 330/2026/NĐ-CP ngày 19/08/2026 về xử phạt VPHC lĩnh vực ANM & BVDLCN"
+  },
+  "organization": {
+    "submitterType": "organization",
+    "nameVi": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN ĐẦY ĐỦ THEO ĐKKD]",
+    "nameEn": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN TIẾNG ANH NẾU CÓ]",
+    "shortName": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN VIẾT TẮT]",
+    "enterpriseType": "[CẦN DOANH NGHIỆP ĐIỀN - LOẠI HÌNH DN: CÔNG TY CỔ PHẦN / TNHH / HKD]",
+    "taxCode": "[CẦN DOANH NGHIỆP ĐIỀN - MÃ SỐ DOANH NGHIỆP / MST]",
+    "businessLicenseNo": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ GCN ĐKDN]",
+    "businessLicenseDate": "",
+    "businessLicenseIssuer": "[CẦN DOANH NGHIỆP ĐIỀN - CƠ QUAN CẤP ĐKKD]",
+    "headquartersAddress": "[CẦN DOANH NGHIỆP ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH THEO ĐKKD]",
+    "contactAddress": "[CẦN DOANH NGHIỆP ĐIỀN - ĐỊA CHỈ LIÊN HỆ / GIAO DỊCH]",
+    "phone": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ ĐIỆN THOẠI]",
+    "email": "[CẦN DOANH NGHIỆP ĐIỀN - EMAIL CƠ QUAN]",
+    "website": "[CẦN DOANH NGHIỆP ĐIỀN - WEBSITE]",
+    "businessSectors": [],
+    "branchCount": 0,
+    "enterpriseSize": "[CẦN DOANH NGHIỆP ĐIỀN - household|micro|small|medium|large]",
+    "isStartup": false,
+    "legalRepresentative": {
+      "fullName": "[CẦN DOANH NGHIỆP ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN PHÁP LUẬT]",
+      "title": "[CẦN DOANH NGHIỆP ĐIỀN - CHỨC DANH]"
+    }
+  },
+  "dpo": {
+    "mode": "internal",
+    "departmentName": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN BỘ PHẬN BVDLCN]",
+    "decisionNo": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ QUYẾT ĐỊNH PHÂN CÔNG DPO]",
+    "decisionDate": "",
+    "fullName": "[CẦN DOANH NGHIỆP ĐIỀN - HỌ TÊN NHÂN SỰ DPO]",
+    "title": "[CẦN DOANH NGHIỆP ĐIỀN - CHỨC VỤ DPO]",
+    "phone": "[CẦN DOANH NGHIỆP ĐIỀN - SĐT DPO]",
+    "email": "[CẦN DOANH NGHIỆP ĐIỀN - EMAIL DPO]",
+    "educationLevel": "[CẦN DOANH NGHIỆP ĐIỀN - Cao đẳng / Đại học / Thạc sĩ...]",
+    "yearsOfExperience": null,
+    "experienceDomain": "[CẦN DOANH NGHIỆP ĐIỀN - LĨNH VỰC KINH NGHIỆM KỂ TỪ TỐT NGHIỆP]",
+    "hasSpecializedTraining": false,
+    "trainingCertificateNote": "[CẦN DOANH NGHIỆP ĐIỀN - THÔNG TIN ĐÀO TẠO BỒI DƯỠNG BVDLCN]",
+    "hasConfidentialityAgreement": false,
+    "externalType": null,
+    "externalVendor": null,
+    "externalPersonnelCount": null
+  },
+  "processing": {
+    "role": "[CẦN DOANH NGHIỆP ĐIỀN - Bên kiểm soát và xử lý dữ liệu cá nhân]",
+    "rolesFlags": {
+      "isControllerOrBoth": true,
+      "isProcessor": false,
+      "isPureThirdParty": false,
+      "processorScopeNote": ""
+    },
+    "systemName": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN HỆ THỐNG / CÁC SẢN PHẨM GỘP]",
+    "systems": [],
+    "firstProcessingDate": "",
+    "submissionDate": "",
+    "lastUpdatedDate": null,
+    "changeEventDate": null,
+    "previousSubmissionRef": "",
+    "updateTargetScope": "dpia",
+    "updateTriggerType": "initial",
+    "updateReason": "",
+    "updateChanges": [],
+    "totalEstimatedSubjects": null,
+    "totalEstimatedSensitiveSubjects": null,
+    "providesDataProcessingService": false,
+    "participatesDataExchange": false,
+    "processesChildrenData": false,
+    "requiresConsent": true,
+    "usesAiBigDataCloud": false,
+    "aiBigDataCloudNote": "",
+    "dataSubjectGroups": [],
+    "purposes": [],
+    "basicDataCategories": [],
+    "sensitiveDataCategories": [],
+    "dataFlowDescription": "[CẦN DOANH NGHIỆP ĐIỀN - MÔ TẢ LUỒNG XỬ LÝ THỰC TẾ ĐÃ XÁC MINH TRONG HỆ THỐNG]",
+    "consentMechanism": "[CẦN DOANH NGHIỆP ĐIỀN - CƠ CHẾ XIN ĐỒNG Ý OPT-IN TÁCH TỪNG MỤC ĐÍCH THEO Đ9 LUẬT 91 & Đ6 NĐ 356]",
+    "consentCheckboxes": [],
+    "subjectRightsSla": "Phản hồi hướng dẫn thủ tục trong 02 ngày làm việc; cung cấp/xem/chỉnh sửa trong 10 ngày; thực hiện rút đồng ý/hạn chế/phản đối trong 15 ngày (20 ngày nếu có bên xử lý/bên thứ ba); xóa dữ liệu trong 20 ngày (tối đa 30 ngày nếu cần phối hợp bên xử lý/bên thứ ba) theo Điều 5 Nghị định 356/2025/NĐ-CP.",
+    "retentionAndDeletionPolicy": "[CẦN DOANH NGHIỆP ĐIỀN - THỜI HẠN LƯU TRỮ & QUY TRÌNH XÓA 20/30 NGÀY THEO Đ14 LUẬT 91 & Đ5 NĐ 356]",
+    "dataTransferDomestic": {
+      "hasDomesticTransfer": false,
+      "isPaidTransfer": false,
+      "recipients": []
+    },
+    "technicalMeasures": [],
+    "organizationalMeasures": [],
+    "infrastructureMeasures": "[CẦN DOANH NGHIỆP ĐIỀN - HẠ TẦNG MÁY CHỦ/DC THỰC TẾ, KHÔNG KHAI KHỐNG]",
+    "notImplementedYetOrPlanned": [],
+    "securityTestingAndAudit": "[CẦN DOANH NGHIỆP ĐIỀN - HOẠT ĐỘNG KIỂM TRA ATTT THỰC TẾ HOẶC KẾ HOẠCH]",
+    "complianceSelfAssessment": "[CẦN DOANH NGHIỆP ĐIỀN - KẾT QUẢ TỰ ĐÁNH GIÁ TUÂN THỦ THỰC TẾ]",
+    "impactOverview": "[CẦN DOANH NGHIỆP ĐIỀN - ĐÁNH GIÁ TỔNG QUAN SỰ CẦN THIẾT, THUẬN LỢI, RỦI RO]",
+    "riskAssessments": [],
+    "relatedParties": {
+      "controllers": [],
+      "processors": [],
+      "thirdParties": []
+    },
+    "abbreviations": []
+  },
+  "crossBorder": {
+    "hasCrossBorderTransfer": false,
+    "firstTransferDate": "",
+    "submissionDate": "",
+    "transfers": []
+  },
+  "attachments": {
+    "hasBusinessLicenseCopy": false,
+    "hasDpoDecision": false,
+    "hasDpoQualificationProofs": false,
+    "hasDpaContracts": false,
+    "hasConsentProof": false,
+    "otherDocuments": []
+  },
+  "documentMeta": {
+    "city": "[CẦN DOANH NGHIỆP ĐIỀN - TỈNH/THÀNH PHỐ]",
+    "documentDate": "",
+    "noticeNoDpia": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ THÔNG BÁO DPIA]",
+    "noticeNoDtia": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ THÔNG BÁO DTIA]",
+    "noticeNoUpdate": "[CẦN DOANH NGHIỆP ĐIỀN - SỐ THÔNG BÁO CẬP NHẬT]"
+  }
+}

@@ -2,11 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Phụ lục Thỏa thuận Xử lý và Chuyển giao Dữ liệu Cá nhân (DPA)</title>
+  <title>Phụ lục Thỏa thuận Chuyển giao và Xử lý Dữ liệu Cá nhân (DPA — Điều 17 NĐ 356)</title>
   <style>
     @page {
       size: A4 portrait;
       margin: 20mm 15mm 20mm 30mm;
+      @top-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 12pt; }
+    }
+    @page :first {
+      @top-center { content: none; }
     }
     * { box-sizing: border-box; }
     body {
@@ -38,18 +42,17 @@
     @media print {
       body { background: #fff; }
       .draft-banner { display: none !important; }
-      .page {
-        width: auto;
-        min-height: auto;
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
-      }
+      .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
     }
     .motto-center { text-align: center; margin-bottom: 12pt; }
     .motto-top { font-size: 12.5pt; font-weight: bold; text-transform: uppercase; }
-    .motto-sub { font-size: 13pt; font-weight: bold; }
-    .rule-short { border: 0; border-top: 1px solid #000; width: 32%; margin: 3pt auto 6pt auto; }
+    .motto-sub {
+      display: inline-block;
+      font-size: 13pt;
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2pt;
+    }
     .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 12pt 0 4pt 0; }
     .doc-subtitle { text-align: center; font-size: 12pt; font-style: italic; margin: 0 0 12pt 0; }
     h3 { font-size: 13pt; font-weight: bold; margin: 10pt 0 5pt 0; }
@@ -70,22 +73,19 @@
 </head>
 <body>
   <div class="draft-banner">
-    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — PHỤ LỤC THỎA THUẬN XỬ LÝ &amp; CHUYỂN GIAO DỮ LIỆU CÁ NHÂN (DPA) ĐÍNH KÈM HỒ SƠ A05.
+    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — PHỤ LỤC THỎA THUẬN CHUYỂN GIAO &amp; XỬ LÝ DLCN (DPA — ĐỦ 07 ĐIỀU KHOẢN ĐIỀU 17 NĐ 356/2025/NĐ-CP).
   </div>
 
   <div class="page">
     <div class="motto-center">
       <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
-      <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
-      <hr class="rule-short" />
+      <div><span class="motto-sub">Độc lập - Tự do - Hạnh phúc</span></div>
     </div>
 
-    <div class="doc-title">PHỤ LỤC THỎA THUẬN XỬ LÝ VÀ CHUYỂN GIAO DỮ LIỆU CÁ NHÂN (DPA)</div>
-    <div class="doc-subtitle">(Đính kèm Hợp đồng dịch vụ chính: {{computed.dtiaPrimaryContractRef}})</div>
+    <div class="doc-title">PHỤ LỤC THỎA THUẬN CHUYỂN GIAO VÀ XỬ LÝ DỮ LIỆU CÁ NHÂN (DPA)</div>
+    <div class="doc-subtitle">(Đính kèm Hợp đồng dịch vụ chính: {{computed.dtiaPrimaryContractRef}} — Đáp ứng Điều 17 NĐ 356/2025/NĐ-CP)</div>
 
-    <p class="indent">
-      Hôm nay, {{computed.documentDateVn}}, tại {{documentMeta.city}}, các Bên gồm:
-    </p>
+    <p class="indent">Hôm nay, {{computed.documentDateVn}}, tại {{documentMeta.city}}, các Bên gồm:</p>
 
     <p><strong>BÊN A (BÊN CHUYỂN / BÊN KIỂM SOÁT DỮ LIỆU CÁ NHÂN): {{computed.orgNameUpper}}</strong></p>
     <ul>
@@ -104,40 +104,39 @@
     </ul>
 
     <p class="indent">
-      Hai Bên cùng thống nhất ký kết Phụ lục Thỏa thuận xử lý và chuyển giao dữ liệu cá nhân ("Phụ lục DPA") nhằm đảm bảo tuân thủ {{legalBasis.law}} và {{legalBasis.decree}} của nước Cộng hòa xã hội chủ nghĩa Việt Nam với các điều khoản sau:
+      Hai Bên thống nhất ký kết Phụ lục Thỏa thuận chuyển giao và xử lý dữ liệu cá nhân ("Phụ lục DPA") nhằm ràng buộc đầy đủ 07 nhóm trách nhiệm pháp lý theo Điều 20 {{legalBasis.law}} và Điều 17 {{legalBasis.decree}}:
     </p>
 
-    <h3>Điều 1. Phạm vi, mục đích và danh mục dữ liệu cá nhân được ủy thác</h3>
+    <h3>Điều 1. Mục đích, cơ sở pháp lý, đối tượng và danh mục dữ liệu cá nhân chuyển giao</h3>
     <p class="indent">
-      Bên B chỉ được tiếp nhận, lưu trữ và xử lý dữ liệu cá nhân theo đúng chỉ thị bằng văn bản của Bên A, trong phạm vi dịch vụ và thời hạn quy định dưới đây; nghiêm cấm sử dụng dữ liệu cá nhân cho mục đích riêng, quảng cáo, bán dữ liệu hoặc huấn luyện mô hình AI bên ngoài khi chưa có sự chấp thuận bằng văn bản của Bên A:
+      Cơ sở pháp lý của việc chuyển giao dựa trên sự đồng ý hợp lệ của chủ thể dữ liệu theo Điều 9 Luật 91/2025/QH15 và hợp đồng dịch vụ giữa hai Bên. Bên B chỉ được xử lý dữ liệu cá nhân theo đúng chỉ thị bằng văn bản của Bên A trong phạm vi dưới đây; nghiêm cấm sử dụng dữ liệu cho mục đích riêng, bán dữ liệu hoặc huấn luyện mô hình AI khi chưa có văn bản chấp thuận của Bên A:
     </p>
     {{{html.dpaScopeTable}}}
 
-    <h3>Điều 2. Nghĩa vụ bảo mật kỹ thuật và tổ chức của Bên B</h3>
+    <h3>Điều 2. Trách nhiệm bảo vệ dữ liệu cá nhân của các Bên</h3>
     <ol>
-      <li>Áp dụng đầy đủ các biện pháp kỹ thuật và quản lý phù hợp để bảo vệ dữ liệu cá nhân khỏi hành vi truy cập trái phép, mất mát, rò rỉ, phá hủy hoặc làm sai lệch (bao gồm mã hóa đường truyền TLS 1.2+, mã hóa lưu trữ AES-256, kiểm soát truy cập theo nguyên tắc đặc quyền tối thiểu và ghi nhận nhật ký truy cập).</li>
-      <li>Đảm bảo mọi nhân sự của Bên B có quyền tiếp cận dữ liệu cá nhân đều chịu ràng buộc nghĩa vụ bảo mật (NDA) và được đào tạo về bảo vệ dữ liệu.</li>
-      <li>Chỉ được sử dụng Bên xử lý phụ (Sub-processor) khi đã thông báo trước bằng văn bản cho Bên A và áp đặt nghĩa vụ bảo vệ dữ liệu tương đương lên Bên xử lý phụ.</li>
+      <li>Bên B áp dụng đầy đủ biện pháp kỹ thuật và tổ chức phù hợp để bảo vệ DLCN khỏi truy cập trái phép, mất mát, rò rỉ hoặc làm sai lệch (mã hóa truyền tải TLS 1.2+, mã hóa lưu trữ AES-256, kiểm soát truy cập tối thiểu và ghi nhận nhật ký truy cập).</li>
+      <li>Mọi nhân sự của Bên B tiếp cận DLCN đều phải chịu ràng buộc bảo mật (NDA); Bên B chỉ được sử dụng Bên xử lý phụ (Sub-processor) khi thông báo trước cho Bên A và áp đặt nghĩa vụ bảo vệ DLCN tương đương.</li>
     </ol>
 
-    <h3>Điều 3. Thông báo sự cố vi phạm dữ liệu cá nhân (Quy tắc 72 giờ)</h3>
+    <h3>Điều 3. Trách nhiệm phối hợp xử lý sự cố vi phạm (Quy tắc 24 giờ / 72 giờ)</h3>
     <p class="indent">
-      Ngay khi phát hiện hoặc có cơ sở nghi ngờ xảy ra sự cố lộ lọt, tấn công hoặc vi phạm quy định bảo vệ dữ liệu cá nhân liên quan đến dữ liệu của Bên A, Bên B phải thông báo bằng văn bản cho đầu mối DPO của Bên A trong vòng tối đa <strong>24 giờ</strong> (để Bên A kịp tổng hợp và báo cáo Cục A05 — Bộ Công an trong thời hạn luật định <strong>72 giờ</strong>), kèm mô tả phạm vi ảnh hưởng và biện pháp khắc phục khẩn cấp.
+      Ngay khi phát hiện hoặc nghi ngờ xảy ra sự cố lộ lọt, tấn công hoặc vi phạm DLCN liên quan dữ liệu của Bên A, Bên B phải thông báo bằng văn bản cho đầu mối DPO của Bên A trong tối đa <strong>24 giờ</strong> kèm chi tiết phạm vi ảnh hưởng và biện pháp khắc phục, để Bên A kịp lập biên bản xác nhận và thông báo theo <strong>Mẫu số 08</strong> tới Cục A05 (Bộ Công an) trong thời hạn luật định <strong>72 giờ</strong> (Điều 23 Luật 91 &amp; Điều 28–29 NĐ 356/2025).
     </p>
 
-    <h3>Điều 4. Hỗ trợ quyền của chủ thể dữ liệu và yêu cầu từ cơ quan nhà nước</h3>
+    <h3>Điều 4. Trách nhiệm thực hiện quyền của chủ thể dữ liệu &amp; yêu cầu từ Cục A05</h3>
     <p class="indent">
-      Bên B có trách nhiệm phối hợp kỹ thuật để Bên A đáp ứng kịp thời các yêu cầu hợp pháp của chủ thể dữ liệu (truy cập, chỉnh sửa, rút lại sự đồng ý, xóa dữ liệu) cũng như các yêu cầu kiểm tra, thanh tra hoặc yêu cầu ngừng chuyển dữ liệu từ Cục A05 (Bộ Công an) Việt Nam.
+      Bên B có trách nhiệm phối hợp kỹ thuật trong vòng tối đa <strong>05 ngày</strong> kể từ khi nhận thông báo của Bên A để Bên A kịp thực hiện quyền xem, chỉnh sửa (10 ngày), rút đồng ý/hạn chế (15–20 ngày) của chủ thể dữ liệu theo Điều 5 NĐ 356/2025, cũng như chấp hành yêu cầu kiểm tra hoặc ngừng chuyển dữ liệu từ Cục A05 (Bộ Công an).
     </p>
 
-    <h3>Điều 5. Xóa hoặc hoàn trả dữ liệu khi chấm dứt dịch vụ</h3>
+    <h3>Điều 5. Thời hạn xử lý và nghĩa vụ xóa, hủy hoặc hoàn trả dữ liệu</h3>
     <p class="indent">
-      Trong vòng <strong>30 ngày</strong> kể từ khi chấm dứt Hợp đồng chính hoặc theo yêu cầu bằng văn bản của Bên A, Bên B phải hoàn trả hoặc xóa vĩnh viễn, không thể khôi phục toàn bộ dữ liệu cá nhân và các bản sao lưu liên quan, đồng thời cung cấp xác nhận bằng văn bản cho Bên A (trừ trường hợp pháp luật bắt buộc lưu giữ).
+      Khi nhận yêu cầu xóa dữ liệu hợp lệ từ Bên A (phục vụ quyền xóa của chủ thể dữ liệu theo Điều 14 Luật 91 &amp; Điều 5 NĐ 356) hoặc khi hoàn thành mục đích / chấm dứt Hợp đồng chính, Bên B phải hoàn trả hoặc xóa vĩnh viễn, không thể khôi phục toàn bộ DLCN và bản sao lưu liên quan trong vòng tối đa <strong>10 ngày</strong> (đảm bảo Bên A đáp ứng đúng tổng hạn 20–30 ngày với chủ thể dữ liệu theo Điều 5 NĐ 356/2025) và cung cấp văn bản xác nhận cho Bên A.
     </p>
 
     <h3>Điều 6. Hiệu lực và Luật áp dụng</h3>
     <p class="indent">
-      Phụ lục này là bộ phận không tách rời của Hợp đồng dịch vụ chính. Trường hợp có mâu thuẫn về nghĩa vụ bảo vệ dữ liệu cá nhân đối với chủ thể dữ liệu tại Việt Nam, các quy định bắt buộc của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP sẽ được ưu tiên áp dụng./.
+      Phụ lục này là bộ phận không tách rời của Hợp đồng dịch vụ chính. Trường hợp có mâu thuẫn về nghĩa vụ bảo vệ DLCN đối với chủ thể dữ liệu tại Việt Nam, các quy định bắt buộc của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP được ưu tiên áp dụng./.
     </p>
 
     <table class="sign-table">
