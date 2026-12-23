@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vschool-ui v2.0 — Design System Visual Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--vs-bg-hub); padding-bottom: 48px; }
+    .ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .ic-sm { width: 14px; height: 14px; }
+    .ic-nav { width: 17px; height: 17px; }
+
+    /* Top Catalog Control Bar (Mobile-First) */
+    .cat-topbar {
+      position: sticky; top: 0; z-index: var(--vs-z-header);
+      background: var(--vs-brand); color: #FFFFFF; min-height: var(--vs-header-height-mobile);
+      padding: calc(6px + var(--vs-safe-top)) 12px 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .cat-brand { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+    .cat-brand-badge {
+      background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 600;
+    }
+    .cat-nav { display: none; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .cat-nav a {
+      color: rgba(255, 255, 255, 0.9); font-size: 12.5px; font-weight: 600;
+      padding: 4px 9px; border-radius: 6px; transition: background 0.15s ease;
+    }
+    .cat-nav a:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    .cat-theme-bar {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(0, 0, 0, 0.18); padding: 3px 5px; border-radius: 8px;
+    }
+    .cat-theme-btn {
+      font-family: var(--vs-font-sans); font-size: 12px; font-weight: 600;
+      border: 1px solid transparent; border-radius: 6px; padding: 4px 8px;
+      cursor: pointer; color: #FFFFFF; background: transparent;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;
+    }
+    .cat-theme-btn.active { background: #FFFFFF; color: #000000; }
+    .cat-theme-label { display: none; }
+    @media (min-width: 600px) {
+      .cat-topbar { min-height: 46px; padding: 6px 20px; gap: 12px; }
+      .cat-theme-label { display: inline; }
+    }
+    @media (min-width: 1024px) {
+      .cat-nav { display: flex; }
+    }
+    .cat-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.15); flex-shrink: 0; }
+    .cat-color-input { width: 24px; height: 24px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 6px; padding: 0; cursor: pointer; background: transparent; }
+
+    /* Main Catalog Container (Mobile-First -> Capped 1680px on Ultrawide) */
+    .cat-container { max-width: var(--vs-max-analytical-width); margin: 10px auto 0; padding: 0 10px; display: flex; flex-direction: column; gap: 14px; }
+    .cat-section {
+      background: var(--vs-bg-surface); border: 1px solid var(--vs-border-card);
+      border-radius: 10px; padding: 12px; box-shadow: var(--vs-shadow-sm); scroll-margin-top: 60px;
+    }
+    @media (min-width: 640px) {
+      .cat-container { margin-top: 16px; padding: 0 16px; gap: 20px; }
+      .cat-section { padding: 18px 20px; }
+    }
+    .cat-section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--vs-border-hairline);
+    }
+    .cat-section-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--vs-ink-heading); }
+    .cat-section-sub { font-size: 12px; color: var(--vs-ink-muted); }
+    .cat-subhead { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--vs-ink-muted); margin: 14px 0 8px; }
+
+    /* 1. Interactive App Shell (Mobile-First: hidden sidebar < 600px -> 60px tablet -> 236px desktop) */
+    .shell-frame { border: 1px solid var(--vs-border-grid); border-radius: 8px; overflow: hidden; display: flex; min-height: 360px; background: #FFFFFF; position: relative; }
+    .shell-sidebar {
+      display: none; width: var(--vs-sidebar-width); flex-shrink: 0; background: #FFFFFF;
+      border-right: 1px solid var(--vs-border-drawer); flex-direction: column;
+      transition: width var(--vs-duration-drawer) var(--vs-ease-standard); overflow: hidden;
+    }
+    .shell-sidebar.mobile-open {
+      display: flex; position: absolute; inset: 0 auto 0 0; z-index: 20;
+      box-shadow: var(--vs-shadow-popover);
+    }
+    .shell-hamburger {
+      display: inline-flex; border: none; background: transparent; color: #FFFFFF;
+      cursor: pointer; border-radius: 6px; padding: 0;
+    }
+    @media (min-width: 600px) {
+      .shell-sidebar { display: flex; }
+      .shell-hamburger { display: none; }
+    }
+    .shell-sidebar.collapsed { width: var(--vs-sidebar-collapsed); }
+    .shell-logo-bar {
+      height: 46px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--vs-border-drawer-soft); flex-shrink: 0; position: relative;
+    }
+    .shell-sidebar.collapsed .shell-logo-bar { justify-content: center; padding: 0; cursor: pointer; }
+    .shell-logo-mark {
+      width: 30px; height: 30px; border-radius: 6px; background: var(--vs-brand); color: #FFFFFF;
+      font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: opacity 0.2s ease;
+    }
+    .shell-expand-hint {
+      position: absolute; opacity: 0; color: var(--vs-brand-text); transition: opacity 0.2s ease; pointer-events: none;
+    }
+    .shell-sidebar.collapsed .shell-logo-bar:hover .shell-logo-mark { opacity: 0.15; }
+    .shell-sidebar.collapsed .shell-logo-bar:hover .shell-expand-hint { opacity: 1; }
+    .shell-wordmark { font-size: 17px; font-weight: 700; color: #000000; letter-spacing: 0.2px; margin-left: 8px; white-space: nowrap; }
+    .shell-sidebar.collapsed .shell-wordmark,
+    .shell-sidebar.collapsed .shell-nav-label,
+    .shell-sidebar.collapsed .shell-group-head,
+    .shell-sidebar.collapsed .shell-collapse-btn { display: none; }
+    .shell-group-divider { display: none; height: 1px; background: var(--vs-border-drawer-soft); margin: 6px 12px; }
+    .shell-sidebar.collapsed .shell-group-divider { display: block; }
+    .shell-collapse-btn {
+      border: none; background: transparent; cursor: pointer; color: #000000;
+      width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .shell-collapse-btn:hover { background: var(--vs-brand-tint-xs); color: var(--vs-brand-text); }
+    .shell-nav-scroll { padding: 6px 0; flex: 1; }
+    .shell-nav-item {
+      min-height: 34px; padding: 4px 10px; margin: 2px 6px; border-radius: 6px;
+      display: flex; align-items: center; gap: 9px; color: var(--vs-ink-nav);
+      font-size: 13px; font-weight: 500; cursor: pointer; position: relative;
+      background: transparent; border: none; width: calc(100% - 12px); text-align: left; font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .shell-sidebar.collapsed .shell-nav-item { justify-content: center; padding: 4px 0; }
+    .shell-nav-item:hover { background: var(--vs-bg-hover-neutral); }
+    .shell-nav-item.active { background: var(--vs-brand-tint-md); color: var(--vs-brand-text); font-weight: 600; }
+    .shell-nav-item.active::before {
+      content: ""; position: absolute; left: 0; top: 20%; height: 60%; width: 3px;
+      background: var(--vs-brand); border-radius: 0 3px 3px 0;
+    }
+    .shell-group-head {
+      min-height: 36px; padding: 6px 10px; margin: 4px 6px 0; border-radius: 7px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2px; cursor: pointer;
+      background: var(--vs-bg-group); border: 1px solid rgba(0, 0, 0, 0.06); color: var(--vs-ink-body);
+    }
+    .shell-group-head.has-active { background: var(--vs-brand-tint-sm); border-color: var(--vs-brand-border); color: var(--vs-brand-text); }
+    .shell-child-rail { margin-top: 3px; margin-left: 16px; padding-left: 6px; border-left: 2px solid var(--vs-brand-rail); }
+    .shell-sidebar.collapsed .shell-child-rail { margin-left: 0; padding-left: 0; border-left: none; }
+    .shell-collapsed-footer { display: none; border-top: 1px solid var(--vs-border-drawer-soft); padding: 6px 0; justify-content: center; }
+    .shell-sidebar.collapsed .shell-collapsed-footer { display: flex; }
+
+    .shell-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .shell-appbar { height: 46px; background: var(--vs-brand); color: #FFFFFF; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+    .shell-appbar-title { font-size: 15px; font-weight: 600; }
+    .shell-avatar {
+      width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid #FFFFFF;
+      background: rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .shell-breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 12px 16px 10px 20px; font-size: 14px; }
+    .shell-breadcrumb-prev { color: var(--vs-link-breadcrumb); }
+    .shell-breadcrumb-curr { color: #000000; font-weight: 600; }
+    .vs-workmonth-chip {
+      height: 30px; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--vs-select-tint);
+      border: 1px solid var(--vs-info-border); color: var(--vs-link-text); cursor: pointer; font-family: inherit;
+    }
+    .vs-workmonth-chip.historical { background: #FFFBE6; border-color: #FFE58F; color: var(--vs-warning-ink); }
+    .shell-tabs { border-bottom: 1px solid var(--vs-border-tabbar); padding: 0 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-height: 40px; }
+    .shell-tab-list { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .shell-tab {
+      padding: 10px 12px; font-size: 13px; font-weight: 500; color: #000000; cursor: pointer;
+      border: none; background: transparent; font-family: inherit; border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .shell-tab.active { color: var(--vs-brand-text); font-weight: 600; border-bottom-color: var(--vs-brand); }
+
+    /* 2. Color Swatches (Mobile-First) */
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .swatch-grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 10px; } }
+    .swatch { border: 1px solid var(--vs-border-card); border-radius: 8px; overflow: hidden; background: #FFFFFF; }
+    .swatch-color { height: 42px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+    .swatch-meta { padding: 6px 8px; }
+    .swatch-name { font-size: 12px; font-weight: 700; color: #000000; }
+    .swatch-val { font-family: var(--vs-font-mono); font-size: 11px; color: var(--vs-ink-muted); margin-top: 1px; }
+
+    /* 3. Typography (Mobile-First stack -> 3-col desktop) */
+    .type-row { display: grid; grid-template-columns: 1fr; align-items: baseline; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--vs-border-hairline); }
+    @media (min-width: 640px) { .type-row { grid-template-columns: 195px 125px 1fr; gap: 12px; padding: 7px 0; } }
+    .type-meta { font-size: 11.5px; color: var(--vs-ink-muted); font-family: var(--vs-font-mono); }
+
+    /* 4. Dashboard KPI & Charts (uses mobile-first .vs-grid-kpi & .vs-grid-charts from tokens.css) */
+    .donut-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center; }
+    @media (min-width: 640px) { .donut-wrap { grid-template-columns: minmax(165px, 44%) 1fr; } }
+    .donut-legend-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--vs-border-panel);
+      background: var(--vs-bg-panel); margin-bottom: 6px;
+    }
+    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .chart-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--vs-ink-heading); }
+    .chart-sub { margin: 2px 0 0; font-size: 12px; color: var(--vs-ink-muted); }
+    .vs-pill-link {
+      font-size: 12.5px; font-weight: 600; color: var(--vs-brand-text); background: var(--vs-brand-tint-sm);
+      padding: 3px 9px; border-radius: 6px; white-space: nowrap; transition: background 0.15s ease;
+    }
+    .vs-pill-link:hover { background: var(--vs-brand-tint-strong); color: var(--vs-brand-dark); }
+    .legend-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .legend-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+      font-size: 12px; font-weight: 500; color: var(--vs-ink-nav); background: var(--vs-bg-panel);
+      border: 1px solid var(--vs-border-panel); border-radius: 6px;
+    }
+    .donut-legend-item.active { background: var(--vs-brand-tint-xs); border-color: var(--vs-brand-border-strong); }
+    .donut-legend-right { text-align: right; flex-shrink: 0; }
+    .donut-val { font-size: 12.5px; font-weight: 700; color: var(--vs-ink-strong); display: block; line-height: 1.25; }
+    .donut-pct { font-size: 11px; color: var(--vs-ink-muted); display: block; line-height: 1.2; }
+
+    /* Attendance & Progress Primitives */
+    .att-cell {
+      display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+      border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; user-select: none;
+      transition: all 0.16s ease; font-family: inherit;
+    }
+    .att-cell.present { background: var(--vs-success-bg); color: var(--vs-success-text); border: 1px solid var(--vs-success-border); }
+    .att-cell.present:hover { background: var(--vs-success); color: #FFFFFF; border-color: var(--vs-success); }
+    .att-cell.absent { background: var(--vs-danger-bg); color: var(--vs-danger); border: 1px solid var(--vs-danger-border); }
+    .att-cell.absent:hover { background: var(--vs-danger); color: #FFFFFF; border-color: var(--vs-danger); }
+    .att-cell.weekend { background: rgba(0, 0, 0, 0.025); color: var(--vs-ink-disabled); border: 1px dashed var(--vs-border-grid); }
+    .att-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-width: 56px; height: 28px; padding: 0 8px; border-radius: 6px;
+      background: var(--vs-purple-bg); border: 1px solid var(--vs-purple-border);
+      color: var(--vs-purple-ink); font-size: 13px; font-weight: 700;
+    }
+    .att-pill.dirty { background: var(--vs-warning-bg-soft); border-color: var(--vs-warning-border-soft); color: var(--vs-warning-text); }
+    .att-input {
+      width: 60px; height: 28px; border-radius: 6px; border: 1.5px solid var(--vs-purple);
+      box-shadow: var(--vs-purple-focus); text-align: center; font-family: var(--vs-font-sans);
+      font-size: 13px; font-weight: 700; color: var(--vs-ink-charcoal);
+    }
+    .stat-chip {
+      display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 2px 10px;
+      border-radius: 6px; background: var(--vs-bg-panel); border: 1px solid var(--vs-border-panel);
+      font-size: 12.5px; color: var(--vs-ink-secondary);
+    }
+    .vs-code-tag { background: var(--vs-link-strong); color: #FFFFFF; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 12px; display: inline-block; }
+
+    /* Progress Tiles */
+    .progress-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 540px; }
+    .progress-tile { display: flex; align-items: center; justify-content: space-between; padding: 6px 9px; border-radius: 6px; border: 1px solid #EBEDF0; background: #FFFFFF; font-size: 13px; font-weight: 600; color: var(--vs-ink-charcoal); }
+    .progress-tile.done { background: var(--vs-success-bg); border-color: #D9F7BE; }
+    .progress-tile.selected { background: var(--vs-select-tint); border-color: var(--vs-link); }
+    .pdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Banner CTA & Scales */
+    .banner-cta {
+      font-family: var(--vs-font-sans); font-size: 13px; font-weight: 600; color: var(--vs-warning-deep);
+      background: #FFFFFF; border: 1px solid #F59E0B; border-radius: 6px; padding: 3px 10px; cursor: pointer;
+    }
+    .banner-cta:hover { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .modal-stage { background: rgba(0, 0, 0, 0.35); border-radius: 8px; padding: 24px; display: flex; justify-content: center; }
+    .scale-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+    .radius-chip {
+      width: 72px; height: 52px; background: var(--vs-brand-tint-sm); border: 1.5px solid var(--vs-brand);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 700; color: var(--vs-brand-text);
+    }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .state-card { border: 1px solid var(--vs-border-card); border-radius: 8px; padding: 12px 14px; background: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header class="cat-topbar">
+    <div class="cat-brand">
+      <span>vschool-ui</span>
+      <span class="cat-brand-badge">Design System v2.0</span>
+    </div>
+    <nav class="cat-nav">
+      <a href="#shell">App Shell</a>
+      <a href="#colors">Colors</a>
+      <a href="#typography">Typography</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#tables">Tables</a>
+      <a href="#components">Components &amp; States</a>
+      <a href="#scales">Radii</a>
+      <a href="#print">A4 Print</a>
+    </nav>
+    <div class="cat-theme-bar">
+      <button class="cat-theme-btn active" id="btn-crimson" onclick="setTheme('crimson')" aria-label="Crimson Theme">
+        <span class="cat-dot" style="background:#B9392E"></span><span class="cat-theme-label">Crimson</span>
+      </button>
+      <button class="cat-theme-btn" id="btn-sky" onclick="setTheme('sky')" aria-label="Sky Theme">
+        <span class="cat-dot" style="background:#009BE5"></span><span class="cat-theme-label">Sky</span>
+      </button>
+      <input class="cat-color-input" id="custom-brand" type="color" value="#B9392E" title="Test custom brand hue" oninput="setCustomBrand(this.value)" />
+    </div>
+  </header>
+
+  <main class="cat-container">
+
+    <!-- 1. APP SHELL -->
+    <section class="cat-section" id="shell">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">1. Application Shell (46px Sticky AppBar + 236px/60px Collapsible Sidebar)</h2>
+        <span class="cat-section-sub">Click collapse icon to test 60px collapsed state (hover logo or use footer button to expand)</span>
+      </div>
+      <div class="shell-frame">
+        <aside class="shell-sidebar" id="demo-sidebar">
+          <div class="shell-logo-bar" onclick="if (document.getElementById('demo-sidebar').classList.contains('collapsed')) toggleSidebar()">
+            <div style="display:flex;align-items:center;">
+              <span class="shell-logo-mark">V</span>
+              <span class="shell-wordmark">Vschool</span>
+            </div>
+            <svg class="ic shell-expand-hint" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+            <button class="shell-collapse-btn" onclick="event.stopPropagation(); toggleSidebar()" aria-label="Thu gọn menu" title="Thu gọn menu">
+              <svg class="ic" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+            </button>
+          </div>
+          <div class="shell-nav-scroll">
+            <button class="shell-nav-item" onclick="selectNav(this)" title="Trang chủ">
+              <svg class="ic ic-nav" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="shell-nav-label">Trang chủ</span>
+            </button>
+            <div class="shell-group-divider"></div>
+            <div class="shell-group-head has-active">
+              <span>Tài chính &amp; Thu phí</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="shell-child-rail">
+              <button class="shell-nav-item active" onclick="selectNav(this)" title="Biên lai chờ thanh toán">
+                <svg class="ic ic-nav" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span class="shell-nav-label">Biên lai chờ thanh toán</span>
+              </button>
+              <button class="shell-nav-item" onclick="selectNav(this)" title="Nguồn thu theo lớp">
+                <svg class="ic ic-nav" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <span class="shell-nav-label">Nguồn thu theo lớp</span>
+              </button>
+            </div>
+            <div class="shell-group-divider"></div>
+            <div class="shell-group-head">
+              <span>Quản lý Học sinh</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="shell-child-rail">
+              <button class="shell-nav-item" onclick="selectNav(this)" title="Danh sách học sinh">
+                <svg class="ic ic-nav" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="shell-nav-label">Danh sách học sinh</span>
+              </button>
+              <button class="shell-nav-item" onclick="selectNav(this)" title="Chấm ngày">
+                <svg class="ic ic-nav" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="shell-nav-label">Chấm ngày</span>
+              </button>
+            </div>
+          </div>
+          <div class="shell-collapsed-footer">
+            <button class="shell-collapse-btn" style="display:inline-flex;" onclick="toggleSidebar()" aria-label="Mở rộng menu" title="Mở rộng menu">
+              <svg class="ic" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <div class="shell-main">
+          <div class="shell-appbar">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <button class="shell-hamburger vs-touch-target" onclick="document.getElementById('demo-sidebar').classList.toggle('mobile-open')" aria-label="Mở menu">
+                <svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              </button>
+              <span class="shell-appbar-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Biên lai chờ thanh toán</span>
+            </div>
+            <span class="shell-avatar">KT</span>
+          </div>
+          <div class="shell-breadcrumb-bar">
+            <div>
+              <span class="shell-breadcrumb-prev">Trang chủ</span>
+              <span style="color:#595959;margin:0 6px;">›</span>
+              <span class="shell-breadcrumb-curr">Biên lai chờ thanh toán</span>
+            </div>
+            <button class="vs-workmonth-chip" onclick="this.classList.toggle('historical')" title="Click to toggle Current vs Historical period">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Kỳ làm việc: Tháng 03/2026
+            </button>
+          </div>
+          <div class="shell-tabs">
+            <div class="shell-tab-list">
+              <button class="shell-tab active" onclick="selectTab(this)">Chờ thanh toán (142)</button>
+              <button class="shell-tab" onclick="selectTab(this)">Chờ duyệt (8)</button>
+              <button class="shell-tab" onclick="selectTab(this)">Lịch sử hủy (5)</button>
+            </div>
+            <div style="display:flex;gap:6px;padding:4px 0;">
+              <button class="vs-btn">Xuất Excel</button>
+              <button class="vs-btn vs-btn--primary">+ Tạo biên lai</button>
+            </div>
+          </div>
+          <div style="padding:12px 16px;color:var(--vs-ink-muted);font-size:12.5px;">
+            Content body slot (<code class="vs-code-mono">padding: 0 8px</code>) + CRUD page inner wrapper (<code class="vs-code-mono">padding: 4px 16px 24px</code>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COLORS -->
+    <section class="cat-section" id="colors">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">2. Color Palette &amp; WCAG AA Semantic Roles</h2>
+        <span class="cat-section-sub">Auto-derived brand tints · AA-safe --vs-brand-text · Invariant financial semantics</span>
+      </div>
+      <div class="cat-subhead">Brand &amp; Theme Tokens (Live)</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-brand)"></div><div class="swatch-meta"><div class="swatch-name">Brand Fill</div><div class="swatch-val">--vs-brand</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-brand-text)"></div><div class="swatch-meta"><div class="swatch-name">Brand AA Text</div><div class="swatch-val">--vs-brand-text</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-brand-tint-md)"></div><div class="swatch-meta"><div class="swatch-name">Nav Active Tint</div><div class="swatch-val">--vs-brand-tint-md</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-navy)"></div><div class="swatch-meta"><div class="swatch-name">Analytical Navy</div><div class="swatch-val">#141D49</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-link-text)"></div><div class="swatch-meta"><div class="swatch-name">Link AA Text</div><div class="swatch-val">#0958D9</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--vs-chart-debt)"></div><div class="swatch-meta"><div class="swatch-name">Invariant Debt</div><div class="swatch-val">--vs-chart-debt</div></div></div>
+      </div>
+
+      <div class="cat-subhead">Semantic Financial, Vintage Ledger &amp; Surface Tokens</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#000000"></div><div class="swatch-meta"><div class="swatch-name">Operational Ink</div><div class="swatch-val">#000000</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F4F5F7"></div><div class="swatch-meta"><div class="swatch-name">Table Header</div><div class="swatch-val">#F4F5F7 / #D9D9D9</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#237804"></div><div class="swatch-meta"><div class="swatch-name">Paid AA Text</div><div class="swatch-val">#237804 (5.59:1)</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#CF1322"></div><div class="swatch-meta"><div class="swatch-name">Debt AA Text</div><div class="swatch-val">#CF1322 (5.57:1)</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B45309"></div><div class="swatch-meta"><div class="swatch-name">Warning AA Text</div><div class="swatch-val">#B45309 (5.02:1)</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FEF9C3"></div><div class="swatch-meta"><div class="swatch-name">Summary Total</div><div class="swatch-val">#FEF9C3</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FAF0DF"></div><div class="swatch-meta"><div class="swatch-name">Ledger Cream</div><div class="swatch-val">#FAF0DF / #8C4E00</div></div></div>
+      </div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY -->
+    <section class="cat-section" id="typography">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">3. Typography Scale (Quicksand 300–700 + Tabular Nums + Consolas + Print Serif)</h2>
+        <span class="cat-section-sub">High-contrast Vietnamese diacritics legibility · Max weight 700 (never 900)</span>
+      </div>
+      <div class="type-row"><span class="type-meta">KPI Hero · 22px / 700</span><span class="type-meta">--vs-text-4xl</span><span class="vs-tabular" style="font-size:22px;font-weight:700;color:#0F172A;">428.650.000 đ</span></div>
+      <div class="type-row"><span class="type-meta">Page Title · 20px / 600</span><span class="type-meta">--vs-text-3xl</span><span style="font-size:20px;font-weight:600;color:#141D49;">Cấu hình hóa đơn điện tử &amp; Nguồn thu</span></div>
+      <div class="type-row"><span class="type-meta">AppBar / Card · 15px / 700</span><span class="type-meta">--vs-text-lg</span><span style="font-size:15px;font-weight:700;color:#141D49;">Tiến độ thu học phí theo Khối lớp (Tháng 03/2026)</span></div>
+      <div class="type-row"><span class="type-meta">Canonical Body · 13px / 400–600</span><span class="type-meta">--vs-text-base</span><span style="font-size:13px;color:#000000;">Học phí tháng 03/2026, tiền ăn bán trú &amp; chăm sóc ngoài giờ — chữ đen tuyền #000000.</span></div>
+      <div class="type-row"><span class="type-meta">Receipt Code · 12px Mono</span><span class="type-meta">--vs-font-mono</span><span class="vs-code-mono" style="color:var(--vs-warning-text);">BL-202603-00482 · MST: 0109283746</span></div>
+      <div class="type-row" style="border-bottom:none;"><span class="type-meta">A4 Print Sheet · 10.5pt Serif</span><span class="type-meta">--vs-font-print</span><span style="font-family:var(--vs-font-print);font-size:10.5pt;color:#000000;">BẢNG TỔNG HỢP CÔNG NỢ HỌC PHÍ THÁNG 03 NĂM 2026 (Times New Roman)</span></div>
+    </section>
+
+    <!-- 4. DASHBOARD & CHARTS -->
+    <section class="cat-section" id="dashboard">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">4. Analytical Dashboard (KPI Cards, Warning Banner &amp; Institutional SVG Charts)</h2>
+        <span class="cat-section-sub">Switch Crimson ↔ Sky above: Debt stays invariant red, while Donut Slice 1 adapts to brand</span>
+      </div>
+
+      <div class="vs-grid-kpi">
+        <div class="vs-kpi-card vs-kpi-card--navy vs-kpi-card--clickable" tabindex="0">
+          <div class="vs-kpi-card__label">Tổng phải thu</div>
+          <div class="vs-kpi-card__value">512.400.000 đ</div>
+          <div class="vs-kpi-card__sub">1.240 học sinh · 34 lớp hoạt động</div>
+        </div>
+        <div class="vs-kpi-card vs-kpi-card--success vs-kpi-card--clickable" tabindex="0">
+          <div class="vs-kpi-card__label">Đã thực thu</div>
+          <div class="vs-kpi-card__value" style="color:var(--vs-success-text);">428.650.000 đ</div>
+          <div class="vs-kpi-card__sub">Hoàn thành <strong>83,7%</strong> · 1.018 biên lai</div>
+        </div>
+        <div class="vs-kpi-card vs-kpi-card--warning vs-kpi-card--clickable" tabindex="0">
+          <div class="vs-kpi-card__label">Chờ duyệt / Tiền mặt</div>
+          <div class="vs-kpi-card__value">19.800.000 đ</div>
+          <div class="vs-kpi-card__sub" style="color:var(--vs-warning-deep);font-weight:600;">18 biên lai đang chờ kế toán xác nhận</div>
+        </div>
+        <div class="vs-kpi-card vs-kpi-card--danger vs-kpi-card--clickable" tabindex="0">
+          <div class="vs-kpi-card__label">Còn phải thu (Công nợ)</div>
+          <div class="vs-kpi-card__value" style="color:var(--vs-danger);">63.950.000 đ</div>
+          <div class="vs-kpi-card__sub">204 học sinh chưa hoàn tất kỳ T03/2026</div>
+        </div>
+      </div>
+
+      <div class="vs-banner-warning" style="margin-top:14px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <svg class="ic" viewBox="0 0 24 24" style="color:var(--vs-warning-strip);"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Có <strong>3 lớp (42 học sinh)</strong> đã đăng ký nguồn thu nhưng chưa phát hành biên lai kỳ T03/2026 — ước tính <strong>28.400.000 đ</strong>.</span>
+        </span>
+        <button class="banner-cta">Xem danh sách lớp →</button>
+      </div>
+
+      <div class="vs-grid-charts" style="margin-top:14px;">
+        <div class="vs-chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Thu học phí theo Khối lớp</h3>
+              <p class="chart-sub">So sánh Đã thu &amp; Công nợ còn lại (đơn vị: triệu đồng)</p>
+            </div>
+            <a class="vs-pill-link" href="#tables">Xem chi tiết →</a>
+          </div>
+          <div class="legend-row">
+            <span class="legend-btn"><span style="width:9px;height:9px;border-radius:2px;background:#2E7D32"></span>Đã thu</span>
+            <span class="legend-btn"><span style="width:9px;height:9px;border-radius:2px;background:var(--vs-chart-debt)"></span>Còn nợ (bất biến)</span>
+            <span class="legend-btn"><span style="width:14px;height:2.5px;border-radius:2px;background:#1E3A5F"></span>Tỷ lệ hoàn thành</span>
+          </div>
+          <svg viewBox="0 0 540 190" style="width:100%;height:auto;">
+            <line x1="42" y1="20" x2="520" y2="20" stroke="#E5E7EB" stroke-dasharray="3 3"/>
+            <line x1="42" y1="65" x2="520" y2="65" stroke="#E5E7EB" stroke-dasharray="3 3"/>
+            <line x1="42" y1="110" x2="520" y2="110" stroke="#E5E7EB" stroke-dasharray="3 3"/>
+            <line x1="42" y1="155" x2="520" y2="155" stroke="#CBD5E1"/>
+            <text x="36" y="24" text-anchor="end" font-size="11" fill="#64748B">150tr</text>
+            <text x="36" y="69" text-anchor="end" font-size="11" fill="#64748B">100tr</text>
+            <text x="36" y="114" text-anchor="end" font-size="11" fill="#64748B">50tr</text>
+            <text x="36" y="159" text-anchor="end" font-size="11" fill="#64748B">0</text>
+            <g>
+              <rect x="74" y="55" width="38" height="100" rx="4" fill="#2E7D32"/>
+              <rect x="74" y="34" width="38" height="20" rx="4" fill="var(--vs-chart-debt)"/>
+              <text x="93" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141D49">Khối 1</text>
+              <rect x="166" y="45" width="38" height="110" rx="4" fill="#2E7D32"/>
+              <rect x="166" y="29" width="38" height="15" rx="4" fill="var(--vs-chart-debt)"/>
+              <text x="185" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141D49">Khối 2</text>
+              <rect x="258" y="66" width="38" height="89" rx="4" fill="#2E7D32"/>
+              <rect x="258" y="38" width="38" height="27" rx="4" fill="var(--vs-chart-debt)"/>
+              <text x="277" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141D49">Khối 3</text>
+              <rect x="350" y="50" width="38" height="105" rx="4" fill="#2E7D32"/>
+              <rect x="350" y="36" width="38" height="13" rx="4" fill="var(--vs-chart-debt)"/>
+              <text x="369" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141D49">Khối 4</text>
+              <rect x="442" y="40" width="38" height="115" rx="4" fill="#2E7D32"/>
+              <rect x="442" y="28" width="38" height="11" rx="4" fill="var(--vs-chart-debt)"/>
+              <text x="461" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141D49">Khối 5</text>
+            </g>
+            <path d="M 93 48 C 130 42, 148 36, 185 36 S 240 60, 277 56 S 332 42, 369 40 S 424 32, 461 31" fill="none" stroke="#1E3A5F" stroke-width="2.5"/>
+            <circle cx="93" cy="48" r="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+            <circle cx="185" cy="36" r="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+            <circle cx="277" cy="56" r="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+            <circle cx="369" cy="40" r="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+            <circle cx="461" cy="31" r="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="vs-chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Cơ cấu nguồn thu</h3>
+              <p class="chart-sub">Stacked value/pct legend (giữ đủ độ rộng cho tên khoản thu)</p>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg width="176" height="176" viewBox="0 0 200 200" style="margin:0 auto;">
+              <circle cx="100" cy="100" r="68" fill="none" stroke="#F1F5F9" stroke-width="28"/>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="var(--vs-chart-1)" stroke-width="28" stroke-dasharray="192 427" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="#1E3A5F" stroke-width="28" stroke-dasharray="128 427" stroke-dashoffset="-192" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="#2E7D32" stroke-width="28" stroke-dasharray="72 427" stroke-dashoffset="-320" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="#D48806" stroke-width="28" stroke-dasharray="35 427" stroke-dashoffset="-392" transform="rotate(-90 100 100)"/>
+              <text x="100" y="94" text-anchor="middle" font-size="11.5" fill="#64748B" font-weight="500">Tổng thu</text>
+              <text x="100" y="114" text-anchor="middle" font-size="15" fill="#0F172A" font-weight="700">428,6tr</text>
+            </svg>
+            <div>
+              <div class="donut-legend-item active">
+                <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;"><span class="cat-dot" style="background:var(--vs-chart-1)"></span>Tiền ăn bán trú</span>
+                <div class="donut-legend-right"><span class="donut-val vs-tabular">192,8tr</span><span class="donut-pct">45,0%</span></div>
+              </div>
+              <div class="donut-legend-item">
+                <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;"><span class="cat-dot" style="background:#1E3A5F"></span>Học phí chính khóa</span>
+                <div class="donut-legend-right"><span class="donut-val vs-tabular">128,6tr</span><span class="donut-pct">30,0%</span></div>
+              </div>
+              <div class="donut-legend-item">
+                <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;"><span class="cat-dot" style="background:#2E7D32"></span>Chăm sóc bán trú</span>
+                <div class="donut-legend-right"><span class="donut-val vs-tabular">72,9tr</span><span class="donut-pct">17,0%</span></div>
+              </div>
+              <div class="donut-legend-item" style="margin-bottom:0;">
+                <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;"><span class="cat-dot" style="background:#D48806"></span>Ngoại khóa &amp; khác</span>
+                <div class="donut-legend-right"><span class="donut-val vs-tabular">34,3tr</span><span class="donut-pct">8,0%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TABLES & BULK ACTION BAR -->
+    <section class="cat-section" id="tables">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">5. Canonical Data Tables, Bulk Selection Bar &amp; 4-Color Row Actions</h2>
+        <span class="cat-section-sub">Mode A Excel-Dense · Mode B Matrix · Mode C Vintage Ledger · Non-clipping badge &amp; action cells</span>
+      </div>
+
+      <div class="vs-bulk-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>Đã chọn <strong>2 biên lai</strong></span>
+          <span style="width:1px;height:16px;background:var(--vs-border-grid);"></span>
+          <span>Tổng tiền: <strong class="vs-tabular" style="font-size:16px;color:var(--vs-danger);">3.700.000 đ</strong></span>
+          <button class="vs-table-action" type="button">Bỏ chọn tất cả</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="vs-btn" style="background:var(--vs-success-emerald);border-color:var(--vs-success-emerald);color:#FFFFFF;">Thu tiền mặt hàng loạt</button>
+          <button class="vs-btn vs-btn--danger">Hủy chọn</button>
+        </div>
+      </div>
+
+      <div class="cat-subhead">Mode A — Mobile-First Card-to-Table (Stacked Cards &lt;640px → Excel-Dense 28px/26px Grid ≥640px)</div>
+      <div class="vs-table-scroll">
+        <table class="vs-table-dense vs-table-responsive-cards">
+          <thead>
+            <tr>
+              <th class="vs-cell-center" style="width:46px;">STT</th>
+              <th class="vs-cell-left">Mã biên lai</th>
+              <th class="vs-cell-left">Họ và tên học sinh</th>
+              <th class="vs-cell-center">Lớp</th>
+              <th class="vs-cell-center">Ngày tạo</th>
+              <th class="vs-cell-center">Trạng thái</th>
+              <th class="vs-cell-right">Phải thu</th>
+              <th class="vs-cell-right">Đã thu</th>
+              <th class="vs-cell-right">Còn nợ</th>
+              <th class="vs-cell-center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="vs-row-group"><td colspan="10">Khối 3 — Lớp 3A1 (GVCN: Cô Trần Thị Hương)</td></tr>
+            <tr>
+              <td data-label="STT" class="vs-cell-center">1</td>
+              <td data-label="Mã biên lai" class="vs-code-mono">BL2603-00142</td>
+              <td data-label="Học sinh">Nguyễn Hoàng Minh Anh</td>
+              <td data-label="Lớp" class="vs-cell-center vs-td-badge"><span class="vs-code-tag">3A1</span></td>
+              <td data-label="Ngày tạo" class="vs-cell-center vs-td-datetime"><div class="vs-datetime-stack vs-datetime-stack--success"><span class="vs-datetime-stack__time">08:42</span><span class="vs-datetime-stack__date">05/03/2026</span></div></td>
+              <td data-label="Trạng thái" class="vs-cell-center vs-td-badge"><span class="vs-tag vs-tag--green">Đã thanh toán</span></td>
+              <td data-label="Phải thu" class="vs-cell-right">1.850.000 đ</td>
+              <td data-label="Đã thu" class="vs-cell-right vs-amount-paid">1.850.000 đ</td>
+              <td data-label="Còn nợ" class="vs-cell-right">0 đ</td>
+              <td data-label="Thao tác" class="vs-cell-center vs-td-actions">
+                <button class="vs-table-action">Chi tiết</button>
+                <button class="vs-table-action vs-table-action--edit">Sửa</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="STT" class="vs-cell-center">2</td>
+              <td data-label="Mã biên lai" class="vs-code-mono">BL2603-00143</td>
+              <td data-label="Học sinh">Lê Quốc Bảo Khánh</td>
+              <td data-label="Lớp" class="vs-cell-center vs-td-badge"><span class="vs-code-tag">3A1</span></td>
+              <td data-label="Ngày tạo" class="vs-cell-center vs-td-datetime"><div class="vs-datetime-stack vs-datetime-stack--danger"><span class="vs-datetime-stack__time">14:15</span><span class="vs-datetime-stack__date">04/03/2026</span></div></td>
+              <td data-label="Trạng thái" class="vs-cell-center vs-td-badge"><span class="vs-tag vs-tag--red">Chờ thanh toán</span></td>
+              <td data-label="Phải thu" class="vs-cell-right">1.850.000 đ</td>
+              <td data-label="Đã thu" class="vs-cell-right">0 đ</td>
+              <td data-label="Còn nợ" class="vs-cell-right vs-amount-debt">1.850.000 đ</td>
+              <td data-label="Thao tác" class="vs-cell-center vs-td-actions">
+                <button class="vs-btn vs-btn--primary vs-btn--xs">Thu tiền</button>
+                <button class="vs-table-action vs-table-action--warn">Nhắc phí</button>
+                <button class="vs-table-action vs-table-action--danger">Hủy</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="STT" class="vs-cell-center">3</td>
+              <td data-label="Mã biên lai" class="vs-code-mono">BL2603-00144</td>
+              <td data-label="Học sinh">Phạm Thảo Nguyên</td>
+              <td data-label="Lớp" class="vs-cell-center vs-td-badge"><span class="vs-code-tag">3A1</span></td>
+              <td data-label="Ngày tạo" class="vs-cell-center vs-td-datetime"><div class="vs-datetime-stack"><span class="vs-datetime-stack__time">09:10</span><span class="vs-datetime-stack__date">05/03/2026</span></div></td>
+              <td data-label="Trạng thái" class="vs-cell-center vs-td-badge"><span class="vs-tag vs-tag--amber">Chuyển dư</span></td>
+              <td data-label="Phải thu" class="vs-cell-right">1.850.000 đ</td>
+              <td data-label="Đã thu" class="vs-cell-right vs-amount-paid">1.500.000 đ</td>
+              <td data-label="Còn nợ" class="vs-cell-right vs-amount-carry">+350.000 đ</td>
+              <td data-label="Thao tác" class="vs-cell-center vs-td-actions">
+                <button class="vs-table-action">Chi tiết</button>
+                <button class="vs-table-action vs-table-action--warn">Hoàn tiền</button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="vs-row-summary">
+              <td colspan="6" class="vs-cell-right">TỔNG CỘNG (3 học sinh)</td>
+              <td data-label="Tổng phải thu" class="vs-cell-right">5.550.000 đ</td>
+              <td data-label="Tổng đã thu" class="vs-cell-right">3.350.000 đ</td>
+              <td data-label="Tổng còn nợ" class="vs-cell-right">1.850.000 đ</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="vs-pagination">
+        <span style="margin-right:8px;color:#000000;">Tổng 142 bản ghi</span>
+        <button class="vs-page-btn">‹</button>
+        <button class="vs-page-btn vs-page-btn--active">1</button>
+        <button class="vs-page-btn">2</button>
+        <button class="vs-page-btn">3</button>
+        <button class="vs-page-btn">›</button>
+      </div>
+
+      <div class="cat-subhead">Mode B — Interactive Matrix Table (border-collapse: separate · Zebra · Focused #BAE0FF)</div>
+      <div class="table-scroll">
+        <table class="vs-table-matrix" id="matrix-table">
+          <thead>
+            <tr><th rowspan="2" style="width:40px;">STT</th><th rowspan="2" class="vs-cell-left">Học sinh</th><th>Học phí</th><th>Tiền ăn bán trú</th><th>Chăm sóc BT</th><th>Tiếng Anh</th></tr>
+            <tr><th><input type="checkbox" checked aria-label="All" /> <small>(3/3)</small></th><th><input type="checkbox" checked aria-label="All" /> <small>(3/3)</small></th><th><input type="checkbox" aria-label="All" /> <small>(2/3)</small></th><th><input type="checkbox" aria-label="All" /> <small>(1/3)</small></th></tr>
+          </thead>
+          <tbody>
+            <tr class="vs-row-focused" onclick="focusMatrixRow(this)"><td class="vs-cell-center">1</td><td><strong>Nguyễn Hoàng Minh Anh</strong> <small style="color:#64748B;">(Focused Master Row)</small></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td></tr>
+            <tr class="vs-row-selected" onclick="focusMatrixRow(this)"><td class="vs-cell-center">2</td><td>Lê Quốc Bảo Khánh <small style="color:#64748B;">(Batch Selected #F0F5FF)</small></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" /></td></tr>
+            <tr onclick="focusMatrixRow(this)"><td class="vs-cell-center">3</td><td>Phạm Thảo Nguyên <small style="color:#64748B;">(Default Zebra Row)</small></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" checked /></td><td class="vs-cell-center"><input type="checkbox" /></td><td class="vs-cell-center"><input type="checkbox" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cat-subhead">Mode C — Vintage Accounting Ledger Table (#FAF0DF Header · #8C4E00 Ink · Hover Editable Cells)</div>
+      <div class="table-scroll">
+        <table class="vs-table-ledger">
+          <thead><tr><th style="width:46px;">STT</th><th>Khoản thu chi tiết</th><th>Số ngày / SL</th><th>Đơn giá</th><th>Miễn giảm</th><th>Thành tiền</th></tr></thead>
+          <tbody>
+            <tr><td class="vs-cell-center">1</td><td>Tiền ăn bán trú (35.000đ/ngày)</td><td class="vs-cell-center vs-editable-cell vs-tabular">22</td><td class="vs-cell-right vs-tabular">35.000 đ</td><td class="vs-cell-right vs-editable-cell vs-tabular">0 đ</td><td class="vs-cell-right vs-tabular" style="font-weight:700;">770.000 đ</td></tr>
+            <tr><td class="vs-cell-center">2</td><td>Học phí chương trình chuẩn</td><td class="vs-cell-center vs-editable-cell vs-tabular">1</td><td class="vs-cell-right vs-tabular">850.000 đ</td><td class="vs-cell-right vs-editable-cell vs-tabular">0 đ</td><td class="vs-cell-right vs-tabular" style="font-weight:700;">850.000 đ</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="5" class="vs-cell-right" style="color:#8C4E00;">TỔNG PHẢI THU THÁNG 03/2026</td><td class="vs-cell-right vs-tabular" style="color:#8C4E00;">1.620.000 đ</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. COMPONENTS, VALIDATION, EMPTY & SKELETON STATES -->
+    <section class="cat-section" id="components">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">6. Controls, Stacked FilterField, Validation Errors, Empty &amp; Skeleton States</h2>
+        <span class="cat-section-sub">Press Tab to verify :focus-visible outlines across all interactive controls</span>
+      </div>
+
+      <div class="cat-subhead">Stacked Micro-Label FilterField + Validation Error State</div>
+      <div style="display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px;padding:12px 14px;background:var(--vs-bg-panel);border:1px solid var(--vs-border-panel);border-radius:8px;">
+        <label class="vs-filter-field">
+          <span class="vs-filter-field__label">Tên học sinh / CCCD</span>
+          <input class="vs-input" style="width:210px;" placeholder="Nhập tên hoặc mã..." />
+        </label>
+        <label class="vs-filter-field">
+          <span class="vs-filter-field__label">Khối lớp</span>
+          <select class="vs-select" style="width:130px;"><option>Khối 3</option><option>Khối 4</option></select>
+        </label>
+        <label class="vs-filter-field">
+          <span class="vs-filter-field__label">Số tiền hoàn <span style="color:#FF4D4F;">*</span></span>
+          <input class="vs-input vs-input--error" style="width:180px;" value="-500.000" aria-invalid="true" />
+          <span class="vs-field-error">Số tiền phải lớn hơn 0 đ.</span>
+        </label>
+        <div style="display:flex;gap:8px;align-self:flex-start;margin-top:17px;">
+          <button class="vs-btn vs-btn--primary">Tìm kiếm</button>
+          <button class="vs-btn" disabled>Đang khóa</button>
+        </div>
+      </div>
+
+      <div class="cat-subhead">Attendance Toggles (Click to Cycle) · Editable Purple Pills · Workflow Editorial Tags</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="att-cell present" onclick="cycleAtt(this)" type="button">1</button>
+        <button class="att-cell absent" onclick="cycleAtt(this)" type="button">0</button>
+        <button class="att-cell weekend" onclick="cycleAtt(this)" type="button">–</button>
+        <span style="width:1px;height:22px;background:var(--vs-border-grid);"></span>
+        <span class="att-pill">21 <svg class="ic" style="width:11px;height:11px;" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+        <span class="att-pill dirty">20*</span>
+        <input class="att-input" value="22" aria-label="Editing total" />
+        <span style="width:1px;height:22px;background:var(--vs-border-grid);"></span>
+        <span class="vs-tag vs-tag--neutral">Chưa nhập</span>
+        <span class="vs-tag vs-tag--amber">Bản nháp</span>
+        <span class="vs-tag vs-tag--purple">Chờ duyệt</span>
+        <span class="vs-tag vs-tag--red">Cần sửa lại</span>
+        <span class="vs-tag vs-tag--green">Đã phát hành</span>
+      </div>
+
+      <div class="cat-subhead">Loading Skeleton, Empty State &amp; Class Progress Tiles</div>
+      <div class="states-grid">
+        <div class="state-card">
+          <div style="font-size:12px;font-weight:700;color:var(--vs-ink-muted);margin-bottom:8px;">SKELETON LOADING STATE</div>
+          <div class="vs-skeleton" style="width:130px;height:24px;margin-bottom:8px;"></div><br/>
+          <div class="vs-skeleton" style="width:100%;height:14px;margin-bottom:6px;"></div>
+          <div class="vs-skeleton" style="width:76%;height:14px;"></div>
+        </div>
+        <div class="state-card">
+          <div class="vs-empty" style="padding:14px 8px;">
+            <svg class="ic" style="width:28px;height:28px;color:#94A3B8;margin-bottom:6px;" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <div>Không có biên lai phù hợp bộ lọc hiện tại.</div>
+          </div>
+        </div>
+        <div class="state-card">
+          <div style="font-size:12px;font-weight:700;color:var(--vs-ink-muted);margin-bottom:8px;">CLASS PROGRESS TILES</div>
+          <div class="progress-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="progress-tile done"><span>3A1</span><span style="display:flex;gap:4px;"><span class="pdot" style="background:#52C41A"></span><span class="pdot" style="background:#52C41A"></span><span class="pdot" style="background:#52C41A"></span></span></div>
+            <div class="progress-tile selected"><span>3A2</span><span style="display:flex;gap:4px;"><span class="pdot" style="background:#52C41A"></span><span class="pdot" style="background:#FA8C16"></span><span class="pdot" style="background:#D9D9D9"></span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-subhead">Modal Dialog Specimen (15px Shell Radius · 8px Footer Buttons)</div>
+      <div class="modal-stage">
+        <div class="vs-modal" style="width:100%;max-width:500px;">
+          <div style="font-size:20px;font-weight:700;margin-bottom:10px;">Xác nhận thu tiền mặt</div>
+          <p style="margin:0 0 12px;font-size:13px;line-height:1.5;">Xác nhận đã thu tiền mặt cho <strong>2 biên lai</strong> học sinh lớp 3A1?</p>
+          <div style="padding:10px 12px;background:var(--vs-success-bg);border:1px solid var(--vs-success-border);border-radius:6px;font-size:14px;">
+            Tổng tiền mặt thực thu: <strong class="vs-tabular" style="color:var(--vs-danger);font-size:15px;">3.700.000 VNĐ</strong>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+            <button class="vs-btn vs-btn--cancel">Hủy</button>
+            <button class="vs-btn vs-btn--primary" style="height:36px;border-radius:8px;min-width:140px;font-size:14px;font-weight:600;">Xác nhận thu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RADII -->
+    <section class="cat-section" id="scales">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">7. Border Radii Scale</h2>
+        <span class="cat-section-sub">4px tags/pagination → 6px controls → 8px cards → 10px KPI/charts → 15px modals</span>
+      </div>
+      <div class="scale-row">
+        <div class="radius-chip" style="border-radius:4px;">4px<small style="font-weight:500;">Tag/Page</small></div>
+        <div class="radius-chip" style="border-radius:6px;">6px<small style="font-weight:500;">Control</small></div>
+        <div class="radius-chip" style="border-radius:7px;">7px<small style="font-weight:500;">Nav Grp</small></div>
+        <div class="radius-chip" style="border-radius:8px;">8px<small style="font-weight:500;">Card/Btn</small></div>
+        <div class="radius-chip" style="border-radius:10px;">10px<small style="font-weight:500;">KPI/Chart</small></div>
+        <div class="radius-chip" style="border-radius:15px;">15px<small style="font-weight:500;">Modal</small></div>
+      </div>
+    </section>
+
+    <!-- 8. A4 PRINT PREVIEW -->
+    <section class="cat-section" id="print">
+      <div class="cat-section-head">
+        <h2 class="cat-section-title">8. Formal A4 Accounting Print Preview &amp; 3-Column Signature Block</h2>
+        <span class="cat-section-sub">#475569 slate viewport · Times New Roman serif · 1px #000000 borders · 65px sign gap</span>
+      </div>
+      <div class="vs-a4-viewport" style="max-height:420px;">
+        <div class="vs-a4-sheet" style="width:100%;max-width:680px;min-height:auto;padding:24px 28px;">
+          <div style="display:flex;justify-content:space-between;font-size:10pt;">
+            <div><strong>TRƯỜNG TIỂU HỌC VSCHOOL</strong><br/>Phòng Kế toán – Tài vụ</div>
+            <div style="text-align:center;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>Độc lập - Tự do - Hạnh phúc</div>
+          </div>
+          <div style="text-align:center;margin:14px 0 10px;font-weight:bold;font-size:12pt;">BẢNG TỔNG HỢP THU HỌC PHÍ THÁNG 03/2026</div>
+          <table style="width:100%;border-collapse:collapse;font-size:9.5pt;">
+            <thead>
+              <tr style="background:#E2E8F0;">
+                <th style="border:1px solid #000;padding:4px 6px;">STT</th>
+                <th style="border:1px solid #000;padding:4px 6px;text-align:left;">Lớp</th>
+                <th style="border:1px solid #000;padding:4px 6px;text-align:right;">Phải thu</th>
+                <th style="border:1px solid #000;padding:4px 6px;text-align:right;">Đã thu</th>
+                <th style="border:1px solid #000;padding:4px 6px;text-align:right;">Còn nợ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#EFF6FF;font-weight:bold;"><td colspan="5" style="border:1px solid #000;padding:4px 6px;">Khối 3</td></tr>
+              <tr>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:center;">1</td>
+                <td style="border:1px solid #000;padding:4px 6px;">Lớp 3A1</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">55.500.000</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">49.950.000</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">5.550.000</td>
+              </tr>
+              <tr style="background:#FEF9C3;font-weight:bold;">
+                <td colspan="2" style="border:1px solid #000;padding:4px 6px;text-align:right;">Tổng cộng</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">55.500.000</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">49.950.000</td>
+                <td style="border:1px solid #000;padding:4px 6px;text-align:right;">5.550.000</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-style:italic;font-size:9.5pt;">Bằng chữ: Bốn mươi chín triệu chín trăm năm mươi nghìn đồng chẵn.</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:18px;font-size:9.5pt;">
+            <div><strong>NGƯỜI LẬP BIỂU</strong><br/><em>(Ký, ghi rõ họ tên)</em><div style="height:48px;"></div><strong>Nguyễn Thu Hà</strong></div>
+            <div><strong>KẾ TOÁN TRƯỞNG</strong><br/><em>(Ký, ghi rõ họ tên)</em><div style="height:48px;"></div><strong>Trần Minh Quân</strong></div>
+            <div><strong>HIỆU TRƯỞNG</strong><br/><em>(Ký, đóng dấu)</em><div style="height:48px;"></div><strong>Phạm Lan Anh</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function clearCustomVars() {
+      ['--vs-brand','--vs-brand-rgb','--vs-brand-hover','--vs-brand-dark','--vs-brand-text','--vs-brand-light','--vs-shadow-card-hover']
+        .forEach((p) => document.documentElement.style.removeProperty(p));
+    }
+
+    function setTheme(name) {
+      clearCustomVars();
+      document.getElementById('btn-crimson').classList.toggle('active', name === 'crimson');
+      document.getElementById('btn-sky').classList.toggle('active', name === 'sky');
+      if (name === 'sky') {
+        document.documentElement.setAttribute('data-theme', 'sky');
+        document.getElementById('custom-brand').value = '#009be5';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('custom-brand').value = '#b9392e';
+      }
+    }
+
+    function setCustomBrand(hex) {
+      document.documentElement.removeAttribute('data-theme');
+      document.getElementById('btn-crimson').classList.remove('active');
+      document.getElementById('btn-sky').classList.remove('active');
+      const r = parseInt(hex.slice(1,3), 16), g = parseInt(hex.slice(3,5), 16), b = parseInt(hex.slice(5,7), 16);
+      const scale = (v, f) => Math.max(0, Math.min(255, Math.round(v * f)));
+      const root = document.documentElement.style;
+      root.setProperty('--vs-brand', hex);
+      root.setProperty('--vs-brand-rgb', `${r}, ${g}, ${b}`);
+      root.setProperty('--vs-brand-hover', `rgb(${scale(r,0.86)}, ${scale(g,0.86)}, ${scale(b,0.86)})`);
+      root.setProperty('--vs-brand-dark', `rgb(${scale(r,0.74)}, ${scale(g,0.74)}, ${scale(b,0.74)})`);
+      root.setProperty('--vs-brand-text', `rgb(${scale(r,0.78)}, ${scale(g,0.78)}, ${scale(b,0.78)})`);
+      root.setProperty('--vs-brand-light', `rgb(${Math.min(255,r+48)}, ${Math.min(255,g+48)}, ${Math.min(255,b+48)})`);
+      root.setProperty('--vs-shadow-card-hover', `0 3px 10px rgba(${r}, ${g}, ${b}, 0.14)`);
+    }
+
+    function toggleSidebar() { document.getElementById('demo-sidebar').classList.toggle('collapsed'); }
+    function selectNav(el) {
+      document.querySelectorAll('.shell-nav-item').forEach((i) => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function selectTab(el) {
+      document.querySelectorAll('.shell-tab').forEach((t) => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function focusMatrixRow(tr) {
+      document.querySelectorAll('#matrix-table tbody tr').forEach((r) => r.classList.remove('vs-row-focused'));
+      tr.classList.add('vs-row-focused');
+    }
+    function cycleAtt(el) {
+      if (el.classList.contains('present')) { el.className = 'att-cell absent'; el.textContent = '0'; }
+      else if (el.classList.contains('absent')) { el.className = 'att-cell weekend'; el.textContent = '–'; }
+      else { el.className = 'att-cell present'; el.textContent = '1'; }
+    }
+  </script>
+</body>
+</html>
