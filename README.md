@@ -19,13 +19,17 @@ vschool-skills/
 ├── ui/
 │   └── dashboard/
 │       └── vschool-ui/            # Design System ERP / CMS của Vschool (v2.0)
-└── compliance/
-    ├── vn-tmdt-compliance/        # Chuẩn hóa pháp lý Website TMĐT VN (đồng bộ từ vbc-official)
-    └── vn-pdpd-a05/               # Bộ 4 skill lập & thẩm định hồ sơ Bảo vệ DLCN nộp Cục A05 (Bộ Công an)
-        ├── a05-ra-soat-du-lieu/    # Bước 1: Khám phá hệ thống, kiểm kê & phân loại DLCN (ROPA + a05-profile.json)
-        ├── a05-soan-ho-so-xu-ly/        # Bước 2: Soạn Hồ sơ DPIA (Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý, Mẫu 03a)
-        ├── a05-chuyen-du-lieu-nuoc-ngoai/     # Bước 3: Quét Cloud/SaaS nước ngoài & soạn DTIA (Mẫu 01a, Mẫu 09, Phụ lục DPA)
-        └── a05-kiem-tra-ho-so/# Bước 4: Kiểm tra chéo QĐ 778/QĐ-BCA-A05, hạn 60/10 ngày & 6 tháng → PASS/FAIL
+├── compliance/
+│   ├── vn-tmdt-compliance/        # Chuẩn hóa pháp lý Website TMĐT VN (đồng bộ từ vbc-official)
+│   └── vn-pdpd-a05/               # Bộ 4 skill lập & thẩm định hồ sơ Bảo vệ DLCN nộp Cục A05 (Bộ Công an)
+│       ├── a05-ra-soat-du-lieu/        # Bước 1: Khám phá hệ thống, kiểm kê & phân loại DLCN (ROPA + a05-profile.json)
+│       ├── a05-soan-ho-so-xu-ly/       # Bước 2: Soạn Hồ sơ DPIA (Mẫu 02a, Mẫu 10 Phần A & B, QĐ DPO, Bản đồng ý, Mẫu 03a)
+│       ├── a05-chuyen-du-lieu-nuoc-ngoai/ # Bước 3: Quét Cloud/SaaS nước ngoài & soạn DTIA (Mẫu 01a, Mẫu 09, Phụ lục DPA)
+│       └── a05-kiem-tra-ho-so/         # Bước 4: Kiểm tra chéo QĐ 778/QĐ-BCA-A05, hạn 60/10 ngày & 6 tháng → PASS/FAIL
+└── legal/
+    └── hop-dong/                  # Họ skill soạn thảo & kiểm định Hợp đồng chuẩn pháp luật Việt Nam 2026
+        ├── README.md              # Kiến trúc chung & lộ trình mở rộng nhiều loại hợp đồng (hd-*)
+        └── hd-phat-trien-phan-mem/ # Hợp đồng Phát triển / Gia công Phần mềm theo đơn đặt hàng (HTML A4 + Word .docx)
 ```
 
 > *Lưu ý: Kho đang tiếp tục mở rộng cho các nhóm skill UI khác (landing, mobile, portal...) và các skill hỗ trợ kỹ thuật/vận hành của Vintech.*
@@ -42,6 +46,7 @@ vschool-skills/
 | **Compliance / A05 (2/4)** | [`a05-soan-ho-so-xu-ly`](./compliance/vn-pdpd-a05/a05-soan-ho-so-xu-ly/SKILL.md) | `compliance/vn-pdpd-a05/a05-soan-ho-so-xu-ly/` | Nội bộ Vintech | Soạn trọn bộ Hồ sơ DPIA nộp Cục A05 chuẩn A4 NĐ 30/2020 (`Mẫu 02a`, `Mẫu 10` đủ Phần A & Phần B, `QĐ chỉ định DPO`, `Bản đồng ý xử lý DLCN`, `Mẫu 03a` cập nhật) kèm script `render_a05_html.py`. |
 | **Compliance / A05 (3/4)** | [`a05-chuyen-du-lieu-nuoc-ngoai`](./compliance/vn-pdpd-a05/a05-chuyen-du-lieu-nuoc-ngoai/SKILL.md) | `compliance/vn-pdpd-a05/a05-chuyen-du-lieu-nuoc-ngoai/` | Nội bộ Vintech | Quét Cloud/SaaS/API/AI nước ngoài (tự che bí mật), lọc miễn trừ Khoản 6 Điều 20 Luật 91/2025 và xuất Hồ sơ DTIA (`Mẫu 01a`, `Mẫu 09` Phần A & B, `Phụ lục DPA`) chuẩn A4 NĐ 30/2020. |
 | **Compliance / A05 (4/4)** | [`a05-kiem-tra-ho-so`](./compliance/vn-pdpd-a05/a05-kiem-tra-ho-so/SKILL.md) | `compliance/vn-pdpd-a05/a05-kiem-tra-ho-so/` | Nội bộ Vintech | Kiểm tra chéo hồ sơ A05 theo QĐ `778/QĐ-BCA-A05`: đủ giấy tờ, năng lực DPO, hạn 60/10 ngày & 6 tháng, nhất quán MST/địa chỉ/DPO giữa các tệp, chống sót placeholder & biểu mẫu cũ NĐ 13/2023. |
+| **Legal / Hợp đồng** | [`hd-phat-trien-phan-mem`](./legal/hop-dong/hd-phat-trien-phan-mem/SKILL.md) | `legal/hop-dong/hd-phat-trien-phan-mem/` | Nội bộ Vintech | Khám phá phạm vi kỹ thuật, thu thập thông tin 02 chế độ (Option 1 điền tay offline / Option 2 phỏng vấn ngắn 6 vòng), soạn trọn bộ Hợp đồng Phát triển/Gia công Phần mềm (17 Điều + Phụ lục A SRS & Giá bóc tách VAT, Phụ lục B Tiến độ & Thanh toán, Phụ lục C Biên bản nghiệm thu, Phụ lục D DPA) chuẩn pháp luật VN 2026; xuất đồng thời A4 HTML NĐ 30/2020 & Word `.docx` (Python stdlib thuần) kèm kiểm định pháp lý & số học độc lập. |
 
 ---
 
@@ -59,6 +64,7 @@ npx -y skills add vintech-company/vschool-skills --skill a05-ra-soat-du-lieu --f
 npx -y skills add vintech-company/vschool-skills --skill a05-soan-ho-so-xu-ly --full-depth -g
 npx -y skills add vintech-company/vschool-skills --skill a05-chuyen-du-lieu-nuoc-ngoai --full-depth -g
 npx -y skills add vintech-company/vschool-skills --skill a05-kiem-tra-ho-so --full-depth -g
+npx -y skills add vintech-company/vschool-skills --skill hd-phat-trien-phan-mem --full-depth -g
 ```
 
 ### Cách 2: Cài thủ công (1 nguồn dùng chung mọi agent)
@@ -68,6 +74,7 @@ mkdir -p ~/.agents/skills ~/.claude/skills
 
 cp -r /tmp/vschool-skills/ui/dashboard/vschool-ui ~/.agents/skills/vschool-ui
 cp -r /tmp/vschool-skills/compliance/vn-tmdt-compliance ~/.agents/skills/vn-tmdt-compliance
+cp -r /tmp/vschool-skills/legal/hop-dong/hd-phat-trien-phan-mem ~/.agents/skills/hd-phat-trien-phan-mem
 for s in a05-ra-soat-du-lieu a05-soan-ho-so-xu-ly a05-chuyen-du-lieu-nuoc-ngoai a05-kiem-tra-ho-so; do
   cp -r "/tmp/vschool-skills/compliance/vn-pdpd-a05/$s" "$HOME/.agents/skills/$s"
   ln -sfn "../../.agents/skills/$s" "$HOME/.claude/skills/$s"
@@ -75,6 +82,7 @@ done
 
 ln -sfn ../../.agents/skills/vschool-ui ~/.claude/skills/vschool-ui
 ln -sfn ../../.agents/skills/vn-tmdt-compliance ~/.claude/skills/vn-tmdt-compliance
+ln -sfn ../../.agents/skills/hd-phat-trien-phan-mem ~/.claude/skills/hd-phat-trien-phan-mem
 
 rm -rf /tmp/vschool-skills
 ```

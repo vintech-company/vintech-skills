@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "18/2026/HĐPTPM-ĐP-MT",
+    "contractTitle": "HỢP ĐỒNG PHÁT TRIỂN PHẦN MỀM",
+    "projectName": "Hệ thống Quản lý Kho vận và Đại lý Đông Phương (DMS Portal)",
+    "projectPhase": "Giai đoạn 1 — Nền tảng Web Quản trị và Cổng Đặt hàng Đại lý",
+    "signingDate": "2026-09-15",
+    "signingCity": "Thành phố Hà Nội",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "pricingModel": "fixed_price",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2,
+    "basedOnProposalRef": "Bảng đề xuất kỹ thuật và báo giá số BG-2026/088 ngày 05/09/2026 do Bên B phát hành và đã được Bên A phê duyệt",
+    "tmMonthlyRateCapNote": ""
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY CỔ PHẦN THƯƠNG MẠI ĐÔNG PHƯƠNG",
+    "taxOrBudgetCode": "0109988771",
+    "businessLicenseOrIdNo": "0109988771",
+    "idIssueDate": "2019-04-12",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hà Nội",
+    "address": "Tầng 6, Tòa nhà Phương Đông, Số 88 Phố Láng Hạ, Phường Láng Hạ, Thành phố Hà Nội",
+    "representativeName": "Nguyễn Hoàng Nam",
+    "representativeTitle": "Tổng Giám đốc",
+    "authorizationRef": "",
+    "phone": "024-3999-8801",
+    "email": "hopdong@dongphuong.example.vn",
+    "bankAccountNo": "102888999001",
+    "bankName": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank) — Chi nhánh Sở Giao dịch",
+    "contactPersonName": "Trần Minh Hương",
+    "contactPersonPhone": "0912-000-111",
+    "contactPersonEmail": "pm@dongphuong.example.vn"
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY TNHH CÔNG NGHỆ MINH TÂM",
+    "taxOrBudgetCode": "0109988772",
+    "businessLicenseOrIdNo": "0109988772",
+    "idIssueDate": "2021-08-20",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hà Nội",
+    "address": "Tầng 9, Tòa nhà Sáng Tạo, Số 25 Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội",
+    "representativeName": "Lê Quốc Anh",
+    "representativeTitle": "Giám đốc",
+    "authorizationRef": "",
+    "phone": "024-3888-7702",
+    "email": "phapche@minhtam.example.vn",
+    "bankAccountNo": "19033344455501",
+    "bankName": "Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank) — Chi nhánh Cầu Giấy",
+    "contactPersonName": "Phạm Đức Thắng",
+    "contactPersonPhone": "0988-000-222",
+    "contactPersonEmail": "thang.pd@minhtam.example.vn"
+  },
+  "scope": {
+    "objective": "Xây dựng và triển khai Hệ thống Quản lý Kho vận và Đại lý Đông Phương (DMS Portal — Giai đoạn 1) nhằm số hóa quy trình đặt hàng đại lý, điều phối tồn kho đa chi nhánh, theo dõi công nợ và tổng hợp báo cáo kinh doanh theo thời gian thực.",
+    "platformTypes": [
+      "Web Application (Responsive Admin & Đại lý)",
+      "RESTful API Backend"
+    ],
+    "techStack": [
+      "Frontend: React + TypeScript",
+      "Backend: Java Spring Boot 3 / REST API",
+      "Database: PostgreSQL 16 + Redis",
+      "Deploy: Docker + Nginx + Ubuntu LTS"
+    ],
+    "modules": [
+      {
+        "code": "M1",
+        "name": "Quản lý Danh mục Sản phẩm, Giá bán và Hồ sơ Đại lý",
+        "subtotalVnd": 55000000,
+        "features": [
+          {
+            "code": "1.1",
+            "name": "Quản lý danh mục sản phẩm & bảng giá phân tầng",
+            "description": "CRUD sản phẩm, đơn vị tính quy đổi, chính sách chiết khấu theo cấp đại lý và thời gian áp dụng.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          },
+          {
+            "code": "1.2",
+            "name": "Quản lý hồ sơ đại lý & hạn mức công nợ",
+            "description": "Lưu hồ sơ pháp lý đại lý, hợp đồng phân phối (upload PDF), đầu mối liên hệ, hạn mức tín dụng và cảnh báo vượt hạn mức.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          },
+          {
+            "code": "1.3",
+            "name": "Phân quyền RBAC đa chi nhánh & Nhật ký thao tác",
+            "description": "Phân quyền theo vai trò (Ban Giám đốc, Kế toán, Kho, Kinh doanh, Đại lý) và lưu vết toàn bộ thao tác thay đổi dữ liệu trọng yếu.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          }
+        ]
+      },
+      {
+        "code": "M2",
+        "name": "Cổng Đặt hàng Đại lý, Điều phối Kho và Công nợ",
+        "subtotalVnd": 80000000,
+        "features": [
+          {
+            "code": "2.1",
+            "name": "Đặt hàng trực tuyến & phê duyệt 02 cấp",
+            "description": "Đại lý tạo đơn hàng trực tuyến, tự động áp chiết khấu, quy trình duyệt đơn Kinh doanh → Kế toán công nợ.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          },
+          {
+            "code": "2.2",
+            "name": "Quản lý nhập – xuất – chuyển kho theo lô & hạn dùng",
+            "description": "Lập phiếu nhập/xuất kho, cảnh báo tồn tối thiểu, kiểm kê định kỳ và đối chiếu chênh lệch tồn kho.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          },
+          {
+            "code": "2.3",
+            "name": "Theo dõi công nợ & đối soát thanh toán",
+            "description": "Tổng hợp công nợ phải thu theo kỳ hạn (>15/30/60 ngày), ghi nhận lịch sử thanh toán chuyển khoản và nhắc nợ tự động qua Email.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          }
+        ]
+      },
+      {
+        "code": "M3",
+        "name": "Báo cáo Quản trị, Dashboard và Tích hợp API Kế toán",
+        "subtotalVnd": 45000000,
+        "features": [
+          {
+            "code": "3.1",
+            "name": "Dashboard điều hành thời gian thực",
+            "description": "Biểu đồ doanh thu theo vùng/đại lý/nhóm hàng, tỷ lệ hoàn thành đơn hàng, tồn kho chậm luân chuyển và tuổi nợ.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          },
+          {
+            "code": "3.2",
+            "name": "Xuất báo cáo Excel/PDF & API đồng bộ phần mềm kế toán",
+            "description": "Xuất bảng kê đơn hàng, xuất kho, công nợ chuẩn Excel/PDF và cung cấp REST API đồng bộ chứng từ sang phần mềm kế toán hiện có của Bên A.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "amountVnd": 0
+          }
+        ]
+      }
+    ],
+    "infrastructureItems": [
+      {
+        "code": "HT1",
+        "name": "Thuê Cloud Server VPS đặt tại Datacenter Việt Nam (12 tháng đầu)",
+        "description": "Cấu hình 04 vCPU, 08 GB RAM, 160 GB NVMe SSD đặt tại Trung tâm dữ liệu trong lãnh thổ Việt Nam, kèm dịch vụ sao lưu tự động hằng ngày (dịch vụ viễn thông/DC theo Luật Viễn thông 24/2023/QH15).",
+        "unit": "Gói 12 tháng",
+        "qty": 1,
+        "vatRatePercent": 10,
+        "amountVnd": 9000000
+      },
+      {
+        "code": "HT2",
+        "name": "Cài đặt, cấu hình hệ thống máy chủ & bảo mật SSL/Firewall",
+        "description": "Thiết lập môi trường Ubuntu LTS, Docker, Nginx, PostgreSQL, chứng chỉ SSL/HTTPS, tường lửa, giám sát tài nguyên và vùng lưu trữ tệp riêng tư (dịch vụ CNTT được giảm GTGT 8% theo NĐ 174/2025/NĐ-CP).",
+        "unit": "Gói triển khai",
+        "qty": 1,
+        "vatRatePercent": 8,
+        "amountVnd": 3000000
+      }
+    ],
+    "exclusions": [
+      "Ứng dụng di động (iOS/Android) dành cho nhân viên giao hàng và chủ đại lý (dự kiến Giai đoạn 2 theo hợp đồng riêng).",
+      "Chi phí thuê dịch vụ gửi Email SMTP số lượng lớn, tin nhắn SMS Brandname và chứng thư số của bên thứ ba.",
+      "Chi phí gia hạn tên miền, gia hạn Cloud Server VPS và mở rộng dung lượng lưu trữ từ năm thứ 02 trở đi.",
+      "Các yêu cầu bổ sung tính năng hoặc tích hợp phần mềm ngoài danh mục 03 phân hệ tại Phụ lục A sau khi chốt SRS."
+    ],
+    "deliverables": [
+      "Hệ thống Web DMS Portal hoạt động ổn định trên môi trường Production đặt tại Việt Nam.",
+      "Toàn bộ mã nguồn (Frontend, Backend, kịch bản migration CSDL) kèm tài liệu hướng dẫn biên dịch và triển khai (build/deploy).",
+      "Tài liệu đặc tả yêu cầu chi tiết (SRS), lược đồ ERD cơ sở dữ liệu, tài liệu đặc tả OpenAPI/Swagger và Báo cáo kiểm thử (Test Report).",
+      "Bộ tài liệu hướng dẫn sử dụng, video đào tạo theo từng vai trò và tổ chức 02 buổi đào tạo trực tiếp/trực tuyến cho nhân sự Bên A.",
+      "Toàn bộ tài khoản quản trị cao nhất (Root/Admin Web, Cloud Server, CSDL và kho mã nguồn riêng tư)."
+    ],
+    "nonFunctionalRequirements": [
+      "Hiệu năng: Đáp ứng ổn định tối thiểu 100 người dùng truy cập đồng thời; thời gian phản hồi trung bình dưới 02 giây với các màn hình danh sách và dưới 05 giây với báo cáo tổng hợp.",
+      "Tương thích: Hoạt động ổn định trên Google Chrome, Microsoft Edge, Firefox, Safari phiên bản hiện hành và hiển thị tốt trên máy tính bảng.",
+      "Bảo mật & Kiểm soát truy cập: Phân quyền RBAC chi tiết, lưu nhật ký thao tác (Audit Log) tối thiểu 12 tháng, mã hóa mật khẩu bằng bcrypt và bắt buộc HTTPS/TLS.",
+      "Sao lưu & Khôi phục: Sao lưu cơ sở dữ liệu tự động hằng ngày (RPO ≤ 24 giờ, RTO ≤ 04 giờ) và lưu bản sao dự phòng trong lãnh thổ Việt Nam."
+    ],
+    "acceptanceCriteria": [
+      "Đạt tối thiểu 98% tổng số kịch bản kiểm thử (Test Case) đã thống nhất và 100% kịch bản kiểm thử cho các luồng đặt hàng, xuất nhập kho và tính công nợ.",
+      "Không còn lỗi nghiêm trọng (Critical/Blocker) hoặc sai lệch số liệu tồn kho, doanh thu, công nợ.",
+      "Hệ thống vận hành ổn định liên tục tối thiểu 03 ngày làm việc trong giai đoạn chạy thử UAT và triển khai thành công trên Production.",
+      "Bàn giao đầy đủ mã nguồn build/deploy thành công độc lập, tài liệu SRS/ERD/API, video đào tạo và tài khoản quản trị gốc."
+    ],
+    "infraAccountOwnershipRule": "Tài khoản quản trị Cloud Server đặt tại Việt Nam được đăng ký theo thông tin pháp nhân của Bên A (hoặc chuyển giao toàn quyền quản trị cao nhất Root/Admin cho Bên A ngay khi ký Biên bản nghiệm thu chính thức). Ngay sau khi nhận bàn giao, Bên A đổi toàn bộ mật khẩu quản trị và chủ động quản lý quyền truy cập vận hành.",
+    "subcontractingPolicy": "prior_written_consent",
+    "thirdPartyDependencies": [
+      "Hệ thống API của phần mềm kế toán hiện hữu do Bên A quản lý và cung cấp tài liệu kết nối.",
+      "Dịch vụ gửi Email SMTP và nhà cung cấp Trung tâm dữ liệu (Datacenter) tại Việt Nam."
+    ]
+  },
+  "scheduleAndAcceptance": {
+    "totalDurationText": "12 (mười hai) tuần",
+    "startTriggerCondition": "Tính từ ngày Hợp đồng có hiệu lực, Bên A hoàn tất thanh toán tạm ứng Đợt 1 và cung cấp đầy đủ quy trình nghiệp vụ, mẫu chứng từ kho và tài liệu API phần mềm kế toán cho Bên B.",
+    "deliveryLocation": "Trụ sở Công ty Cổ phần Thương mại Đông Phương (Thành phố Hà Nội) và triển khai trực tuyến trên môi trường Production.",
+    "milestones": [
+      {
+        "phase": "Chặng 1",
+        "period": "Tuần 1 – 2",
+        "workSummary": "Khảo sát chi tiết nghiệp vụ, thiết kế giao diện UI/UX, kiến trúc hệ thống và lược đồ cơ sở dữ liệu.",
+        "deliverables": "Tài liệu đặc tả SRS, nguyên mẫu UI/UX, lược đồ ERD được Bên A ký duyệt.",
+        "weightPercent": 15,
+        "note": "Chốt phạm vi kỹ thuật"
+      },
+      {
+        "phase": "Chặng 2",
+        "period": "Tuần 3 – 5",
+        "workSummary": "Phát triển Module 1 (Sản phẩm, Bảng giá, Hồ sơ Đại lý, RBAC) và kiểm thử đơn vị.",
+        "deliverables": "Bản dựng Demo Module 1 trên môi trường Staging, kết quả kiểm thử nội bộ.",
+        "weightPercent": 25,
+        "note": "Demo & Xác nhận Chặng 2"
+      },
+      {
+        "phase": "Chặng 3",
+        "period": "Tuần 6 – 8",
+        "workSummary": "Phát triển Module 2 (Đặt hàng đại lý, Điều phối kho, Công nợ) và kiểm thử tích hợp.",
+        "deliverables": "Bản dựng Demo Module 2 trên môi trường Staging, báo cáo kiểm thử tích hợp.",
+        "weightPercent": 30,
+        "note": "Demo & Xác nhận Chặng 3"
+      },
+      {
+        "phase": "Chặng 4",
+        "period": "Tuần 9 – 10",
+        "workSummary": "Phát triển Module 3 (Dashboard, Báo cáo, API kế toán), kiểm thử toàn hệ thống và chạy thử UAT.",
+        "deliverables": "Hệ thống hoàn chỉnh trên Staging, tài liệu OpenAPI, Báo cáo kiểm thử UAT.",
+        "weightPercent": 20,
+        "note": "Nghiệm thu chạy thử UAT"
+      },
+      {
+        "phase": "Chặng 5",
+        "period": "Tuần 11 – 12",
+        "workSummary": "Triển khai Production, cấu hình bảo mật/backup, đào tạo sử dụng, bàn giao mã nguồn và nghiệm thu chính thức.",
+        "deliverables": "Hệ thống Go-live, toàn bộ mã nguồn + tài liệu build/deploy, video đào tạo, Biên bản nghiệm thu chính thức.",
+        "weightPercent": 10,
+        "note": "Go-live & Bắt đầu bảo hành"
+      }
+    ],
+    "demoReviewWorkDays": 5,
+    "uatReviewWorkDays": 7,
+    "criticalBugFixWorkDays": 2,
+    "normalBugFixWorkDays": 5,
+    "deemedAcceptanceEnabled": true,
+    "clientDelayAutoExtension": true
+  },
+  "pricingAndPayment": {
+    "currency": "VND",
+    "softwareVatExempt": true,
+    "softwareVatRatePercent": 0,
+    "infraVatRatePercent": 8,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, giá trị phát triển Phần mềm (180.000.000 VNĐ) thuộc đối tượng không chịu thuế GTGT (trên hóa đơn ghi KCT). Phần hạ tầng tách riêng (12.000.000 VNĐ) áp dụng bóc tách theo từng nhóm thuế suất: (i) dịch vụ thuê Cloud Server VPS tại Trung tâm dữ liệu (9.000.000 VNĐ) thuộc nhóm dịch vụ viễn thông/DC theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10% (900.000 VNĐ); (ii) dịch vụ cài đặt, cấu hình CNTT (3.000.000 VNĐ) áp dụng thuế suất giảm 8% (240.000 VNĐ) đến hết ngày 31/12/2026 theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP (tổng thuế GTGT dự kiến: 1.140.000 VNĐ). Trường hợp xuất hóa đơn sau ngày 31/12/2026 hoặc có thay đổi chính sách thuế, phần thuế GTGT hạng mục hạ tầng được xác định theo thuế suất hợp pháp tại thời điểm lập hóa đơn điện tử theo Nghị định 123/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC.",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "installments": [
+      {
+        "stage": "Đợt 1",
+        "conditionAndDocs": "Tạm ứng khởi động dự án và đăng ký hạ tầng (Đề nghị tạm ứng của Bên B).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Hợp đồng"
+      },
+      {
+        "stage": "Đợt 2",
+        "conditionAndDocs": "Hoàn thành và Demo Module 1 & Module 2 trên môi trường Staging (Biên bản xác nhận hoàn thành Chặng 2–3 và Đề nghị thanh toán).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Biên bản xác nhận hoàn thành Chặng 2–3"
+      },
+      {
+        "stage": "Đợt 3",
+        "conditionAndDocs": "Hoàn thành Module 3, tích hợp toàn hệ thống và ký Biên bản nghiệm thu chạy thử UAT (kèm Đề nghị thanh toán).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Biên bản nghiệm thu UAT"
+      },
+      {
+        "stage": "Đợt 4",
+        "conditionAndDocs": "Triển khai Production (Go-live), hoàn tất đào tạo, bàn giao đủ mã nguồn/tài liệu/tài khoản quản trị, xuất hóa đơn điện tử bóc tách hợp lệ và ký Biên bản nghiệm thu chính thức.",
+        "percent": 10,
+        "dueWorkDays": 7,
+        "dueTrigger": "kể từ ngày ký Biên bản nghiệm thu chính thức và nhận đủ hóa đơn điện tử hợp lệ"
+      }
+    ],
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "Trường hợp Bên A chậm thanh toán quá 07 (bảy) ngày làm việc so với thời hạn quy định mà không có lý do chính đáng, Bên B có quyền yêu cầu trả tiền lãi trên số tiền chậm thanh toán theo mức lãi suất nợ quá hạn trung bình trên thị trường của ít nhất 03 (ba) ngân hàng thương mại tại địa phương tại thời điểm thanh toán theo Điều 306 Luật Thương mại số 36/2005/QH11 và Điều 11 Nghị quyết số 01/2019/NQ-HĐTP (không tính lãi trên tiền phạt vi phạm hoặc bồi thường thiệt hại theo Án lệ số 09/2016/AL).",
+    "suspensionAfterLateWorkDays": 15
+  },
+  "intellectualProperty": {
+    "ownershipModel": "full_transfer_on_full_payment",
+    "backgroundIpLicenseRule": "Bên B bảo lưu quyền sở hữu đối với các khung phát triển (framework), thư viện tiện ích nội bộ và tri thức kỹ thuật chung đã tồn tại trước Hợp đồng hoặc được phát triển độc lập không sử dụng thông tin mật của Bên A (Background IP). Đối với các thành phần này nếu được tích hợp vào Phần mềm, Bên B cấp cho Bên A quyền sử dụng vĩnh viễn, không độc quyền, miễn phí bản quyền và không hủy ngang để vận hành, bảo trì và nâng cấp Phần mềm.",
+    "openSourceAllowedLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "copyleftRestrictionRule": "Bên B không được tích hợp thành phần mã nguồn mở có giấy phép ràng buộc công khai mã nguồn phái sinh (như GPL, AGPL) làm ảnh hưởng đến quyền sở hữu của Bên A nếu chưa có văn bản chấp thuận trước của Bên A.",
+    "aiCodingToolPolicy": "Trường hợp Bên B sử dụng công cụ Trí tuệ nhân tạo (AI) hỗ trợ trong quá trình phát triển phần mềm, Bên B phải kiểm soát, rà soát chất lượng, bảo mật và tính hợp pháp của mã nguồn đầu ra theo Luật Sở hữu trí tuệ sửa đổi số 131/2025/QH15 và Luật Công nghiệp công nghệ số số 71/2025/QH15; tuyệt đối không nạp dữ liệu cá nhân, bí mật kinh doanh hoặc tài liệu nội bộ của Bên A vào các công cụ AI công cộng có cơ chế lưu giữ hoặc huấn luyện mô hình.",
+    "sourceCodeAutonomyRule": "Bên B bàn giao đầy đủ mã nguồn, lược đồ cơ sở dữ liệu và tài liệu hướng dẫn biên dịch, cài đặt (build/deploy) để Bên A có thể tự chủ sao lưu dự phòng, sửa chữa, nâng cấp và vận hành độc lập phù hợp Khoản 1 Điều 22 Luật Sở hữu trí tuệ (được sửa đổi bởi Luật 07/2022/QH15 và Luật 131/2025/QH15)."
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "Họ và tên nhân sự vận hành và người đại diện/liên hệ của đại lý (Khoản 1 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Số điện thoại, địa chỉ làm việc/giao nhận (Khoản 4, Khoản 7 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Địa chỉ email, tên tài khoản đăng nhập và phân quyền hệ thống (Khoản 10 Điều 3 NĐ 356/2025/NĐ-CP)"
+    ],
+    "sensitivePersonalDataCategories": [
+      "Nhật ký truy cập, địa chỉ IP và thông tin thiết bị đăng nhập hệ thống (Điểm l Khoản 1 Điều 4 NĐ 356/2025/NĐ-CP)"
+    ],
+    "childrenDataInvolved": false,
+    "mockDataInDevUatRule": true,
+    "dataResidency": "vietnam_only",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "securityMeasures": [
+      "Mã hóa đường truyền HTTPS/TLS 1.3 và băm mật khẩu một chiều bằng bcrypt.",
+      "Phòng chống lỗ hổng ứng dụng web theo chuẩn OWASP (SQL Injection, XSS, CSRF, Brute-force, kiểm soát phân quyền truy cập đối tượng).",
+      "Lưu tệp đính kèm hợp đồng đại lý trong vùng lưu trữ riêng tư (Private Storage), chỉ truy xuất qua API xác thực phân quyền.",
+      "Phân quyền RBAC tối thiểu, lưu nhật ký thao tác (Audit Log), tường lửa và sao lưu tự động hằng ngày tại Datacenter Việt Nam."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 1 (theo Nghị định số 331/2026/NĐ-CP về bảo vệ an ninh mạng đối với hệ thống thông tin theo cấp độ)",
+    "eInvoiceOrETransactionCompliance": true,
+    "eInvoiceOrETransactionNote": "Các phiếu đặt hàng, xác nhận duyệt đơn, phiếu nhập xuất kho điện tử và nhật ký xác nhận trên Phần mềm bảo đảm tính toàn vẹn, khả năng tra cứu và chống chỉnh sửa trái phép theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP.",
+    "dataReturnAndDeletionWorkDays": 10
+  },
+  "warrantyAndMaintenance": {
+    "warrantyMonths": 6,
+    "supportChannels": "Email chính thức, Hệ thống quản lý ticket lỗi và kênh trao đổi kỹ thuật đã thống nhất",
+    "supportHours": "Giờ hành chính (08h00 – 17h00, Thứ Hai đến Thứ Sáu, không bao gồm ngày nghỉ lễ, tết theo Bộ luật Lao động)",
+    "slaInitialResponseHours": 4,
+    "slaCriticalFixHours": "08 đến 24 giờ làm việc",
+    "slaMediumFixWorkDays": 2,
+    "slaLowFixWorkDays": 5,
+    "warrantyExclusions": [
+      "Bên A hoặc bên thứ ba không được Bên B ủy quyền tự ý sửa đổi mã nguồn, cơ sở dữ liệu hoặc cấu hình máy chủ.",
+      "Lỗi do vận hành sai tài liệu hướng dẫn hoặc nhập liệu sai quy chuẩn ngoài kiểm soát hệ thống.",
+      "Sự cố gián đoạn từ nhà cung cấp Datacenter/Cloud Server, dịch vụ Email SMTP, phần mềm kế toán bên thứ ba, đường truyền Internet hoặc sự kiện bất khả kháng."
+    ],
+    "postWarrantyMaintenanceOption": "Sau thời hạn bảo hành 06 tháng miễn phí, hai Bên có thể ký Hợp đồng bảo trì, hỗ trợ vận hành định kỳ hằng năm hoặc Phụ lục phát triển Giai đoạn 2 theo báo giá riêng."
+  },
+  "changeRequestAndLiability": {
+    "crResponseWorkDays": 3,
+    "delayPenaltyPercentPerWeek": 0.5,
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapPercent": 100,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA)",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do lỗi của Bên B",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu"
+    ],
+    "nonSolicitationMonths": 12,
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 30
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "viac",
+    "courtLocation": "",
+    "viacPlaceAndLanguage": "Địa điểm giải quyết tranh chấp tại Thành phố Hà Nội; ngôn ngữ trọng tài là tiếng Việt; Hội đồng Trọng tài gồm 03 (ba) Trọng tài viên"
+  }
+}

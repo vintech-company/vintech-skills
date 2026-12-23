@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "[CẦN ĐIỀN - SỐ HỢP ĐỒNG, VD: 01/2026/HĐPTPM-AB]",
+    "contractTitle": "HỢP ĐỒNG PHÁT TRIỂN PHẦN MỀM",
+    "projectName": "[CẦN ĐIỀN - TÊN DỰ ÁN / HỆ THỐNG PHẦN MỀM]",
+    "projectPhase": "[CẦN ĐIỀN - GIAI ĐOẠN DỰ ÁN, VD: Giai đoạn 1 — Hệ thống Web Quản trị]",
+    "signingDate": "",
+    "signingCity": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ KÝ HỢP ĐỒNG]",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "pricingModel": "fixed_price",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2,
+    "basedOnProposalRef": "[CẦN ĐIỀN - CĂN CỨ BẢNG BÁO GIÁ / ĐỀ XUẤT KỸ THUẬT SỐ ... NGÀY ...]",
+    "tmMonthlyRateCapNote": ""
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN A THEO GCNĐKDN / QĐ THÀNH LẬP / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP / MÃ ĐVQHNS BÊN A]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN A]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN A]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN A]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN A]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN A]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG / KHO BẠC BÊN A]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN A]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN B THEO GCNĐKDN / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP BÊN B]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN B]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN B]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN B]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN B]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN B]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG BÊN B]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN B]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "scope": {
+    "objective": "[CẦN ĐIỀN - MỤC TIÊU NGHIỆP VỤ VÀ PHẠM VI TỔNG QUÁT CỦA HỆ THỐNG PHẦN MỀM]",
+    "platformTypes": [],
+    "techStack": [],
+    "modules": [],
+    "infrastructureItems": [],
+    "exclusions": [
+      "[CẦN ĐIỀN - LIỆT KÊ CÁC HẠNG MỤC LOẠI TRỪ KHỎI PHẠM VI HỢP ĐỒNG, VD: APP MOBILE GIAI ĐOẠN 2, PHÍ DỊCH VỤ BÊN THỨ BA, GIA HẠN HẠ TẦNG TỪ NĂM THỨ 2...]"
+    ],
+    "deliverables": [
+      "Hệ thống phần mềm hoàn chỉnh đã triển khai và vận hành ổn định trên môi trường vận hành chính thức (Production).",
+      "Toàn bộ mã nguồn (source code) kèm tài liệu hướng dẫn biên dịch, cài đặt và triển khai (build/deploy).",
+      "Tài liệu đặc tả yêu cầu chi tiết (SRS), lược đồ cơ sở dữ liệu (ERD), tài liệu API (nếu có) và báo cáo kiểm thử (Test Report).",
+      "Tài liệu hoặc video hướng dẫn sử dụng và tổ chức đào tạo chuyển giao cho nhân sự vận hành của Bên A.",
+      "Toàn bộ thông tin tài khoản quản trị gốc (Admin/Root) theo thỏa thuận hạ tầng của Hợp đồng."
+    ],
+    "nonFunctionalRequirements": [
+      "[CẦN ĐIỀN - YÊU CẦU HIỆU NĂNG, SỐ NGƯỜI DÙNG ĐỒNG THỜI, THỜI GIAN PHẢN HỒI TRUNG BÌNH]",
+      "Tương thích tốt với các trình duyệt hiện đại (Chrome, Edge, Firefox, Safari) và hiển thị đáp ứng (Responsive).",
+      "Phân quyền truy cập theo vai trò tối thiểu (RBAC) và ghi nhận nhật ký thao tác trọng yếu (Audit Log).",
+      "Mã hóa đường truyền HTTPS/TLS, băm mật khẩu một chiều, tường lửa và cơ chế sao lưu tự động định kỳ."
+    ],
+    "acceptanceCriteria": [
+      "Đạt tối thiểu 98% tổng số kịch bản kiểm thử (Test Case) đã thống nhất và 100% kịch bản kiểm thử cho các luồng nghiệp vụ cốt lõi.",
+      "Không còn lỗi nghiêm trọng (Critical/Blocker) hoặc lỗi làm sai lệch dữ liệu tài chính/báo cáo trọng yếu.",
+      "Hệ thống vận hành ổn định trên môi trường Production, cấu hình đầy đủ chứng chỉ SSL và cơ chế sao lưu tự động.",
+      "Bàn giao đầy đủ mã nguồn biên dịch/triển khai thành công theo tài liệu hướng dẫn, bộ tài liệu kỹ thuật, đào tạo và tài khoản quản trị gốc."
+    ],
+    "infraAccountOwnershipRule": "Tên miền và tài khoản quản trị máy chủ/hạ tầng (nếu Bên B hỗ trợ đăng ký) phải được đăng ký theo thông tin chủ thể của Bên A hoặc chuyển giao toàn quyền quản trị cao nhất (Root/Admin) cho Bên A ngay khi nghiệm thu chính thức; ngay sau khi tiếp nhận, Bên A có trách nhiệm đổi toàn bộ mật khẩu quản trị và tự chịu trách nhiệm quản lý quyền truy cập vận hành.",
+    "subcontractingPolicy": "prior_written_consent",
+    "thirdPartyDependencies": []
+  },
+  "scheduleAndAcceptance": {
+    "totalDurationText": "[CẦN ĐIỀN - TỔNG THỜI GIAN THỰC HIỆN, VD: 12 (mười hai) tuần]",
+    "startTriggerCondition": "Tính từ ngày Hợp đồng có hiệu lực, Bên A hoàn tất thanh toán tạm ứng Đợt 1 và bàn giao đầy đủ thông tin, biểu mẫu nghiệp vụ đầu vào cho Bên B.",
+    "deliveryLocation": "[CẦN ĐIỀN - ĐỊA ĐIỂM TRIỂN KHAI VÀ BÀN GIAO, VD: Trụ sở Bên A và trực tuyến trên môi trường Production]",
+    "milestones": [],
+    "demoReviewWorkDays": 5,
+    "uatReviewWorkDays": 7,
+    "criticalBugFixWorkDays": 2,
+    "normalBugFixWorkDays": 5,
+    "deemedAcceptanceEnabled": true,
+    "clientDelayAutoExtension": true
+  },
+  "pricingAndPayment": {
+    "currency": "VND",
+    "softwareVatExempt": true,
+    "softwareVatRatePercent": 0,
+    "infraVatRatePercent": 8,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, sản phẩm phần mềm và dịch vụ phần mềm thuộc đối tượng không chịu thuế GTGT (trên hóa đơn ghi KCT). Đối với các hạng mục hạ tầng tách riêng (nếu có): dịch vụ cài đặt, cấu hình CNTT và phí dịch vụ quản trị tên miền không thuộc nhóm viễn thông áp dụng thuế suất 8% đến hết 31/12/2026 theo Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP (trở lại 10% từ 01/01/2027 nếu không gia hạn); dịch vụ thuê Cloud Server/VPS/Trung tâm dữ liệu thuộc nhóm dịch vụ viễn thông theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10% (phí, lệ phí nhà nước đối với tên miền .vn thuộc diện KCT). Bên B có trách nhiệm bóc tách rõ từng dòng theo đúng thuế suất thực tế trên hóa đơn điện tử phù hợp Nghị định 123/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC.",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "installments": [],
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "",
+    "suspensionAfterLateWorkDays": 15
+  },
+  "intellectualProperty": {
+    "ownershipModel": "full_transfer_on_full_payment",
+    "backgroundIpLicenseRule": "Bên B bảo lưu quyền sở hữu đối với các khung phát triển (framework), thư viện nội bộ, công cụ tiện ích và tri thức kỹ thuật chung đã tồn tại trước Hợp đồng hoặc được phát triển độc lập không sử dụng thông tin mật của Bên A (Background IP). Đối với các thành phần này nếu được tích hợp vào Phần mềm, Bên B cấp cho Bên A quyền sử dụng vĩnh viễn, không độc quyền, miễn phí bản quyền và không hủy ngang để vận hành, bảo trì và nâng cấp Phần mềm.",
+    "openSourceAllowedLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "copyleftRestrictionRule": "Bên B không được tích hợp bất kỳ thành phần mã nguồn mở nào có giấy phép lây lan/ràng buộc công khai mã nguồn phái sinh (như GPL, AGPL, LGPL liên kết tĩnh) làm ảnh hưởng đến quyền sở hữu độc quyền của Bên A nếu chưa có văn bản chấp thuận trước của Bên A.",
+    "aiCodingToolPolicy": "Trường hợp Bên B sử dụng công cụ Trí tuệ nhân tạo (AI) hỗ trợ lập trình, Bên B phải rà soát, kiểm thử và chịu trách nhiệm toàn bộ về chất lượng, tính nguyên gốc và tính hợp pháp của mã nguồn đầu ra theo Luật Sở hữu trí tuệ sửa đổi số 131/2025/QH15 và Luật Công nghiệp công nghệ số số 71/2025/QH15; tuyệt đối cấm nạp dữ liệu cá nhân, thông tin mật, mã nguồn độc quyền hoặc tài liệu nội bộ của Bên A vào các công cụ AI công cộng có cơ chế lưu giữ hoặc huấn luyện mô hình.",
+    "sourceCodeAutonomyRule": "Bên B bàn giao đầy đủ mã nguồn, cấu trúc cơ sở dữ liệu và tài liệu hướng dẫn biên dịch/triển khai (build/deploy) để Bên A tự chủ sao lưu dự phòng, bảo trì, sửa chữa và nâng cấp Phần mềm độc lập phù hợp Khoản 1 Điều 22 Luật Sở hữu trí tuệ (được sửa đổi bởi Luật 07/2022/QH15 và Luật 131/2025/QH15)."
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "[CẦN ĐIỀN - NHÓM DLCN CƠ BẢN THEO ĐIỀU 3 NĐ 356/2025/NĐ-CP, VD: Họ tên, SĐT, Email, Địa chỉ, Tài khoản số]"
+    ],
+    "sensitivePersonalDataCategories": [],
+    "childrenDataInvolved": false,
+    "mockDataInDevUatRule": true,
+    "dataResidency": "vietnam_only",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "securityMeasures": [
+      "Mã hóa đường truyền HTTPS/TLS 1.2+ và băm mật khẩu một chiều bằng thuật toán an toàn (bcrypt/Argon2).",
+      "Phòng chống các lỗ hổng web phổ biến theo chuẩn OWASP (SQL Injection, XSS, CSRF, Brute-force, IDOR).",
+      "Phân quyền truy cập theo vai trò tối thiểu (RBAC), bảo vệ tệp nhạy cảm trong vùng lưu trữ riêng tư (Private Storage/Signed URL).",
+      "Ghi nhận nhật ký truy cập và thao tác trọng yếu (Audit Log), cấu hình tường lửa và sao lưu dữ liệu tự động định kỳ."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 1 hoặc Cấp độ 2 theo quy mô hệ thống (Nghị định 331/2026/NĐ-CP)",
+    "eInvoiceOrETransactionCompliance": false,
+    "eInvoiceOrETransactionNote": "",
+    "dataReturnAndDeletionWorkDays": 15
+  },
+  "warrantyAndMaintenance": {
+    "warrantyMonths": 6,
+    "supportChannels": "Email chính thức và kênh hỗ trợ kỹ thuật đã thống nhất giữa hai Bên",
+    "supportHours": "Giờ hành chính (08h00 – 17h00, Thứ Hai đến Thứ Sáu, trừ ngày nghỉ lễ, tết theo quy định pháp luật)",
+    "slaInitialResponseHours": 4,
+    "slaCriticalFixHours": "08 đến 24 giờ làm việc",
+    "slaMediumFixWorkDays": 2,
+    "slaLowFixWorkDays": 5,
+    "warrantyExclusions": [
+      "Bên A hoặc bên thứ ba không do Bên B ủy quyền tự ý chỉnh sửa mã nguồn, cơ sở dữ liệu hoặc cấu hình máy chủ.",
+      "Lỗi do sử dụng sai tài liệu hướng dẫn vận hành hoặc do môi trường thiết bị đầu cuối không tương thích ngoài cam kết.",
+      "Sự cố gián đoạn phát sinh từ nhà cung cấp hạ tầng bên thứ ba (tên miền, Cloud/VPS, API bên thứ ba, cổng thanh toán/HĐĐT, SMS/Email), đường truyền Internet, mất điện hoặc sự kiện bất khả kháng."
+    ],
+    "postWarrantyMaintenanceOption": "Sau khi hết thời hạn bảo hành miễn phí hoặc khi Bên A có nhu cầu phát triển tính năng mới/nâng cấp phiên bản, hai Bên sẽ thỏa thuận ký Phụ lục hoặc Hợp đồng bảo trì/nâng cấp riêng theo đơn giá trọn gói hoặc theo giờ công."
+  },
+  "changeRequestAndLiability": {
+    "crResponseWorkDays": 3,
+    "delayPenaltyPercentPerWeek": 0.5,
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapPercent": 100,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA)",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do lỗi của Bên B",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu"
+    ],
+    "nonSolicitationMonths": 12,
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 0
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "court",
+    "courtLocation": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ NƠI TÒA ÁN CÓ THẨM QUYỀN GIẢI QUYẾT]",
+    "viacPlaceAndLanguage": ""
+  }
+}
