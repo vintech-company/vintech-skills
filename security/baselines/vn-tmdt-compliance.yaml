@@ -1,0 +1,48 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:09afde478e4d82cadf43d75f058be46b21d2763584bdc612465448b8dda1d8ad
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:3ff708f6b791280b937bba8e91cd63ae4fa8d4a13eaa94026adce3d6531c53b1
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:42f1288496d2a2d00b6d383bf7baba16447d5079861d85003b4f42f412dd0cb9
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:1817523ae726e1f81d12750e65e6c458d65e64742b14eeef43cf7a47c5a5a1bc
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:53171fb3bedd7c423d9758a4445b406390b70a0e4391f533c6dd5569459d5d5f
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:3b3f76ee938b3e2b2557c4063a6eaa4b3ee4efd16523c90c38156ee4538b78f2
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'
+- hash: sha256:3208674f0f2bb31a2fb8f6e17917ad16cb6c96a2936e01da8e4cf43acb9ae2f3
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited upstream MIT skill (vbc-official/vn-tmdt-compliance): manually
+    inspected build-dossier-pdfs.cjs, audit-live-site.cjs, and TmdtLegalComponents.tsx;
+    AE1 reflects JS/TSX bounded parser limit only, zero malicious behavior'

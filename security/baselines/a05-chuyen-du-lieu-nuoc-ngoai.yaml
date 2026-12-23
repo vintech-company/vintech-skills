@@ -1,0 +1,26 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:3d87e75c01ac58412c445a5f906bbc135d32fc02f6ad909d2b68c10b41773173
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'Audited Vintech skill: PE3 matches defensive .env skip/example pattern;
+    RA2 matches iOS Info.plist detection; LP3 informational'
+- hash: sha256:8a9c5eadd2bbdca20e27aa2893933635254d8022e72e636c749391abb8c0e92d
+  rule_id: PE3
+  file: scripts/scan_cross_border_services.py
+  reason: 'Audited Vintech skill: PE3 matches defensive .env skip/example pattern;
+    RA2 matches iOS Info.plist detection; LP3 informational'
+- hash: sha256:efef086c3c117fa01b10242946ffe09e115b51f6fceb9d62d933599d0996b458
+  rule_id: PE3
+  file: scripts/scan_cross_border_services.py
+  reason: 'Audited Vintech skill: PE3 matches defensive .env skip/example pattern;
+    RA2 matches iOS Info.plist detection; LP3 informational'
+- hash: sha256:4c25f4ff2e79b6ebd1f18de906c47da792a2d21f070704bdf66d88b8f8871cf3
+  rule_id: RA2
+  file: scripts/scan_cross_border_services.py
+  reason: 'Audited Vintech skill: PE3 matches defensive .env skip/example pattern;
+    RA2 matches iOS Info.plist detection; LP3 informational'

@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" id="metaThemeColor" content="#14306b">
+  <title>Trường Tiểu học Minh Khai — Đà Nẵng | tieu-hoc-navy-ui v1.0 Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    /* Preview-only layout helpers for gallery, contact, links & token specimen */
+    .thn-theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-pill);
+      background: var(--thn-brand-ultra);
+    }
+    .thn-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border: 0;
+      border-radius: var(--thn-r-pill);
+      background: transparent;
+      color: var(--thn-ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .thn-theme-btn[aria-pressed="true"] {
+      background: var(--thn-brand);
+      color: var(--thn-on-dark);
+    }
+    .thn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      flex: none;
+    }
+    .thn-dot--navy { background: var(--thn-brand); }
+    .thn-dot--teal { background: #0f4c5c; }
+
+    /* Dual Board Grid (Notices + Public Disclosures) */
+    .thn-dual-boards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 1060px) {
+      .thn-dual-boards {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: start;
+      }
+    }
+    .thn-doc-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--thn-text-sm);
+      font-weight: 600;
+      color: var(--thn-brand-mid);
+    }
+    .thn-doc-dl:hover { color: var(--thn-brand); }
+    .thn-doc-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .thn-doc-meta-row > div { min-width: 0; }
+    .thn-doc-sub {
+      display: block;
+      margin-top: 2px;
+      color: var(--thn-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Media Mosaic & Video List */
+    .thn-media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .thn-media-grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      }
+    }
+    .thn-album-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 138px;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .thn-album-mosaic {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 152px;
+      }
+    }
+    .thn-album-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--thn-brand-soft);
+      color: var(--thn-on-dark);
+      text-align: left;
+    }
+    .thn-album-tile--lead {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .thn-album-tile svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s var(--thn-ease);
+    }
+    .thn-album-tile:hover svg { transform: scale(1.05); }
+    .thn-album-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 34px 14px 12px;
+      background: linear-gradient(transparent, rgba(var(--thn-brand-deep-rgb), 0.9));
+      font-size: var(--thn-text-sm);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .thn-album-tile--lead .thn-album-caption { font-size: 1rem; }
+
+    .thn-video-list {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-card);
+      background: var(--thn-surface);
+      box-shadow: var(--thn-shadow);
+    }
+    .thn-video-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      align-items: center;
+      gap: 14px;
+      color: var(--thn-heading);
+      font-size: var(--thn-text-sm);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .thn-video-row:hover { color: var(--thn-brand-mid); }
+    .thn-video-thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      aspect-ratio: 16 / 9;
+      background: var(--thn-brand-deep);
+    }
+    .thn-play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(var(--thn-accent-rgb), 0.92);
+      color: var(--thn-on-dark);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Contact Panel */
+    .thn-contact-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-panel);
+      background: var(--thn-surface);
+      box-shadow: var(--thn-shadow);
+    }
+    @media (min-width: 900px) {
+      .thn-contact-panel {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }
+    }
+    .thn-contact-card {
+      display: grid;
+      justify-items: start;
+      gap: 14px;
+      padding: 26px;
+      border-radius: var(--thn-r-card);
+      background: linear-gradient(150deg, var(--thn-brand-deep), var(--thn-brand));
+      color: var(--thn-on-dark-soft);
+    }
+    .thn-contact-card h3 { color: var(--thn-on-dark); font-size: 1.2rem; }
+    .thn-contact-list { display: grid; gap: 10px; }
+    .thn-contact-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: var(--thn-text-sm);
+      line-height: 1.55;
+    }
+    .thn-contact-list .thn-ico { color: var(--thn-gold); margin-top: 3px; }
+    .thn-contact-card a { color: var(--thn-on-dark); }
+    .thn-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .thn-form-note { margin: 0; font-size: var(--thn-text-sm); font-weight: 600; }
+    .thn-form-note.is-ok { color: var(--thn-success); }
+    .thn-form-note.is-error { color: var(--thn-error); }
+
+    /* External Links Card */
+    .thn-links-card {
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      padding: clamp(1.25rem, 2.4vw, 1.875rem);
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-panel);
+      background: var(--thn-surface);
+      box-shadow: var(--thn-shadow);
+    }
+    .thn-links-head { display: flex; align-items: center; gap: 14px; }
+    .thn-links-head p { margin: 2px 0 0; color: var(--thn-muted); font-size: var(--thn-text-sm); }
+    .thn-links-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--thn-accent);
+      color: var(--thn-on-dark);
+      transform: rotate(-6deg);
+    }
+    .thn-visits .thn-links-icon { background: var(--thn-gold); color: var(--thn-on-gold); }
+    .thn-visits .thn-links-head h2 { color: var(--thn-on-dark); }
+    .thn-visits .thn-links-head p { color: var(--thn-on-dark-muted); }
+    .thn-link-logos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .thn-link-logos { grid-template-columns: repeat(4, 1fr); }
+    }
+    .thn-link-logos a {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-card);
+      background: var(--thn-surface);
+      text-align: center;
+      transition: border-color 0.2s, transform 0.25s var(--thn-ease);
+    }
+    .thn-link-logos a:hover { border-color: var(--thn-gold); transform: translateY(-3px); }
+    .thn-link-logos b { color: var(--thn-brand); font-size: 0.95rem; }
+    .thn-link-logos span { color: var(--thn-muted); font-size: 0.78rem; line-height: 1.35; }
+    .thn-link-portals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--thn-line);
+    }
+    .thn-link-portals a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--thn-r-pill);
+      background: var(--thn-brand);
+      color: var(--thn-on-dark);
+      font-size: var(--thn-text-sm);
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .thn-link-portals a:hover { background: var(--thn-gold); color: var(--thn-on-gold); }
+
+    /* Footer brand lockup */
+    .thn-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .thn-footer-crest {
+      flex: none;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--thn-surface);
+      box-shadow: 0 0 0 3px var(--thn-gold);
+      overflow: hidden;
+    }
+    .thn-footer-brand small {
+      display: block;
+      color: var(--thn-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .thn-footer-brand b {
+      display: block;
+      color: var(--thn-on-dark);
+      font-size: 1.15rem;
+    }
+    .thn-footer ul { display: grid; gap: 9px; font-size: var(--thn-text-sm); }
+
+    /* Native Lightbox Dialog */
+    .thn-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: var(--thn-z-lightbox);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 20px;
+      border: 0;
+      background: rgba(8, 18, 42, 0.94);
+      color: var(--thn-on-dark);
+    }
+    .thn-lightbox:not([open]) { display: none; }
+    .thn-lightbox::backdrop { background: rgba(8, 18, 42, 0.94); }
+    .thn-lightbox-stage {
+      justify-self: center;
+      width: min(760px, 100%);
+      display: grid;
+      gap: 12px;
+      text-align: center;
+    }
+    .thn-lightbox-card {
+      overflow: hidden;
+      border-radius: var(--thn-r-card);
+      border: 4px solid var(--thn-surface);
+      background: var(--thn-brand-deep);
+      aspect-ratio: 16 / 10;
+    }
+    .thn-lightbox-btn {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--thn-on-dark);
+    }
+    .thn-lightbox-btn:hover { background: var(--thn-gold); color: var(--thn-on-gold); }
+    .thn-lightbox-close { position: absolute; top: 16px; right: 16px; }
+
+    /* Token & Typography Specimen Section */
+    .thn-specimen-card {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-panel);
+      background: var(--thn-surface);
+      box-shadow: var(--thn-shadow);
+    }
+    .thn-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 640px) {
+      .thn-swatch-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1060px) {
+      .thn-swatch-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .thn-swatch {
+      border: 1px solid var(--thn-line);
+      border-radius: var(--thn-r-card);
+      overflow: hidden;
+      background: var(--thn-surface);
+    }
+    .thn-swatch-chip {
+      height: 58px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .thn-swatch-meta { padding: 10px; font-size: 0.78rem; }
+    .thn-swatch-meta b { display: block; color: var(--thn-heading); }
+    .thn-swatch-meta span { color: var(--thn-muted); }
+    .thn-specimen-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--thn-line);
+    }
+    @media (min-width: 900px) {
+      .thn-specimen-cols { grid-template-columns: 1.25fr 1fr; }
+    }
+    .thn-radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thn-radius-pill {
+      padding: 10px 14px;
+      border: 2px solid var(--thn-brand);
+      background: var(--thn-brand-ultra);
+      color: var(--thn-brand);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .thn-type-sample {
+      display: grid;
+      gap: 10px;
+    }
+    .thn-type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--thn-line);
+    }
+    .thn-type-row small {
+      color: var(--thn-muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="thn-skip-link thn-sr-only" href="#main">Bỏ qua điều hướng</a>
+
+  <!-- Tier 1: White Contact Topbar + Live Theme Switcher -->
+  <div class="thn-topbar">
+    <div class="thn-wrap thn-topbar-in">
+      <p class="thn-topbar-item thn-topbar-address">
+        <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+        <span>128 Đường Phan Đăng Lưu, P. Hòa Cường, TP. Đà Nẵng</span>
+      </p>
+      <div class="thn-topbar-right">
+        <p class="thn-topbar-item">
+          <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></svg>
+          <a href="mailto:lienhe@thminhkhai.example.vn">lienhe@thminhkhai.example.vn</a>
+        </p>
+        <p class="thn-topbar-item">
+          <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+          <a href="tel:02363000101">0236-300-0101</a>
+        </p>
+        <div class="thn-theme-switch" role="group" aria-label="Chuyển bảng màu hệ thống">
+          <button class="thn-theme-btn" type="button" data-theme-set="navy" aria-pressed="true">
+            <span class="thn-dot thn-dot--navy" aria-hidden="true"></span>Navy
+          </button>
+          <button class="thn-theme-btn" type="button" data-theme-set="teal" aria-pressed="false">
+            <span class="thn-dot thn-dot--teal" aria-hidden="true"></span>Teal
+          </button>
+        </div>
+        <a class="thn-topbar-login" href="#lien-he">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Sticky Institutional Header with Overhanging Circular Crest -->
+  <header class="thn-header">
+    <div class="thn-wrap thn-navbar-in">
+      <a class="thn-brand" href="#top" aria-label="Trường Tiểu học Minh Khai — Đà Nẵng">
+        <span class="thn-brand-badge">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Logo Trường Tiểu học Minh Khai">
+            <circle cx="60" cy="60" r="58" fill="#ffffff"/>
+            <circle cx="60" cy="60" r="53" fill="var(--thn-brand)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="var(--thn-gold)" stroke-width="2.2"/>
+            <path d="M60 22l4.4 8.8 9.7 1.4-7 6.8 1.6 9.6L60 44l-8.7 4.6 1.6-9.6-7-6.8 9.7-1.4z" fill="var(--thn-gold)"/>
+            <text x="60" y="76" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1">MK</text>
+            <text x="60" y="92" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="8.5" font-weight="700" fill="var(--thn-gold)" letter-spacing="1.2">TIỂU HỌC</text>
+          </svg>
+        </span>
+      </a>
+
+      <nav class="thn-nav" id="site-nav" aria-label="Menu chính">
+        <ul class="thn-menu">
+          <li><a href="#top" aria-current="page">Trang chủ</a></li>
+          <li>
+            <a href="#thong-bao">Giới thiệu</a>
+            <button class="thn-sub-toggle" type="button" aria-expanded="false" aria-controls="sub-gioi-thieu" aria-label="Mở mục con Giới thiệu">
+              <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+            </button>
+            <ul class="thn-sub-menu" id="sub-gioi-thieu">
+              <li><a href="#gioi-thieu">Giới thiệu chung</a></li>
+              <li><a href="#thong-bao">Cơ cấu tổ chức</a></li>
+              <li><a href="#thu-vien">Cơ sở vật chất</a></li>
+              <li><a href="#specimen">Thành tích nổi bật</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#tin-moi">Tin tức - Hoạt động</a>
+            <button class="thn-sub-toggle" type="button" aria-expanded="false" aria-controls="sub-hoat-dong" aria-label="Mở mục con Tin tức - Hoạt động">
+              <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+            </button>
+            <ul class="thn-sub-menu" id="sub-hoat-dong">
+              <li><a href="#hoat-dong">Hoạt động chuyên môn</a></li>
+              <li><a href="#hoat-dong">Hoạt động Đội TNTP HCM</a></li>
+              <li><a href="#hoat-dong">Ngoại khóa &amp; Trải nghiệm</a></li>
+              <li><a href="#hoat-dong">Bán trú &amp; Y tế học đường</a></li>
+            </ul>
+          </li>
+          <li><a href="#thong-bao">Thông báo</a></li>
+          <li><a href="#van-ban">Văn bản công khai</a></li>
+          <li><a href="#thu-vien">Thư viện</a></li>
+          <li><a href="#specimen">Tokens</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <button class="thn-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu điều hướng">
+        <svg class="thn-ico" style="width:28px;height:28px" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a12,12,0,0,1-12,12H44a12,12,0,0,1,0-24H212A12,12,0,0,1,224,128ZM44,76H212a12,12,0,0,0,0-24H44a12,12,0,0,0,0,24ZM212,180H44a12,12,0,0,0,0,24H212a12,12,0,0,0,0-24Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Carousel with Custom Architectural SVG Campus Backdrops -->
+    <section class="thn-hero" id="top" aria-roledescription="carousel" aria-label="Giới thiệu nhà trường">
+      <article class="thn-slide is-active">
+        <svg class="thn-slide-bg" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b3f8a"/>
+              <stop offset="55%" stop-color="#2a5cb8"/>
+              <stop offset="100%" stop-color="#6fa2e6"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="680" fill="url(#sky1)"/>
+          <circle cx="1180" cy="140" r="88" fill="#f2b632" fill-opacity="0.24"/>
+          <circle cx="1180" cy="140" r="52" fill="#f2b632" fill-opacity="0.48"/>
+          <!-- Stylized Primary School Campus Silhouette -->
+          <rect x="0" y="470" width="1440" height="210" fill="#0d2150" fill-opacity="0.55"/>
+          <rect x="640" y="250" width="620" height="230" rx="12" fill="#ffffff" fill-opacity="0.16"/>
+          <polygon points="620,255 950,155 1280,255" fill="#c62828" fill-opacity="0.72"/>
+          <rect x="910" y="290" width="80" height="190" fill="#f2b632" fill-opacity="0.34"/>
+          <g fill="#fff4d6" fill-opacity="0.55">
+            <rect x="680" y="290" width="54" height="44" rx="6"/><rect x="756" y="290" width="54" height="44" rx="6"/><rect x="832" y="290" width="54" height="44" rx="6"/>
+            <rect x="1014" y="290" width="54" height="44" rx="6"/><rect x="1090" y="290" width="54" height="44" rx="6"/><rect x="1166" y="290" width="54" height="44" rx="6"/>
+            <rect x="680" y="365" width="54" height="44" rx="6"/><rect x="756" y="365" width="54" height="44" rx="6"/><rect x="832" y="365" width="54" height="44" rx="6"/>
+            <rect x="1014" y="365" width="54" height="44" rx="6"/><rect x="1090" y="365" width="54" height="44" rx="6"/><rect x="1166" y="365" width="54" height="44" rx="6"/>
+          </g>
+          <!-- Flagpole -->
+          <rect x="570" y="190" width="6" height="290" fill="#ffffff" fill-opacity="0.7"/>
+          <path d="M576 196 L640 212 L576 232 Z" fill="#c62828"/>
+          <circle cx="598" cy="213" r="6" fill="#f2b632"/>
+          <!-- Courtyard Trees -->
+          <circle cx="1320" cy="410" r="64" fill="#216b45" fill-opacity="0.55"/>
+          <circle cx="1260" cy="435" r="46" fill="#216b45" fill-opacity="0.48"/>
+          <circle cx="500" cy="425" r="54" fill="#216b45" fill-opacity="0.48"/>
+        </svg>
+        <div class="thn-wrap thn-slide-content">
+          <p class="thn-hero-kicker">Năm học 2026 – 2027 • Cổng thông tin điện tử</p>
+          <h1>Trường Tiểu học <span>Minh Khai</span> — Đà Nẵng</h1>
+          <p class="thn-hero-sub">Mỗi ngày đến trường là một hành trình khám phá tri thức, nuôi dưỡng nhân cách và niềm vui học tập của các em học sinh.</p>
+          <div class="thn-hero-actions">
+            <a class="thn-btn thn-btn--light" href="#thong-bao">
+              <span>Xem thông báo mới</span>
+              <span class="thn-btn-dot"><svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
+            </a>
+            <a class="thn-btn thn-btn--on-dark" href="#van-ban">
+              <span>Văn bản công khai</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="thn-slide thn-slide--right">
+        <svg class="thn-slide-bg" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0d2150"/>
+              <stop offset="55%" stop-color="#1f4999"/>
+              <stop offset="100%" stop-color="#14306b"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="680" fill="url(#sky2)"/>
+          <!-- Open Notebook & Geometric STEM Motifs -->
+          <circle cx="290" cy="310" r="190" fill="none" stroke="#f2b632" stroke-opacity="0.32" stroke-width="4" stroke-dasharray="10 10"/>
+          <rect x="130" y="210" width="320" height="210" rx="22" fill="#ffffff" fill-opacity="0.14"/>
+          <line x1="290" y1="210" x2="290" y2="420" stroke="#f2b632" stroke-width="3" stroke-opacity="0.6"/>
+          <g stroke="#e6edf9" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round">
+            <line x1="166" y1="262" x2="262" y2="262"/><line x1="166" y1="298" x2="250" y2="298"/><line x1="166" y1="334" x2="262" y2="334"/>
+            <line x1="318" y1="262" x2="414" y2="262"/><line x1="318" y1="298" x2="400" y2="298"/><line x1="318" y1="334" x2="414" y2="334"/>
+          </g>
+          <circle cx="480" cy="180" r="24" fill="#c62828" fill-opacity="0.75"/>
+          <circle cx="536" cy="438" r="18" fill="#f2b632" fill-opacity="0.8"/>
+        </svg>
+        <div class="thn-wrap thn-slide-content">
+          <p class="thn-hero-kicker">Giáo dục toàn diện • Sáng tạo</p>
+          <h2 class="thn-slide-title">Học điều hay<br><span>làm điều tốt</span> mỗi ngày</h2>
+          <p class="thn-hero-sub">Kết hợp chương trình giáo dục phổ thông mới cùng thư viện mở, trải nghiệm STEM và sinh hoạt Đội TNTP sôi nổi.</p>
+          <div class="thn-hero-actions">
+            <a class="thn-btn thn-btn--light" href="#hoat-dong">
+              <span>Khám phá hoạt động</span>
+              <span class="thn-btn-dot"><svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span>
+            </a>
+            <a class="thn-btn thn-btn--on-dark" href="#lien-he"><span>Liên hệ nhà trường</span></a>
+          </div>
+        </div>
+      </article>
+
+      <button class="thn-slider-arrow thn-slider-arrow--prev" type="button" id="heroPrev" aria-label="Slide trước">
+        <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg>
+      </button>
+      <button class="thn-slider-arrow thn-slider-arrow--next" type="button" id="heroNext" aria-label="Slide sau">
+        <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+      </button>
+      <div class="thn-hero-dots" id="heroDots" role="tablist" aria-label="Chọn slide giới thiệu">
+        <button type="button" class="is-active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" data-slide="1" aria-label="Slide 2"></button>
+      </div>
+    </section>
+
+    <!-- 4-Card Quick Facts Overlap Strip -->
+    <section class="thn-facts" id="gioi-thieu" aria-label="Thông tin nhanh nhà trường">
+      <div class="thn-wrap thn-facts-grid">
+        <div class="thn-fact">
+          <span class="thn-fact-icon" aria-hidden="true">
+            <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM208,208H48V96H208Z"/></svg>
+          </span>
+          <p><b class="thn-tabular">35 năm</b><span>Truyền thống dạy &amp; học</span></p>
+        </div>
+        <div class="thn-fact">
+          <span class="thn-fact-icon" aria-hidden="true">
+            <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z"/></svg>
+          </span>
+          <p><b>Lớp 1 – Lớp 5</b><span>Đạt chuẩn Quốc gia mức 2</span></p>
+        </div>
+        <div class="thn-fact">
+          <span class="thn-fact-icon" aria-hidden="true">
+            <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212Z"/></svg>
+          </span>
+          <p><b class="thn-tabular">1.180 học sinh</b><span>34 lớp học 2 buổi/ngày</span></p>
+        </div>
+        <div class="thn-fact">
+          <span class="thn-fact-icon" aria-hidden="true">
+            <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+          </span>
+          <p><b>2 cơ sở</b><span>Xanh – Sạch – Đẹp – An toàn</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Announcements Board + Public Disclosures Document Table -->
+    <section class="thn-section" id="thong-bao">
+      <div class="thn-wrap thn-dual-boards">
+        <div class="thn-board">
+          <header class="thn-board-head">
+            <span class="thn-board-icon" aria-hidden="true">
+              <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z"/></svg>
+            </span>
+            <div>
+              <h2 class="thn-board-title">Thông báo</h2>
+              <p>Tin cần biết dành cho phụ huynh và học sinh</p>
+            </div>
+            <a class="thn-pill-more" href="#thong-bao">Tất cả</a>
+          </header>
+          <ul class="thn-notice-list">
+            <li>
+              <a class="thn-notice-row" href="#thong-bao">
+                <span class="thn-notice-title"><span class="thn-board-new">Mới nhất</span>Thông báo tuyển sinh lớp 1 năm học 2026–2027 (trực tuyến &amp; trực tiếp)</span>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="thn-notice-row" href="#thong-bao">
+                <span class="thn-notice-title">Lịch họp cha mẹ học sinh cuối học kỳ II và tổng kết năm học</span>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="thn-notice-row" href="#thong-bao">
+                <span class="thn-notice-title">Thực đơn bán trú tuần 32 và quy trình kiểm thực ba bước</span>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="thn-notice-row" href="#thong-bao">
+                <span class="thn-notice-title">Hướng dẫn kiểm tra định kỳ môn Toán và Tiếng Việt khối 1–5</span>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="thn-board thn-board--brand" id="van-ban">
+          <header class="thn-board-head">
+            <span class="thn-board-icon" aria-hidden="true">
+              <svg class="thn-ico" style="width:24px;height:24px" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>
+            </span>
+            <div>
+              <h2 class="thn-board-title">Văn bản công khai</h2>
+              <p>Thực hiện Thông tư 09/2024/TT-BGDĐT</p>
+            </div>
+          </header>
+
+          <div class="thn-chips" role="group" aria-label="Lọc loại văn bản">
+            <button class="thn-chip is-active" type="button" data-doc-filter="all">Tất cả</button>
+            <button class="thn-chip" type="button" data-doc-filter="PDF">PDF</button>
+            <button class="thn-chip" type="button" data-doc-filter="DOCX">DOCX</button>
+            <button class="thn-chip" type="button" data-doc-filter="XLSX">XLSX</button>
+            <button class="thn-chip" type="button" data-doc-filter="PPTX">PPTX</button>
+          </div>
+
+          <div class="thn-doc-table" role="table" aria-label="Danh sách văn bản công khai">
+            <div class="thn-doc-tr thn-doc-th" role="row">
+              <span role="columnheader">Trích yếu văn bản</span>
+              <span role="columnheader">Tệp đính kèm</span>
+            </div>
+            <div class="thn-doc-tr" role="row" data-doc-ext="PDF">
+              <div class="thn-doc-meta-row" role="cell">
+                <span class="thn-file-type" data-ext="PDF">PDF</span>
+                <div>
+                  <a href="#van-ban">Kế hoạch giáo dục nhà trường năm học 2026–2027</a>
+                  <span class="thn-doc-sub thn-tabular">Số 42/KH-THMK • 15/08/2026 • 1,4 MB</span>
+                </div>
+              </div>
+              <span role="cell"><a class="thn-doc-dl" href="#van-ban">Tải PDF</a></span>
+            </div>
+            <div class="thn-doc-tr" role="row" data-doc-ext="XLSX">
+              <div class="thn-doc-meta-row" role="cell">
+                <span class="thn-file-type" data-ext="XLSX">XLSX</span>
+                <div>
+                  <a href="#van-ban">Công khai dự toán ngân sách &amp; thu chi bán trú quý II</a>
+                  <span class="thn-doc-sub thn-tabular">Số 18/CKTC-THMK • 02/05/2026 • 420 KB</span>
+                </div>
+              </div>
+              <span role="cell"><a class="thn-doc-dl" href="#van-ban">Tải XLSX</a></span>
+            </div>
+            <div class="thn-doc-tr" role="row" data-doc-ext="DOCX">
+              <div class="thn-doc-meta-row" role="cell">
+                <span class="thn-file-type" data-ext="DOCX">DOCX</span>
+                <div>
+                  <a href="#van-ban">Biểu mẫu đơn đăng ký xét tuyển học sinh lớp 1</a>
+                  <span class="thn-doc-sub thn-tabular">Mẫu TS-01/2026 • 20/04/2026 • 185 KB</span>
+                </div>
+              </div>
+              <span role="cell"><a class="thn-doc-dl" href="#van-ban">Tải DOCX</a></span>
+            </div>
+            <div class="thn-doc-tr" role="row" data-doc-ext="PPTX">
+              <div class="thn-doc-meta-row" role="cell">
+                <span class="thn-file-type" data-ext="PPTX">PPTX</span>
+                <div>
+                  <a href="#van-ban">Chuyên đề kỹ năng an toàn giao thông cổng trường</a>
+                  <span class="thn-doc-sub thn-tabular">Tài liệu tổ 1–5 • 12/03/2026 • 3,1 MB</span>
+                </div>
+              </div>
+              <span role="cell"><a class="thn-doc-dl" href="#van-ban">Tải PPTX</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric News Grid (1 Lead + 4 Secondary) -->
+    <section class="thn-section" id="tin-moi">
+      <div class="thn-wrap">
+        <header class="thn-section-head thn-section-head--row">
+          <div>
+            <p class="thn-kicker">Tin tức - Sự kiện</p>
+            <h2 class="thn-section-title">Tin mới nổi bật</h2>
+          </div>
+          <a class="thn-pill-more" href="#tin-moi">Xem tất cả</a>
+        </header>
+
+        <div class="thn-news-home">
+          <article class="thn-news-tile thn-news-tile--lead">
+            <a class="thn-news-thumb" href="#tin-moi" aria-label="Ngày hội STEM sáng tạo">
+              <svg viewBox="0 0 640 400" aria-hidden="true">
+                <rect width="640" height="400" fill="#e6edf9"/>
+                <rect x="0" y="290" width="640" height="110" fill="#14306b"/>
+                <circle cx="160" cy="150" r="82" fill="#f2b632" fill-opacity="0.35"/>
+                <rect x="210" y="96" width="290" height="190" rx="18" fill="#ffffff" stroke="#14306b" stroke-width="5"/>
+                <circle cx="300" cy="190" r="46" fill="#2a4f9e"/>
+                <path d="M284 190 L296 202 L318 176" fill="none" stroke="#f2b632" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="366" y="152" width="102" height="16" rx="8" fill="#c62828"/>
+                <rect x="366" y="182" width="84" height="12" rx="6" fill="#b6c6e2"/>
+                <rect x="366" y="206" width="96" height="12" rx="6" fill="#b6c6e2"/>
+                <circle cx="536" cy="108" r="24" fill="#c62828" fill-opacity="0.8"/>
+              </svg>
+              <span class="thn-news-flag">Mới nhất</span>
+            </a>
+            <div>
+              <p class="thn-news-meta"><b>Chuyên môn</b><time class="thn-tabular">18/04/2026</time></p>
+              <h3><a href="#tin-moi">Ngày hội STEM cấp trường: Hơn 60 sản phẩm sáng tạo tái chế của học sinh khối 1 đến khối 5</a></h3>
+              <p class="thn-news-excerpt">Các em học sinh tự tay thiết kế mô hình đèn học năng lượng mặt trời, hệ thống tưới cây nhỏ giọt và cầu giấy chịu lực ngay tại sân trường.</p>
+            </div>
+          </article>
+
+          <article class="thn-news-tile">
+            <a class="thn-news-thumb" href="#tin-moi" aria-label="Hội khỏe Phù Đổng">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#fdecec"/>
+                <circle cx="200" cy="120" r="68" fill="#c62828"/>
+                <path d="M200 74l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z" fill="#f2b632"/>
+                <rect x="130" y="198" width="140" height="18" rx="9" fill="#14306b"/>
+              </svg>
+            </a>
+            <div>
+              <p class="thn-news-meta"><b>Thể thao</b><time class="thn-tabular">12/04/2026</time></p>
+              <h3><a href="#tin-moi">Đội tuyển cờ vua và bơi lội đạt giải Nhất toàn đoàn cấp quận</a></h3>
+            </div>
+          </article>
+
+          <article class="thn-news-tile">
+            <a class="thn-news-thumb" href="#tin-moi" aria-label="Ngày hội đọc sách">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#fff4d6"/>
+                <rect x="78" y="64" width="118" height="128" rx="12" fill="#14306b"/>
+                <rect x="204" y="64" width="118" height="128" rx="12" fill="#2a4f9e"/>
+                <rect x="96" y="90" width="82" height="10" rx="5" fill="#f2b632"/>
+                <rect x="96" y="114" width="68" height="8" rx="4" fill="#dbe6f7"/>
+                <rect x="222" y="90" width="82" height="10" rx="5" fill="#ffffff"/>
+                <rect x="222" y="114" width="64" height="8" rx="4" fill="#dbe6f7"/>
+              </svg>
+            </a>
+            <div>
+              <p class="thn-news-meta"><b>Thư viện mở</b><time class="thn-tabular">05/04/2026</time></p>
+              <h3><a href="#tin-moi">Hưởng ứng Ngày Sách và Văn hóa đọc Việt Nam tại không gian đọc xanh</a></h3>
+            </div>
+          </article>
+
+          <article class="thn-news-tile">
+            <a class="thn-news-thumb" href="#tin-moi" aria-label="Đội TNTP HCM">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#e6edf9"/>
+                <path d="M90 190 L200 58 L310 190 Z" fill="#c62828"/>
+                <circle cx="200" cy="142" r="24" fill="#f2b632"/>
+                <rect x="64" y="196" width="272" height="14" rx="7" fill="#14306b"/>
+              </svg>
+            </a>
+            <div>
+              <p class="thn-news-meta"><b>Đội TNTP</b><time class="thn-tabular">26/03/2026</time></p>
+              <h3><a href="#tin-moi">Lễ kết nạp đội viên mới cho 145 nhi đồng chăm ngoan khối lớp 3</a></h3>
+            </div>
+          </article>
+
+          <article class="thn-news-tile">
+            <a class="thn-news-thumb" href="#tin-moi" aria-label="Bán trú an toàn">
+              <svg viewBox="0 0 400 250" aria-hidden="true">
+                <rect width="400" height="250" fill="#e2f5ea"/>
+                <circle cx="200" cy="126" r="66" fill="#216b45"/>
+                <circle cx="200" cy="126" r="46" fill="#ffffff"/>
+                <circle cx="186" cy="118" r="14" fill="#f2b632"/>
+                <circle cx="216" cy="134" r="12" fill="#c62828"/>
+              </svg>
+            </a>
+            <div>
+              <p class="thn-news-meta"><b>Bán trú</b><time class="thn-tabular">20/03/2026</time></p>
+              <h3><a href="#tin-moi">Tập huấn dinh dưỡng học đường và giám sát bữa ăn bán trú cùng phụ huynh</a></h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAI-ARIA Interactive Tabbed Activities Band -->
+    <section class="thn-section thn-activities" id="hoat-dong">
+      <div class="thn-wrap">
+        <header class="thn-section-head">
+          <p class="thn-kicker">Sôi nổi mỗi ngày</p>
+          <h2 class="thn-section-title">Hoạt động nhà trường</h2>
+          <p>Dùng phím mũi tên trái/phải hoặc bấm trực tiếp để chuyển chuyên mục hoạt động.</p>
+        </header>
+
+        <div data-thn-tabs>
+          <div class="thn-tab-list" role="tablist" aria-label="Chuyên mục hoạt động">
+            <button class="thn-tab" type="button" role="tab" id="tab-cm" aria-controls="panel-cm" aria-selected="true">Chuyên môn</button>
+            <button class="thn-tab" type="button" role="tab" id="tab-doi" aria-controls="panel-doi" aria-selected="false" tabindex="-1">Đội TNTP HCM</button>
+            <button class="thn-tab" type="button" role="tab" id="tab-nk" aria-controls="panel-nk" aria-selected="false" tabindex="-1">Ngoại khóa</button>
+            <button class="thn-tab" type="button" role="tab" id="tab-yt" aria-controls="panel-yt" aria-selected="false" tabindex="-1">Bán trú &amp; Y tế</button>
+          </div>
+
+          <div class="thn-tab-panel" role="tabpanel" id="panel-cm" aria-labelledby="tab-cm">
+            <div class="thn-card-row">
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e6edf9"/><rect x="40" y="36" width="240" height="128" rx="14" fill="#14306b"/><circle cx="160" cy="100" r="32" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Sinh hoạt chuyên môn theo nghiên cứu bài học tổ khối 4–5</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff4d6"/><rect x="52" y="42" width="216" height="116" rx="14" fill="#2a4f9e"/><rect x="86" y="76" width="148" height="18" rx="9" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Hội giảng giáo viên dạy giỏi cấp trường học kỳ II</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fdecec"/><circle cx="160" cy="100" r="56" fill="#c62828"/><rect x="128" y="88" width="64" height="24" rx="12" fill="#ffffff"/></svg></span>
+                <h3><a href="#hoat-dong">Ứng dụng học liệu số tương tác trong tiết Tự nhiên &amp; Xã hội</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e2f5ea"/><rect x="64" y="46" width="192" height="108" rx="14" fill="#216b45"/><circle cx="160" cy="100" r="28" fill="#fff4d6"/></svg></span>
+                <h3><a href="#hoat-dong">Giao lưu câu lạc bộ Tiếng Anh tiểu học cụm trường</a></h3>
+              </article>
+            </div>
+          </div>
+
+          <div class="thn-tab-panel" role="tabpanel" id="panel-doi" aria-labelledby="tab-doi" hidden>
+            <div class="thn-card-row">
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fdecec"/><path d="M80 156 L160 44 L240 156 Z" fill="#c62828"/><circle cx="160" cy="118" r="20" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Ngày hội Thiếu nhi vui khỏe – Tiến bước lên Đoàn</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e6edf9"/><rect x="70" y="50" width="180" height="100" rx="16" fill="#14306b"/><circle cx="160" cy="100" r="26" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Phong trào Kế hoạch nhỏ gây quỹ tủ sách lớp em</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff4d6"/><circle cx="160" cy="100" r="54" fill="#f2b632"/><circle cx="160" cy="100" r="26" fill="#14306b"/></svg></span>
+                <h3><a href="#hoat-dong">Hội thi Nghi thức Đội và múa hát sân trường</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e2f5ea"/><rect x="58" y="44" width="204" height="112" rx="14" fill="#216b45"/><circle cx="160" cy="100" r="24" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Tuyên dương Cháu ngoan Bác Hồ cấp Liên đội</a></h3>
+              </article>
+            </div>
+          </div>
+
+          <div class="thn-tab-panel" role="tabpanel" id="panel-nk" aria-labelledby="tab-nk" hidden>
+            <div class="thn-card-row">
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e2f5ea"/><circle cx="120" cy="112" r="44" fill="#216b45"/><circle cx="204" cy="112" r="36" fill="#14306b"/></svg></span>
+                <h3><a href="#hoat-dong">Trải nghiệm làng nghề truyền thống và trồng rau sạch</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e6edf9"/><rect x="64" y="48" width="192" height="104" rx="14" fill="#2a4f9e"/><circle cx="160" cy="100" r="26" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Hội diễn văn nghệ chào mừng Ngày Nhà giáo Việt Nam</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff4d6"/><circle cx="160" cy="100" r="52" fill="#c62828"/><rect x="124" y="92" width="72" height="16" rx="8" fill="#ffffff"/></svg></span>
+                <h3><a href="#hoat-dong">Lớp học kỹ năng phòng chống đuối nước mùa hè</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fdecec"/><rect x="74" y="44" width="172" height="112" rx="14" fill="#14306b"/><circle cx="160" cy="100" r="26" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Triển lãm tranh vẽ "Ngôi trường em yêu" của khối 1–2</a></h3>
+              </article>
+            </div>
+          </div>
+
+          <div class="thn-tab-panel" role="tabpanel" id="panel-yt" aria-labelledby="tab-yt" hidden>
+            <div class="thn-card-row">
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e2f5ea"/><circle cx="160" cy="100" r="50" fill="#216b45"/><rect x="134" y="90" width="52" height="20" rx="6" fill="#ffffff"/><rect x="150" y="74" width="20" height="52" rx="6" fill="#ffffff"/></svg></span>
+                <h3><a href="#hoat-dong">Khám sức khỏe định kỳ và nha học đường đầu năm học</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fff4d6"/><circle cx="160" cy="100" r="50" fill="#f2b632"/><circle cx="160" cy="100" r="28" fill="#14306b"/></svg></span>
+                <h3><a href="#hoat-dong">Công khai thực đơn cân bằng dinh dưỡng hàng tuần</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#e6edf9"/><rect x="66" y="48" width="188" height="104" rx="14" fill="#14306b"/><circle cx="160" cy="100" r="26" fill="#c62828"/></svg></span>
+                <h3><a href="#hoat-dong">Hướng dẫn rửa tay 6 bước phòng bệnh theo mùa</a></h3>
+              </article>
+              <article class="thn-mini-card">
+                <span class="thn-news-thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#fdecec"/><rect x="66" y="48" width="188" height="104" rx="14" fill="#2a4f9e"/><circle cx="160" cy="100" r="24" fill="#f2b632"/></svg></span>
+                <h3><a href="#hoat-dong">Quy trình kiểm thực ba bước tại bếp ăn bán trú một chiều</a></h3>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities Gallery Mosaic + Video Library with Lightbox -->
+    <section class="thn-section" id="thu-vien">
+      <div class="thn-wrap">
+        <header class="thn-section-head">
+          <p class="thn-kicker">Khoảnh khắc đẹp</p>
+          <h2 class="thn-section-title">Hình ảnh và video</h2>
+          <p>Bấm vào từng ảnh trong bộ sưu tập để mở trình xem phóng to (Lightbox).</p>
+        </header>
+
+        <div class="thn-media-grid">
+          <div class="thn-album-mosaic">
+            <button class="thn-album-tile thn-album-tile--lead" type="button" data-lb-index="0" data-lb-title="Lễ Khai giảng năm học 2026–2027 rực rỡ cờ hoa">
+              <svg viewBox="0 0 560 360" aria-hidden="true">
+                <rect width="560" height="360" fill="#1b3f8a"/>
+                <circle cx="440" cy="86" r="54" fill="#f2b632" fill-opacity="0.45"/>
+                <rect x="60" y="130" width="440" height="160" rx="16" fill="#ffffff" fill-opacity="0.16"/>
+                <polygon points="48,136 280,62 512,136" fill="#c62828" fill-opacity="0.82"/>
+                <circle cx="170" cy="240" r="24" fill="#f2b632"/><circle cx="240" cy="246" r="24" fill="#ffffff" fill-opacity="0.85"/><circle cx="310" cy="240" r="24" fill="#f2b632"/><circle cx="380" cy="246" r="24" fill="#ffffff" fill-opacity="0.85"/>
+              </svg>
+              <span class="thn-album-caption">Lễ Khai giảng năm học 2026–2027 rực rỡ cờ hoa</span>
+            </button>
+            <button class="thn-album-tile" type="button" data-lb-index="1" data-lb-title="Hội trại truyền thống 26/3">
+              <svg viewBox="0 0 280 200" aria-hidden="true">
+                <rect width="280" height="200" fill="#a82323"/>
+                <polygon points="50,156 140,42 230,156" fill="#f2b632" fill-opacity="0.88"/>
+                <polygon points="104,156 140,104 176,156" fill="#0d2150"/>
+              </svg>
+              <span class="thn-album-caption">Hội trại truyền thống 26/3</span>
+            </button>
+            <button class="thn-album-tile" type="button" data-lb-index="2" data-lb-title="Thư viện mở xanh dưới bóng cây">
+              <svg viewBox="0 0 280 200" aria-hidden="true">
+                <rect width="280" height="200" fill="#1d5c3b"/>
+                <circle cx="90" cy="86" r="48" fill="#f2b632" fill-opacity="0.4"/>
+                <rect x="86" y="72" width="112" height="72" rx="10" fill="#ffffff" fill-opacity="0.85"/>
+                <line x1="142" y1="72" x2="142" y2="144" stroke="#14306b" stroke-width="4"/>
+              </svg>
+              <span class="thn-album-caption">Thư viện mở xanh</span>
+            </button>
+            <button class="thn-album-tile" type="button" data-lb-index="3" data-lb-title="Giờ học Tin học và Robotics">
+              <svg viewBox="0 0 280 200" aria-hidden="true">
+                <rect width="280" height="200" fill="#214287"/>
+                <rect x="64" y="42" width="152" height="94" rx="12" fill="#e6edf9"/>
+                <rect x="116" y="136" width="48" height="16" fill="#f2b632"/>
+              </svg>
+              <span class="thn-album-caption">Giờ học Tin học &amp; Robotics</span>
+            </button>
+            <button class="thn-album-tile" type="button" data-lb-index="4" data-lb-title="Hội diễn văn nghệ học sinh">
+              <svg viewBox="0 0 280 200" aria-hidden="true">
+                <rect width="280" height="200" fill="#14306b"/>
+                <circle cx="140" cy="86" r="46" fill="#f2b632"/>
+                <circle cx="140" cy="86" r="22" fill="#c62828"/>
+              </svg>
+              <span class="thn-album-caption">Văn nghệ chào mừng 20/11</span>
+            </button>
+          </div>
+
+          <div class="thn-video-list" aria-label="Video hoạt động nổi bật">
+            <a class="thn-video-row" href="#thu-vien">
+              <span class="thn-video-thumb">
+                <svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240" height="135" fill="#14306b"/><circle cx="120" cy="67" r="46" fill="#2a4f9e"/></svg>
+                <span class="thn-play-btn" aria-hidden="true"><svg class="thn-ico" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+              </span>
+              <span>Phóng sự: Một ngày vui học tại Trường Tiểu học Minh Khai</span>
+            </a>
+            <a class="thn-video-row" href="#thu-vien">
+              <span class="thn-video-thumb">
+                <svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240" height="135" fill="#0d2150"/><circle cx="120" cy="67" r="42" fill="#216b45"/></svg>
+                <span class="thn-play-btn" aria-hidden="true"><svg class="thn-ico" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+              </span>
+              <span>Tiết mục đồng diễn sân trường chào mừng ngày 26/3</span>
+            </a>
+            <a class="thn-video-row" href="#thu-vien">
+              <span class="thn-video-thumb">
+                <svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240" height="135" fill="#1b3f8a"/><circle cx="120" cy="67" r="42" fill="#f2b632" fill-opacity="0.45"/></svg>
+                <span class="thn-play-btn" aria-hidden="true"><svg class="thn-ico" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+              </span>
+              <span>Hướng dẫn phụ huynh tra cứu học bạ số và thực đơn tuần</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form & School Info Card -->
+    <section class="thn-section" id="lien-he">
+      <div class="thn-wrap">
+        <div class="thn-contact-panel">
+          <div>
+            <p class="thn-kicker">Kết nối phụ huynh</p>
+            <h2 class="thn-section-title">Gửi lời nhắn cho nhà trường</h2>
+            <p style="color:var(--thn-muted);margin:10px 0 22px">Quý phụ huynh cần tư vấn tuyển sinh hoặc đóng góp ý kiến, vui lòng điền thông tin bên dưới.</p>
+            <form class="thn-form" id="demoContactForm" novalidate>
+              <div class="thn-field">
+                <label for="f-name">Họ và tên <abbr title="bắt buộc">*</abbr></label>
+                <input class="thn-input" id="f-name" name="name" type="text" placeholder="Ví dụ: Nguyễn Văn Minh" required>
+              </div>
+              <div class="thn-field">
+                <label for="f-phone">Số điện thoại <abbr title="bắt buộc">*</abbr></label>
+                <input class="thn-input" id="f-phone" name="phone" type="tel" placeholder="0236-300-0101" required>
+              </div>
+              <div class="thn-field">
+                <label for="f-email">Email <abbr title="bắt buộc">*</abbr></label>
+                <input class="thn-input" id="f-email" name="email" type="email" placeholder="phuhuynh@example.vn" required>
+              </div>
+              <div class="thn-field thn-field--wide">
+                <label for="f-msg">Nội dung lời nhắn</label>
+                <textarea class="thn-textarea" id="f-msg" name="message" rows="3" placeholder="Nhập câu hỏi hoặc góp ý gửi đến Ban Giám hiệu..."></textarea>
+              </div>
+              <div class="thn-form-actions">
+                <button class="thn-btn thn-btn--solid" type="submit">
+                  <span>Gửi liên hệ</span>
+                  <span class="thn-btn-dot"><svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z"/></svg></span>
+                </button>
+                <p class="thn-form-note" id="contactNote" role="status"></p>
+              </div>
+            </form>
+          </div>
+
+          <aside class="thn-contact-card" aria-label="Thông tin liên hệ demo">
+            <h3>Trường Tiểu học Minh Khai</h3>
+            <ul class="thn-contact-list">
+              <li>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+                <span>Cơ sở 1: 128 Đường Phan Đăng Lưu, P. Hòa Cường, TP. Đà Nẵng</span>
+              </li>
+              <li>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+                <span>Cơ sở 2: 45 Đường Núi Thành, P. Hòa Cường, TP. Đà Nẵng</span>
+              </li>
+              <li>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+                <span><a href="tel:02363000101">0236-300-0101</a></span>
+              </li>
+              <li>
+                <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43Z"/></svg>
+                <span><a href="mailto:lienhe@thminhkhai.example.vn">lienhe@thminhkhai.example.vn</a></span>
+              </li>
+            </ul>
+            <a class="thn-btn thn-btn--light thn-btn--sm" href="#specimen">Xem bảng Token WCAG</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Token & Typography Specimen Strip -->
+    <section class="thn-section" id="specimen">
+      <div class="thn-wrap">
+        <header class="thn-section-head">
+          <p class="thn-kicker">Design System Specimen</p>
+          <h2 class="thn-section-title">Bảng màu, Kiểu chữ &amp; Bo góc</h2>
+          <p>Toàn bộ cặp màu đạt chuẩn WCAG AA/AAA; không sử dụng <code>html { zoom }</code>.</p>
+        </header>
+
+        <div class="thn-specimen-card">
+          <div class="thn-swatch-grid">
+            <div class="thn-swatch" data-swatch="brand">
+              <div class="thn-swatch-chip" style="background:var(--thn-brand);color:var(--thn-on-dark)">AAA 12.6:1</div>
+              <div class="thn-swatch-meta"><b>--thn-brand</b><span>#14306b / #0f4c5c</span></div>
+            </div>
+            <div class="thn-swatch" data-swatch="deep">
+              <div class="thn-swatch-chip" style="background:var(--thn-brand-deep);color:var(--thn-on-dark)">AAA 15.5:1</div>
+              <div class="thn-swatch-meta"><b>--thn-brand-deep</b><span>#0d2150 / #09333f</span></div>
+            </div>
+            <div class="thn-swatch" data-swatch="accent">
+              <div class="thn-swatch-chip" style="background:var(--thn-accent);color:var(--thn-on-dark)">AA 5.62:1</div>
+              <div class="thn-swatch-meta"><b>--thn-accent</b><span>#c62828 Crimson</span></div>
+            </div>
+            <div class="thn-swatch" data-swatch="gold">
+              <div class="thn-swatch-chip" style="background:var(--thn-gold);color:var(--thn-on-gold)">AAA 8.52:1</div>
+              <div class="thn-swatch-meta"><b>--thn-gold</b><span>#f2b632 + Deep Ink</span></div>
+            </div>
+            <div class="thn-swatch" data-swatch="paper">
+              <div class="thn-swatch-chip" style="background-color:var(--thn-paper);background-image:var(--thn-bg-grid-paper);background-size:42px 35px;color:var(--thn-heading)">AAA 15.6:1</div>
+              <div class="thn-swatch-meta"><b>--thn-paper</b><span>#f8fafe + Grid SVG</span></div>
+            </div>
+            <div class="thn-swatch" data-swatch="muted">
+              <div class="thn-swatch-chip" style="background:var(--thn-brand-ultra);color:var(--thn-muted)">AA 5.42:1</div>
+              <div class="thn-swatch-meta"><b>--thn-muted</b><span>#5a6579 Secondary</span></div>
+            </div>
+          </div>
+
+          <div class="thn-specimen-cols">
+            <div class="thn-type-sample">
+              <h3 style="font-size:1rem;margin-bottom:4px">Be Vietnam Pro — Fluid rem / clamp() Scale</h3>
+              <div class="thn-type-row">
+                <span style="font-size:1.65rem;font-weight:700;color:var(--thn-heading)">Tiêu đề khối (Section H2)</span>
+                <small class="thn-tabular">700 • clamp(23–32px)</small>
+              </div>
+              <div class="thn-type-row">
+                <span style="font-size:1.25rem;font-weight:700;color:var(--thn-heading)">Tiêu đề tin nổi bật (Lead H3)</span>
+                <small class="thn-tabular">700 • 20px / 1.4</small>
+              </div>
+              <div class="thn-type-row">
+                <span style="font-size:1rem;font-weight:400;color:var(--thn-ink)">Nội dung văn bản tiếng Việt rõ dấu, dễ đọc trên mọi thiết bị.</span>
+                <small class="thn-tabular">400 • 15.5–16px / 1.68</small>
+              </div>
+              <div class="thn-type-row" style="border-bottom:0;padding-bottom:0">
+                <span class="thn-kicker" style="margin:0">NHÃN KICKER &amp; MỤC LỤC</span>
+                <small class="thn-tabular">700 • 13px • +0.09em</small>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:1rem;margin-bottom:4px">4-Step Radius Scale &amp; File Badges</h3>
+              <div class="thn-radius-row">
+                <span class="thn-radius-pill" style="border-radius:var(--thn-r-pill)">999px Pill</span>
+                <span class="thn-radius-pill" style="border-radius:var(--thn-r-input)">10px Input</span>
+                <span class="thn-radius-pill" style="border-radius:var(--thn-r-card)">16px Card</span>
+                <span class="thn-radius-pill" style="border-radius:var(--thn-r-panel)">24px Panel</span>
+              </div>
+              <div class="thn-radius-row" style="margin-top:16px">
+                <span class="thn-file-type" data-ext="PDF">PDF</span>
+                <span class="thn-file-type" data-ext="DOCX">DOCX</span>
+                <span class="thn-file-type" data-ext="PPTX">PPTX</span>
+                <span class="thn-file-type" data-ext="XLSX">XLSX</span>
+                <span class="thn-board-new">Mới nhất</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- External Links + Live Visit Counter Band -->
+    <section class="thn-links-section" aria-label="Liên kết giáo dục và thống kê truy cập">
+      <div class="thn-wrap thn-links-in">
+        <div class="thn-links-card">
+          <header class="thn-links-head">
+            <span class="thn-links-icon" aria-hidden="true">
+              <svg class="thn-ico" style="width:22px;height:22px" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg>
+            </span>
+            <div>
+              <h2 class="thn-board-title">Liên kết giáo dục</h2>
+              <p>Cổng học liệu và thông tin quản lý ngành</p>
+            </div>
+          </header>
+          <ul class="thn-link-logos">
+            <li><a href="#top"><b>Học bạ số</b><span>Tra cứu kết quả học tập</span></a></li>
+            <li><a href="#top"><b>Thư viện số</b><span>Kho sách thiếu nhi trực tuyến</span></a></li>
+            <li><a href="#top"><b>IOE &amp; STEM</b><span>Sân chơi trí tuệ tiểu học</span></a></li>
+            <li><a href="#top"><b>Dịch vụ công</b><span>Tuyển sinh đầu cấp trực tuyến</span></a></li>
+          </ul>
+          <ul class="thn-link-portals">
+            <li><a href="#top">Bộ Giáo dục và Đào tạo</a></li>
+            <li><a href="#top">Sở GD&amp;ĐT TP. Đà Nẵng</a></li>
+            <li><a href="#top">Cổng thông tin địa phương</a></li>
+          </ul>
+        </div>
+
+        <div class="thn-visits">
+          <header class="thn-links-head">
+            <span class="thn-links-icon" aria-hidden="true">
+              <svg class="thn-ico" style="width:22px;height:22px" viewBox="0 0 256 256"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4Z"/></svg>
+            </span>
+            <div>
+              <h2 class="thn-board-title">Thống kê truy cập</h2>
+              <p>Cảm ơn quý phụ huynh đã ghé thăm</p>
+            </div>
+          </header>
+          <dl style="display:grid;gap:10px;margin:0">
+            <div class="thn-visits-row">
+              <dt style="display:inline-flex;align-items:center;gap:8px;font-size:0.9rem"><span class="thn-visits-live" aria-hidden="true"></span>Đang truy cập</dt>
+              <dd class="thn-tabular">24</dd>
+            </div>
+            <div class="thn-visits-row">
+              <dt style="font-size:0.9rem">Hôm nay</dt>
+              <dd class="thn-tabular">412</dd>
+            </div>
+            <div class="thn-visits-row">
+              <dt style="font-size:0.9rem">Tháng hiện tại</dt>
+              <dd class="thn-tabular">9.840</dd>
+            </div>
+            <div class="thn-visits-row thn-visits-row--total">
+              <dt style="font-size:0.92rem;font-weight:700">Tổng lượt truy cập</dt>
+              <dd class="thn-tabular">286.510</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ceremonial Deep-Navy Footer -->
+  <footer class="thn-footer">
+    <div class="thn-wrap thn-footer-grid">
+      <div>
+        <a class="thn-footer-brand" href="#top">
+          <span class="thn-footer-crest">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="var(--thn-brand)"/>
+              <circle cx="60" cy="60" r="47" fill="none" stroke="var(--thn-gold)" stroke-width="2.4"/>
+              <text x="60" y="72" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">MK</text>
+            </svg>
+          </span>
+          <span>
+            <small>Trường Tiểu học</small>
+            <b>Minh Khai — Đà Nẵng</b>
+          </span>
+        </a>
+        <p style="font-size:0.88rem;line-height:1.6">Trang mẫu minh họa hệ thống thiết kế <strong>tieu-hoc-navy-ui</strong> sử dụng dữ liệu giả định hoàn toàn.</p>
+      </div>
+      <div>
+        <h2 class="thn-footer-title">Giới thiệu</h2>
+        <ul>
+          <li><a href="#gioi-thieu">Về nhà trường</a></li>
+          <li><a href="#thong-bao">Thông báo phụ huynh</a></li>
+          <li><a href="#van-ban">Văn bản công khai</a></li>
+          <li><a href="#specimen">Hệ thống Token</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="thn-footer-title">Hoạt động</h2>
+        <ul>
+          <li><a href="#hoat-dong">Hoạt động chuyên môn</a></li>
+          <li><a href="#hoat-dong">Đội TNTP Hồ Chí Minh</a></li>
+          <li><a href="#hoat-dong">Ngoại khóa &amp; STEM</a></li>
+          <li><a href="#thu-vien">Thư viện ảnh &amp; video</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="thn-footer-title">Liên hệ</h2>
+        <ul class="thn-contact-list">
+          <li><span>128 Đường Phan Đăng Lưu, P. Hòa Cường, TP. Đà Nẵng</span></li>
+          <li><a href="tel:02363000101">0236-300-0101</a></li>
+          <li><a href="mailto:lienhe@thminhkhai.example.vn">lienhe@thminhkhai.example.vn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="thn-footer-bottom">
+      <div class="thn-wrap">
+        <p style="margin:0">© 2026 Trường Tiểu học Minh Khai (Demo) • Powered by tieu-hoc-navy-ui v1.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Floating Button -->
+  <button class="thn-to-top" id="toTop" type="button" aria-label="Lên đầu trang">
+    <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg>
+  </button>
+
+  <!-- Native HTMLDialog Lightbox -->
+  <dialog class="thn-lightbox" id="galleryLightbox" aria-label="Xem ảnh phóng to">
+    <button class="thn-lightbox-btn" type="button" id="lbPrev" aria-label="Ảnh trước">
+      <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg>
+    </button>
+    <div class="thn-lightbox-stage">
+      <div class="thn-lightbox-card" id="lbGraphic"></div>
+      <p id="lbTitle" style="margin:0;font-weight:600;font-size:1.05rem"></p>
+      <p id="lbCount" class="thn-tabular" style="margin:0;color:var(--thn-on-dark-muted);font-size:0.88rem"></p>
+    </div>
+    <button class="thn-lightbox-btn" type="button" id="lbNext" aria-label="Ảnh sau">
+      <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+    </button>
+    <button class="thn-lightbox-btn thn-lightbox-close" type="button" id="lbClose" aria-label="Đóng hộp ảnh">
+      <svg class="thn-ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg>
+    </button>
+  </dialog>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // 1. Live Theme Switcher (Navy default <-> Teal secondary)
+      const metaTheme = document.getElementById('metaThemeColor');
+      const themeBtns = [...document.querySelectorAll('[data-theme-set]')];
+      const setTheme = (mode) => {
+        if (mode === 'teal') {
+          document.documentElement.dataset.theme = 'teal';
+          if (metaTheme) metaTheme.setAttribute('content', '#0f4c5c');
+        } else {
+          delete document.documentElement.dataset.theme;
+          if (metaTheme) metaTheme.setAttribute('content', '#14306b');
+        }
+        themeBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === mode));
+        });
+      };
+      themeBtns.forEach((btn) => btn.addEventListener('click', () => setTheme(btn.dataset.themeSet)));
+
+      // 2. Responsive Mobile Drawer & Submenu Accordions
+      const navToggle = document.querySelector('.thn-nav-toggle');
+      const navMenu = document.querySelector('.thn-nav');
+      const setDrawer = (open) => {
+        navMenu?.classList.toggle('is-open', open);
+        navToggle?.setAttribute('aria-expanded', String(open));
+      };
+      navToggle?.addEventListener('click', () => setDrawer(!navMenu.classList.contains('is-open')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setDrawer(false);
+      });
+      document.querySelectorAll('.thn-sub-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('aria-controls'));
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          target?.classList.toggle('is-open', open);
+        });
+      });
+      navMenu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      // 3. Hero Carousel
+      const slides = [...document.querySelectorAll('.thn-slide')];
+      const dots = [...document.querySelectorAll('#heroDots button')];
+      let currentSlide = 0;
+      let slideTimer = null;
+      const showSlide = (idx) => {
+        currentSlide = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlide));
+        clearInterval(slideTimer);
+        if (!reducedMotion.matches) {
+          slideTimer = setInterval(() => showSlide(currentSlide + 1), 6000);
+        }
+      };
+      document.getElementById('heroPrev')?.addEventListener('click', () => showSlide(currentSlide - 1));
+      document.getElementById('heroNext')?.addEventListener('click', () => showSlide(currentSlide + 1));
+      dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+      showSlide(0);
+
+      // 4. WAI-ARIA Activity Tabs
+      document.querySelectorAll('[data-thn-tabs]').forEach((root) => {
+        const tabs = [...root.querySelectorAll('[role="tab"]')];
+        const activate = (tab, moveFocus) => {
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+          if (moveFocus) tab.focus();
+        };
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => activate(tab, false));
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+            if (e.key === 'Home')       { e.preventDefault(); activate(tabs[0], true); }
+            if (e.key === 'End')        { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+          });
+        });
+      });
+
+      // 5. Public Disclosures Extension Filter
+      const docChips = [...document.querySelectorAll('[data-doc-filter]')];
+      const docRows = [...document.querySelectorAll('[data-doc-ext]')];
+      docChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const ext = chip.dataset.docFilter;
+          docChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+          docRows.forEach((row) => {
+            row.hidden = ext !== 'all' && row.dataset.docExt !== ext;
+          });
+        });
+      });
+
+      // 6. Native Dialog Lightbox (DOM cloneNode — zero string HTML injection)
+      const lb = document.getElementById('galleryLightbox');
+      const lbGraphic = document.getElementById('lbGraphic');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbCount = document.getElementById('lbCount');
+      const albumTiles = [...document.querySelectorAll('[data-lb-index]')];
+      let lbIndex = 0;
+      const renderLightbox = (idx) => {
+        lbIndex = (idx + albumTiles.length) % albumTiles.length;
+        const tile = albumTiles[lbIndex];
+        const svg = tile.querySelector('svg');
+        if (lbGraphic && svg) {
+          lbGraphic.replaceChildren(svg.cloneNode(true));
+        }
+        if (lbTitle) lbTitle.textContent = tile.dataset.lbTitle || '';
+        if (lbCount) lbCount.textContent = String(lbIndex + 1) + ' / ' + String(albumTiles.length);
+      };
+      if (lb && typeof lb.showModal === 'function') {
+        albumTiles.forEach((tile) => {
+          tile.addEventListener('click', () => {
+            renderLightbox(Number(tile.dataset.lbIndex));
+            lb.showModal();
+          });
+        });
+        document.getElementById('lbPrev')?.addEventListener('click', () => renderLightbox(lbIndex - 1));
+        document.getElementById('lbNext')?.addEventListener('click', () => renderLightbox(lbIndex + 1));
+        document.getElementById('lbClose')?.addEventListener('click', () => lb.close());
+        lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+        lb.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') renderLightbox(lbIndex - 1);
+          if (e.key === 'ArrowRight') renderLightbox(lbIndex + 1);
+        });
+      }
+
+      // 7. Interactive Demo Contact Form Feedback
+      const form = document.getElementById('demoContactForm');
+      const note = document.getElementById('contactNote');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          note.textContent = 'Vui lòng điền đầy đủ Họ tên, Số điện thoại và Email hợp lệ.';
+          note.className = 'thn-form-note is-error';
+          return;
+        }
+        note.textContent = 'Đã ghi nhận thông tin mẫu (chế độ xem trước, không gửi dữ liệu ra ngoài).';
+        note.className = 'thn-form-note is-ok';
+        form.reset();
+      });
+
+      // 8. Back-to-Top via IntersectionObserver
+      const toTop = document.getElementById('toTop');
+      if (toTop && 'IntersectionObserver' in window) {
+        const sentinel = document.createElement('div');
+        sentinel.style.cssText = 'position:absolute;top:400px;left:0;width:1px;height:1px;pointer-events:none';
+        document.body.prepend(sentinel);
+        new IntersectionObserver(([entry]) => {
+          toTop.classList.toggle('is-visible', !entry.isIntersecting);
+        }).observe(sentinel);
+      }
+      toTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

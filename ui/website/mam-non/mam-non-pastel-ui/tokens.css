@@ -1,0 +1,1306 @@
+/* ============================================================================
+   MAM-NON-PASTEL-UI DESIGN TOKENS & CORE PRIMITIVES (tokens.css — v2.0)
+   Warm Pastel Rose & Botanical Collage Kindergarten Website Design System
+   - Default theme (:root): Rose Pastel (#c2306b AA text / #ec4d8b decor on #fffaf7)
+   - Built-in variant ([data-theme="botanical"] / [data-theme="green"]):
+     Botanical Green (#1f7a45 AA text / #2a8450 decor + #f7d85c Butter on #fbfdf6)
+   - Tailwind v4 safe: base resets live in @layer mnp.base
+   - Mobile-first: 320px base -> @media (min-width: ...) upward to 1920px+
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. DESIGN TOKENS — DEFAULT THEME (ROSE PASTEL)
+   ---------------------------------------------------------------------------- */
+:root {
+  /* Core Brand Tokens (override these 5 to re-theme for any kindergarten) */
+  --mnp-primary: #c2306b;          /* WCAG AA text & solid CTA fill (5.34:1 white / 4.53:1 soft) */
+  --mnp-primary-rgb: 194, 48, 107;
+  --mnp-primary-hover: #a62559;    /* Deepened hover fill on Rose buttons */
+  --mnp-accent: #ec4d8b;           /* Decorative Rose Pink ONLY (3.50:1 — dots, borders, blobs, gradients) */
+  --mnp-primary-soft: #ffe6ef;     /* Soft Rose pastel card/eyebrow/topbar tint */
+  --mnp-on-primary: #ffffff;
+  --mnp-btn-hover-bg: #a62559;
+  --mnp-btn-hover-text: #ffffff;
+
+  /* 6-Color Pastel Accent System (Decorative fill / Soft tint / WCAG AA text) */
+  --mnp-rose: #ec4d8b;
+  --mnp-rose-soft: #ffe6ef;
+  --mnp-rose-text: #c2306b;        /* 5.34:1 white / 4.53:1 rose-soft */
+
+  --mnp-green: #3dae6b;            /* Decorative leaf green (2.81:1) */
+  --mnp-green-soft: #e3f6ea;
+  --mnp-green-text: #227947;       /* 5.39:1 white / 4.79:1 green-soft */
+
+  --mnp-sun: #f8b54d;              /* Decorative honey sun (1.79:1 — never body text!) */
+  --mnp-sun-soft: #fff2da;
+  --mnp-sun-text: #945d05;         /* 5.49:1 white / 4.96:1 sun-soft */
+
+  --mnp-sky: #19a4c6;              /* Decorative sky blue (2.93:1) */
+  --mnp-sky-soft: #dcf2f9;
+  --mnp-sky-text: #0e6f87;         /* 5.77:1 white / 4.97:1 sky-soft */
+
+  --mnp-coral: #fc5b4e;            /* Decorative peach coral (3.11:1) */
+  --mnp-coral-soft: #ffe5e2;
+  --mnp-coral-text: #bf2e23;       /* 5.78:1 white / 4.84:1 coral-soft */
+
+  --mnp-grape: #8373ce;            /* Decorative lavender grape (3.96:1) */
+  --mnp-grape-soft: #ece8fb;
+  --mnp-grape-text: #5847a8;       /* 7.29:1 white / 6.07:1 grape-soft */
+
+  /* Warm Ink & Surface Hierarchy */
+  --mnp-ink: #3a2e48;              /* Warm plum ink (12.62:1 white / 12.18:1 cream) */
+  --mnp-muted: #76698a;            /* Muted lavender-plum (5.05:1 white / 4.87:1 cream / 4.67:1 blush) */
+  --mnp-line: #f1e6ee;             /* Soft rose hairline border */
+  --mnp-bg: #fffaf7;               /* Warm cream root canvas */
+  --mnp-bg-alt: #fff3f7;           /* Soft blush alternate section canvas */
+  --mnp-bg-wash: #fffaf7;          /* Standard section fill */
+  --mnp-surface: #ffffff;          /* Elevated card / modal / header paper */
+  --mnp-header-bg: rgba(255, 255, 255, 0.94);
+
+  /* Topbar, Hero & CTA Surfaces */
+  --mnp-topbar-bg: var(--mnp-primary-soft);
+  --mnp-topbar-border: 1px solid transparent;
+  --mnp-hero-bg: linear-gradient(160deg, var(--mnp-primary-soft) 0%, var(--mnp-sky-soft) 60%, var(--mnp-sun-soft) 100%);
+  --mnp-cta-bg: linear-gradient(120deg, var(--mnp-primary) 0%, #715fc0 100%);
+  --mnp-cta-ink: #ffffff;
+  --mnp-cta-sub: rgba(255, 255, 255, 0.92);
+
+  /* Deep Storybook Footer */
+  --mnp-footer-bg: #3a2e48;
+  --mnp-footer-ink: #eadff0;       /* 9.80:1 on #3a2e48 */
+  --mnp-footer-muted: #cbbfd7;     /* 7.19:1 on #3a2e48 */
+  --mnp-footer-copy: #bfb2cc;      /* 6.28:1 on #3a2e48 */
+  --mnp-footer-border: rgba(255, 255, 255, 0.12);
+  --mnp-footer-dots-opacity: 0;
+
+  /* Focus Ring */
+  --mnp-focus: var(--mnp-sky);
+  --mnp-focus-outline: 3px solid var(--mnp-focus);
+  --mnp-focus-offset: 2px;
+
+  /* Typography */
+  --mnp-font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mnp-text-hero: clamp(1.95rem, 4.2vw, 3.15rem);
+  --mnp-text-page-h1: clamp(1.7rem, 3.6vw, 2.6rem);
+  --mnp-text-section: clamp(1.55rem, 3vw, 2.3rem);
+  --mnp-text-h3: 1.15rem;
+  --mnp-text-lead: 1.08rem;
+  --mnp-text-base: 1rem;
+  --mnp-text-sm: 0.92rem;
+  --mnp-text-xs: 0.85rem;
+  --mnp-text-micro: 0.75rem;
+
+  /* Radii (Soft Storybook Geometry) */
+  --mnp-radius-xs: 6px;
+  --mnp-radius-sm: 14px;
+  --mnp-radius-md: 18px;
+  --mnp-radius: 24px;
+  --mnp-radius-lg: 32px;
+  --mnp-radius-pill: 999px;
+  --mnp-radius-blob-a: 42% 58% 55% 45% / 45% 40% 60% 55%;
+  --mnp-radius-blob-b: 55% 45% 42% 58% / 58% 52% 48% 42%;
+
+  /* Warm Colored Shadows */
+  --mnp-shadow: 0 14px 34px rgba(214, 58, 120, 0.14);
+  --mnp-shadow-sm: 0 4px 16px rgba(58, 46, 72, 0.08);
+  --mnp-shadow-overlay: linear-gradient(to top, rgba(24, 32, 28, 0.88), rgba(24, 32, 28, 0.6) 55%, transparent);
+
+  /* Layout & Spacing */
+  --mnp-container: 1180px;
+  --mnp-header-container: 1320px;
+  --mnp-sticker-span: 1420px;
+  --mnp-gap: 1.5rem;
+  --mnp-section-py: clamp(2.5rem, 5vw, 3.75rem);
+  --mnp-header-height: 78px;
+
+  /* Playful Motion */
+  --mnp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mnp-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index Scale */
+  --mnp-z-decor: -1;
+  --mnp-z-base: 1;
+  --mnp-z-float: 2;
+  --mnp-z-fab: 40;
+  --mnp-z-header: 50;
+  --mnp-z-skip: 100;
+  --mnp-z-modal: 200;
+}
+
+/* ----------------------------------------------------------------------------
+   2. BUILT-IN VARIANT — BOTANICAL GREEN + BUTTER YELLOW
+   Activate via <html data-theme="botanical"> (alias: data-theme="green")
+   ---------------------------------------------------------------------------- */
+[data-theme="botanical"],
+[data-theme="green"] {
+  --mnp-primary: #1f7a45;          /* WCAG AA leaf green (5.35:1 white / 4.74:1 soft) */
+  --mnp-primary-rgb: 31, 122, 69;
+  --mnp-primary-hover: #176136;
+  --mnp-accent: #2a8450;           /* Botanical meadow green (4.65:1) */
+  --mnp-primary-soft: #e3f6e8;
+  --mnp-btn-hover-bg: #f7d85c;     /* Signature Butter Yellow hover flip */
+  --mnp-btn-hover-text: #34443a;   /* 7.34:1 forest ink on butter yellow */
+
+  --mnp-rose: #2a8450;
+  --mnp-rose-soft: #e3f6e8;
+  --mnp-rose-text: #1f7a45;
+
+  --mnp-green: #2f8a5a;
+  --mnp-green-soft: #e6f7df;
+  --mnp-green-text: #1f7a45;       /* 5.35:1 white / 4.86:1 soft */
+
+  --mnp-sun: #f7d85c;              /* Butter yellow accent */
+  --mnp-sun-soft: #fff7d1;
+  --mnp-sun-text: #875900;         /* 6.18:1 white / 5.63:1 soft */
+
+  --mnp-sky: #2c8574;              /* Mint eucalyptus */
+  --mnp-sky-soft: #e0f5ef;
+  --mnp-sky-text: #1f6a5c;         /* 6.26:1 white / 5.64:1 soft */
+
+  --mnp-coral: #c2474f;            /* Hibiscus coral */
+  --mnp-coral-soft: #ffe9e4;
+  --mnp-coral-text: #b0363e;       /* 5.91:1 white / 5.24:1 soft */
+
+  --mnp-grape: #5e8a22;            /* Sprout lime replacing grape */
+  --mnp-grape-soft: #f0f7da;
+  --mnp-grape-text: #476b16;       /* 6.08:1 white / 5.62:1 soft */
+
+  --mnp-ink: #34443a;              /* Deep forest ink (10.32:1 white) */
+  --mnp-muted: #62725f;            /* Moss muted ink (5.13:1 white / 4.58:1 mint) */
+  --mnp-line: #dcebd6;
+  --mnp-bg: #fbfdf6;               /* Warm meadow ivory */
+  --mnp-bg-alt: #e9f6e2;           /* Mint alternate section */
+  --mnp-bg-wash: #fff9e0;          /* Butter yellow warm section wash */
+
+  --mnp-topbar-bg: var(--mnp-sun-soft);
+  --mnp-topbar-border: 2px dashed var(--mnp-sun);
+  --mnp-hero-bg: linear-gradient(160deg, var(--mnp-primary-soft) 0%, var(--mnp-sky-soft) 60%, var(--mnp-sun-soft) 100%);
+  --mnp-cta-bg: linear-gradient(120deg, var(--mnp-sun-soft) 0%, var(--mnp-grape-soft) 55%, var(--mnp-sky-soft) 100%);
+  --mnp-cta-ink: #34443a;
+  --mnp-cta-sub: #4c5c50;
+
+  --mnp-footer-bg: #2a5a3c;
+  --mnp-footer-ink: #e8f4e6;       /* 7.05:1 on #2a5a3c */
+  --mnp-footer-muted: #c3dac5;     /* 5.39:1 on #2a5a3c */
+  --mnp-footer-copy: #b9d2bd;
+  --mnp-footer-dots-opacity: 0.55;
+
+  --mnp-shadow: 0 14px 34px rgba(42, 132, 80, 0.12);
+  --mnp-shadow-sm: 0 4px 16px rgba(52, 68, 58, 0.08);
+}
+
+/* ----------------------------------------------------------------------------
+   3. BASE RESET (@layer mnp.base for Tailwind v4 compatibility)
+   ---------------------------------------------------------------------------- */
+@layer mnp.base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--mnp-font);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--mnp-ink);
+    background-color: var(--mnp-bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--mnp-primary);
+    text-decoration: none;
+    transition: color 0.2s var(--mnp-ease);
+  }
+
+  a:hover {
+    color: var(--mnp-primary-hover);
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0 0 0.6em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--mnp-ink);
+  }
+
+  p {
+    margin: 0 0 1em;
+  }
+
+  :focus-visible {
+    outline: var(--mnp-focus-outline);
+    outline-offset: var(--mnp-focus-offset);
+    border-radius: var(--mnp-radius-xs);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   4. ACCESSIBILITY & SHARED UTILITIES
+   ---------------------------------------------------------------------------- */
+.mnp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mnp-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: var(--mnp-z-skip);
+  padding: 0.65rem 1.1rem;
+  background: var(--mnp-ink);
+  color: var(--mnp-surface);
+  border-radius: var(--mnp-radius-sm);
+  font-weight: 600;
+}
+
+.mnp-skip-link:focus {
+  top: 1rem;
+  color: var(--mnp-surface);
+}
+
+.mnp-container {
+  width: min(var(--mnp-container), 92%);
+  margin-inline: auto;
+}
+
+.mnp-icon {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+  flex: none;
+}
+
+.mnp-icon--lg {
+  width: 28px;
+  height: 28px;
+}
+
+.mnp-center {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* ----------------------------------------------------------------------------
+   5. BUTTONS, EYEBROWS & CHIPS
+   ---------------------------------------------------------------------------- */
+.mnp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 44px;
+  padding: 0.72em 1.55em;
+  border: 2px solid transparent;
+  border-radius: var(--mnp-radius-pill);
+  background: var(--mnp-primary);
+  color: var(--mnp-on-primary);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--mnp-shadow);
+  transition: transform 0.35s var(--mnp-spring), background-color 0.2s var(--mnp-ease), color 0.2s var(--mnp-ease), box-shadow 0.2s var(--mnp-ease);
+}
+
+.mnp-btn:hover {
+  background: var(--mnp-btn-hover-bg);
+  color: var(--mnp-btn-hover-text);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.mnp-btn:active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.mnp-btn--ghost {
+  background: var(--mnp-surface);
+  color: var(--mnp-primary);
+  border-color: var(--mnp-primary-soft);
+  box-shadow: none;
+}
+
+.mnp-btn--ghost:hover {
+  background: var(--mnp-primary-soft);
+  border-color: var(--mnp-accent);
+  color: var(--mnp-primary);
+}
+
+.mnp-btn--light {
+  background: var(--mnp-surface);
+  color: var(--mnp-primary);
+  box-shadow: var(--mnp-shadow-sm);
+}
+
+.mnp-btn--light:hover {
+  background: var(--mnp-sun-soft);
+  color: var(--mnp-ink);
+}
+
+.mnp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: 0.75rem;
+  padding: 0.32em 0.95em;
+  border-radius: var(--mnp-radius-pill);
+  background: var(--mnp-primary-soft);
+  color: var(--mnp-primary);
+  font-size: var(--mnp-text-xs);
+  font-weight: 600;
+}
+
+.mnp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.25em 0.8em;
+  border-radius: var(--mnp-radius-pill);
+  background: var(--mnp-sun-soft);
+  color: var(--mnp-ink);
+  font-size: var(--mnp-text-micro);
+  font-weight: 600;
+}
+
+.mnp-chip--rose   { background: var(--mnp-rose-soft);  color: var(--mnp-rose-text); }
+.mnp-chip--green  { background: var(--mnp-green-soft); color: var(--mnp-green-text); }
+.mnp-chip--sun    { background: var(--mnp-sun-soft);   color: var(--mnp-sun-text); }
+.mnp-chip--sky    { background: var(--mnp-sky-soft);   color: var(--mnp-sky-text); }
+.mnp-chip--coral  { background: var(--mnp-coral-soft); color: var(--mnp-coral-text); }
+.mnp-chip--grape  { background: var(--mnp-grape-soft); color: var(--mnp-grape-text); }
+
+/* ----------------------------------------------------------------------------
+   6. TOPBAR, STICKY HEADER & MOBILE-FIRST NAVIGATION
+   ---------------------------------------------------------------------------- */
+.mnp-topbar {
+  background: var(--mnp-topbar-bg);
+  border-bottom: var(--mnp-topbar-border);
+  font-size: 0.82rem;
+}
+
+.mnp-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding-block: 0.45rem;
+}
+
+.mnp-topbar a {
+  color: var(--mnp-ink);
+  font-weight: 500;
+}
+
+.mnp-topbar a:hover {
+  color: var(--mnp-primary);
+}
+
+.mnp-topbar-address {
+  display: none;
+}
+
+.mnp-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mnp-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--mnp-z-header);
+  background: var(--mnp-header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mnp-line);
+  transition: box-shadow 0.2s var(--mnp-ease);
+}
+
+.mnp-header.is-scrolled {
+  box-shadow: var(--mnp-shadow-sm);
+}
+
+.mnp-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 70px;
+}
+
+.mnp-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--mnp-ink);
+  min-width: 0;
+}
+
+.mnp-logo-mark {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mnp-surface);
+  border: 3px solid var(--mnp-surface);
+  box-shadow: var(--mnp-shadow-sm);
+  transition: transform 0.45s var(--mnp-spring);
+}
+
+.mnp-logo:hover .mnp-logo-mark {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.mnp-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.mnp-logo-text strong {
+  font-size: 1rem;
+  color: var(--mnp-primary);
+}
+
+.mnp-logo-text small {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--mnp-muted);
+}
+
+/* Mobile-first drawer nav (hidden until .is-open below 1101px) */
+.mnp-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  max-height: calc(100dvh - 72px);
+  padding: 0.8rem 4% 1.25rem;
+  overflow-y: auto;
+  background: var(--mnp-surface);
+  border-bottom: 1px solid var(--mnp-line);
+  box-shadow: var(--mnp-shadow);
+}
+
+.mnp-nav.is-open {
+  display: block;
+}
+
+.mnp-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mnp-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55em 0.95em;
+  border-radius: var(--mnp-radius-pill);
+  color: var(--mnp-ink);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: background-color 0.2s, color 0.2s, transform 0.3s var(--mnp-spring);
+}
+
+.mnp-menu a:hover {
+  background: var(--mnp-primary-soft);
+  color: var(--mnp-primary);
+}
+
+.mnp-menu a[aria-current="page"],
+.mnp-menu .is-current > a {
+  background: var(--mnp-primary);
+  color: var(--mnp-on-primary);
+}
+
+.mnp-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mnp-primary-soft);
+  cursor: pointer;
+}
+
+.mnp-burger span {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--mnp-primary);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.mnp-burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.mnp-burger.is-open span:nth-child(2) { opacity: 0; }
+.mnp-burger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ----------------------------------------------------------------------------
+   7. HERO, WAVE DIVIDERS & SECTIONS
+   ---------------------------------------------------------------------------- */
+.mnp-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: 2.25rem 4.25rem;
+  overflow: hidden;
+  background: var(--mnp-hero-bg);
+}
+
+.mnp-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.mnp-hero h1,
+.mnp-hero .mnp-hero-title {
+  font-size: var(--mnp-text-hero);
+  margin-bottom: 0.55em;
+}
+
+.mnp-lead {
+  max-width: 36em;
+  font-size: var(--mnp-text-lead);
+  color: var(--mnp-muted);
+}
+
+.mnp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.mnp-hero-media {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.mnp-hero-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 8px solid var(--mnp-surface);
+  border-radius: var(--mnp-radius-blob-a);
+  box-shadow: var(--mnp-shadow);
+  background: var(--mnp-surface);
+  animation: mnp-morph 9s ease-in-out infinite;
+}
+
+.mnp-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mnp-blob--sun {
+  top: -12px;
+  right: 6%;
+  width: 82px;
+  height: 82px;
+  background: var(--mnp-sun);
+  opacity: 0.85;
+  animation: mnp-bubble 4.2s ease-in-out infinite;
+}
+
+.mnp-blob--green {
+  bottom: 4%;
+  left: -14px;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  background: var(--mnp-green);
+  opacity: 0.82;
+  animation: mnp-bubble 5.2s ease-in-out 1.2s infinite;
+}
+
+.mnp-wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 54px;
+  fill: var(--mnp-bg);
+  pointer-events: none;
+}
+
+.mnp-section {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--mnp-section-py);
+  background: var(--mnp-bg-wash);
+}
+
+.mnp-section--alt {
+  background: var(--mnp-bg-alt);
+}
+
+.mnp-section-head {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.mnp-section-head h2 {
+  font-size: var(--mnp-text-section);
+}
+
+.mnp-section-head h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 8px;
+  margin: 0.7rem auto 0;
+  background: radial-gradient(circle, var(--mnp-accent) 3px, transparent 3.5px) 0 0 / 16px 8px repeat-x;
+}
+
+.mnp-section-head p {
+  color: var(--mnp-muted);
+  font-size: 1.02rem;
+}
+
+.mnp-section-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  max-width: none;
+  text-align: left;
+}
+
+.mnp-section-head--row h2 {
+  margin-bottom: 0;
+}
+
+.mnp-section-head--row h2::after {
+  margin-left: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   8. COLLAGE PRIMITIVES — STICKER CARDS, POLAROID & PASTEL ACCENTS
+   ---------------------------------------------------------------------------- */
+.mnp-sticker {
+  --sticker-accent: var(--mnp-green);
+  --sticker-ink: var(--mnp-green-text);
+  --sticker-bg: var(--mnp-green-soft);
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--mnp-surface);
+  border-radius: var(--mnp-radius);
+  background: var(--sticker-bg);
+  box-shadow: var(--mnp-shadow-sm);
+  transition: transform 0.4s var(--mnp-spring), box-shadow 0.3s var(--mnp-ease);
+}
+
+.mnp-sticker::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed var(--sticker-accent);
+  border-radius: calc(var(--mnp-radius) - 8px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.mnp-sticker:hover,
+.mnp-sticker:focus-within {
+  transform: translateY(-5px) rotate(0.6deg);
+  box-shadow: var(--mnp-shadow);
+}
+
+.mnp-sticker a:focus-visible,
+.mnp-polaroid a:focus-visible {
+  outline: 3px solid var(--mnp-ink);
+  outline-offset: 4px;
+}
+
+.mnp-sticker--rose  { --sticker-accent: var(--mnp-rose);  --sticker-ink: var(--mnp-rose-text);  --sticker-bg: var(--mnp-rose-soft); }
+.mnp-sticker--green { --sticker-accent: var(--mnp-green); --sticker-ink: var(--mnp-green-text); --sticker-bg: var(--mnp-green-soft); }
+.mnp-sticker--sun   { --sticker-accent: var(--mnp-sun);   --sticker-ink: var(--mnp-sun-text);   --sticker-bg: var(--mnp-sun-soft); }
+.mnp-sticker--sky   { --sticker-accent: var(--mnp-sky);   --sticker-ink: var(--mnp-sky-text);   --sticker-bg: var(--mnp-sky-soft); }
+.mnp-sticker--coral { --sticker-accent: var(--mnp-coral); --sticker-ink: var(--mnp-coral-text); --sticker-bg: var(--mnp-coral-soft); }
+.mnp-sticker--grape { --sticker-accent: var(--mnp-grape); --sticker-ink: var(--mnp-grape-text); --sticker-bg: var(--mnp-grape-soft); }
+.mnp-sticker--paper { --sticker-bg: var(--mnp-surface); }
+
+.mnp-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.15rem;
+  border: 2px solid var(--sticker-accent);
+  outline: 5px solid var(--mnp-surface);
+  border-radius: 50%;
+  background: var(--mnp-surface);
+  color: var(--sticker-ink);
+  transition: transform 0.45s var(--mnp-spring);
+}
+
+.mnp-sticker:hover .mnp-icon-badge {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.mnp-polaroid {
+  position: relative;
+  padding: 0.85rem 0.85rem 0.5rem;
+  background: var(--mnp-surface);
+  border-radius: var(--mnp-radius);
+  box-shadow: var(--mnp-shadow);
+}
+
+.mnp-polaroid-tape {
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 58px);
+  z-index: 1;
+  width: 116px;
+  height: 28px;
+  background: var(--mnp-sun-soft);
+  border-inline: 2px dashed var(--mnp-sun);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+/* Post & News Cards */
+.mnp-post-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--mnp-radius);
+  border: 1px dashed var(--mnp-line);
+  padding: 0.5rem;
+  background: var(--mnp-surface);
+  box-shadow: var(--mnp-shadow-sm);
+  transition: transform 0.4s var(--mnp-spring), box-shadow 0.3s var(--mnp-ease);
+}
+
+.mnp-post-card:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: var(--mnp-shadow);
+}
+
+.mnp-post-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--mnp-radius-sm);
+  background: var(--mnp-primary-soft);
+}
+
+.mnp-date-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.35em 0.7em;
+  border-radius: 14px;
+  background: var(--mnp-surface);
+  color: var(--mnp-muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: var(--mnp-shadow-sm);
+}
+
+.mnp-date-badge b {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--mnp-primary);
+}
+
+.mnp-post-body {
+  padding: 1rem 0.85rem 0.9rem;
+}
+
+.mnp-post-body h3 {
+  margin: 0.55rem 0 0.4rem;
+  font-size: 1.04rem;
+}
+
+.mnp-post-body h3 a {
+  color: var(--mnp-ink);
+}
+
+.mnp-post-body h3 a:hover {
+  color: var(--mnp-primary);
+}
+
+.mnp-post-body p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mnp-muted);
+  font-size: var(--mnp-text-sm);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* Pastel Pull-Quotes */
+.mnp-quote {
+  position: relative;
+  margin: 0;
+  padding: 1.5rem 1.4rem;
+  border-radius: var(--mnp-radius);
+  background: var(--mnp-sun-soft);
+}
+
+.mnp-quote::before {
+  content: '\201C';
+  display: block;
+  height: 2rem;
+  color: var(--mnp-sun);
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+  animation: mnp-float 3.5s ease-in-out infinite;
+}
+
+.mnp-quote--green {
+  background: var(--mnp-green-soft);
+}
+
+.mnp-quote--green::before {
+  color: var(--mnp-green);
+}
+
+.mnp-quote p {
+  margin: 0.35rem 0 0.55rem;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--mnp-ink);
+}
+
+.mnp-quote cite {
+  color: var(--mnp-muted);
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.mnp-quote cite::before {
+  content: '\2014 ';
+}
+
+/* Accessible Tabs & Responsive Nutrition Table */
+.mnp-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1.75rem;
+}
+
+.mnp-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid var(--mnp-line);
+  border-radius: var(--mnp-radius-pill);
+  background: var(--mnp-surface);
+  color: var(--mnp-ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.mnp-tab:hover {
+  border-color: var(--mnp-accent);
+  color: var(--mnp-primary);
+}
+
+.mnp-tab[aria-selected="true"] {
+  background: var(--mnp-primary);
+  border-color: var(--mnp-primary);
+  color: var(--mnp-on-primary);
+}
+
+.mnp-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--mnp-radius-sm);
+  border: 1px solid var(--mnp-line);
+  background: var(--mnp-surface);
+}
+
+.mnp-menu-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.mnp-menu-table th,
+.mnp-menu-table td {
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--mnp-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mnp-menu-table thead th {
+  background: var(--mnp-primary-soft);
+  color: var(--mnp-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mnp-menu-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Admissions CTA & Wave Footer */
+.mnp-cta {
+  padding-block: 2.5rem;
+}
+
+.mnp-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 2rem 1.6rem;
+  border-radius: var(--mnp-radius-lg);
+  background: var(--mnp-cta-bg);
+  color: var(--mnp-cta-ink);
+  box-shadow: var(--mnp-shadow);
+}
+
+.mnp-cta-inner h2 {
+  margin: 0 0 0.35rem;
+  color: var(--mnp-cta-ink);
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+}
+
+.mnp-cta-inner p {
+  margin: 0;
+  color: var(--mnp-cta-sub);
+}
+
+.mnp-footer {
+  position: relative;
+  isolation: isolate;
+  margin-top: 3rem;
+  background: var(--mnp-footer-bg);
+  color: var(--mnp-footer-ink);
+}
+
+.mnp-footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--mnp-z-decor);
+  pointer-events: none;
+  opacity: var(--mnp-footer-dots-opacity);
+  background:
+    radial-gradient(circle, var(--mnp-sun) 5px, transparent 5.5px) 4% 18% / 11px 11px no-repeat,
+    radial-gradient(circle, var(--mnp-sun) 3px, transparent 3.5px) 22% 78% / 7px 7px no-repeat,
+    radial-gradient(circle, var(--mnp-sun) 4px, transparent 4.5px) 38% 12% / 9px 9px no-repeat,
+    radial-gradient(circle, var(--mnp-sun) 6px, transparent 6.5px) 68% 30% / 13px 13px no-repeat,
+    radial-gradient(circle, var(--mnp-sun) 3px, transparent 3.5px) 82% 70% / 7px 7px no-repeat,
+    radial-gradient(circle, var(--mnp-sun) 4px, transparent 4.5px) 96% 45% / 9px 9px no-repeat;
+}
+
+.mnp-footer-wave {
+  position: absolute;
+  left: 0;
+  top: -49px;
+  width: 100%;
+  height: 50px;
+  fill: var(--mnp-footer-bg);
+  pointer-events: none;
+}
+
+.mnp-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-block: 2.75rem 2.25rem;
+}
+
+.mnp-footer h2 {
+  margin-bottom: 0.9rem;
+  color: var(--mnp-surface);
+  font-size: 1.05rem;
+}
+
+.mnp-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mnp-footer li {
+  margin: 0.45rem 0;
+}
+
+.mnp-footer a {
+  color: var(--mnp-footer-ink);
+}
+
+.mnp-footer a:hover {
+  color: var(--mnp-sun);
+}
+
+.mnp-footer-copyright {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--mnp-footer-border);
+  color: var(--mnp-footer-copy);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.mnp-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--mnp-z-fab);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mnp-primary);
+  color: var(--mnp-on-primary);
+  font-size: 1.2rem;
+  box-shadow: var(--mnp-shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--mnp-spring);
+}
+
+.mnp-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ----------------------------------------------------------------------------
+   9. MOBILE-FIRST RESPONSIVE GRIDS (320px -> 1920px+)
+   ---------------------------------------------------------------------------- */
+.mnp-grid-2,
+.mnp-grid-3,
+.mnp-grid-4,
+.mnp-grid-6 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mnp-gap);
+}
+
+.mnp-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* >= 640px (Large Phone / Small Tablet) */
+@media (min-width: 640px) {
+  .mnp-topbar-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+
+  .mnp-topbar-right {
+    width: auto;
+    justify-content: flex-end;
+  }
+
+  .mnp-logo-mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .mnp-logo-text strong {
+    font-size: 1.12rem;
+  }
+
+  .mnp-logo-text small {
+    display: block;
+  }
+
+  .mnp-header-inner {
+    min-height: var(--mnp-header-height);
+  }
+
+  .mnp-grid-2,
+  .mnp-grid-3,
+  .mnp-grid-4,
+  .mnp-grid-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnp-cta-inner {
+    padding: 2.2rem 2.5rem;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .mnp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* >= 900px (Tablet Landscape) */
+@media (min-width: 900px) {
+  .mnp-hero {
+    padding-block: 3rem 4.25rem;
+  }
+
+  .mnp-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+
+  .mnp-grid-3,
+  .mnp-grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mnp-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mnp-photo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mnp-footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+/* >= 1101px (Desktop Inline Navigation) */
+@media (min-width: 1101px) {
+  .mnp-header-inner {
+    width: min(var(--mnp-header-container), 96%);
+  }
+
+  .mnp-burger {
+    display: none;
+  }
+
+  .mnp-nav {
+    position: static;
+    display: block;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .mnp-menu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+
+  .mnp-menu a {
+    min-height: 38px;
+    padding: 0.5em 0.75em;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .mnp-menu a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   10. KEYFRAMES & REDUCED MOTION
+   ---------------------------------------------------------------------------- */
+@keyframes mnp-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes mnp-float-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px -6px; }
+}
+
+@keyframes mnp-bubble {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -14px; scale: 1.09; }
+}
+
+@keyframes mnp-morph {
+  0%, 100% { border-radius: var(--mnp-radius-blob-a); }
+  50% { border-radius: var(--mnp-radius-blob-b); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mnp-sticker:hover,
+  .mnp-sticker:focus-within,
+  .mnp-post-card:hover,
+  .mnp-btn:hover,
+  .mnp-logo:hover .mnp-logo-mark,
+  .mnp-sticker:hover .mnp-icon-badge,
+  .mnp-menu a:hover,
+  .mnp-polaroid-tape {
+    transform: none !important;
+  }
+}

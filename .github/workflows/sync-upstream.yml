@@ -28,10 +28,18 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout vschool-skills
+      - name: Checkout vintech-skills
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Install uv and NVIDIA SkillSpector (Mandatory Security Gate)
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install NVIDIA SkillSpector CLI
+        run: |
+          uv tool install --python 3.13 skillspector
+          skillspector --version
 
       - name: Run upstream sync
         env:
@@ -70,7 +78,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add -A
           git commit -m "chore(skills): sync upstream skills"
-          git push origin "$BRANCH" --force
+          git push origin "$BRANCH" --force-with-lease
 
           SUMMARY=$(python3 -c '
           import json, glob

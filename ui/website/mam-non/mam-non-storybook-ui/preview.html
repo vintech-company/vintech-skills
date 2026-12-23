@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="vi" data-layout="storybook">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#326f97" />
+  <title>Trường Mầm non Nắng Mai — Đà Nẵng | mam-non-storybook-ui v2.0 Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Birthstone&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    /* ========================================================================
+       PREVIEW CATALOG STYLES (Mobile-First, Token-Driven, Zero Zoom Hacks)
+       ======================================================================== */
+
+    /* Interactive Demo Mode Switcher Bar */
+    .demo-bar {
+      background: var(--mns-brand-deep);
+      color: var(--mns-white);
+      font-size: var(--mns-text-xs);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+    }
+    .demo-bar__in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .demo-bar__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--mns-r-pill);
+      background: var(--mns-sun);
+      color: var(--mns-brand-deep);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .demo-switcher {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--mns-r-pill);
+      background: rgba(255, 255, 255, 0.14);
+      gap: 4px;
+    }
+    .demo-switcher button {
+      min-height: 36px;
+      padding: 5px 14px;
+      border: 0;
+      border-radius: var(--mns-r-pill);
+      background: transparent;
+      color: var(--mns-white);
+      font-family: var(--mns-font-head);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .demo-switcher button[aria-pressed="true"] {
+      background: var(--mns-sun);
+      color: var(--mns-brand-deep);
+    }
+    .demo-switcher button:focus-visible {
+      outline: 3px solid var(--mns-sun);
+      outline-offset: 2px;
+    }
+
+    /* Mode-specific visibility hints */
+    [data-layout="compact"] .only-storybook { display: none; }
+    [data-layout="storybook"] .only-compact { display: none; }
+
+    /* Brand text alongside circular crest on small screens */
+    .mns-brand-label {
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.1;
+      color: var(--mns-brand-deep);
+    }
+    .mns-brand-label small {
+      display: block;
+      font-family: var(--mns-font-body);
+      font-weight: 600;
+      font-size: 0.72rem;
+      color: var(--mns-ink);
+    }
+
+    /* 40px-Radius Sky Hero Stage */
+    .hero-wrap {
+      padding-top: clamp(14px, 2vw, 24px);
+    }
+    .hero-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: var(--mns-r-panel);
+      background: linear-gradient(155deg, var(--mns-brand-deep) 0%, var(--mns-brand) 48%, var(--mns-primary-deep) 100%);
+      color: var(--mns-white);
+      box-shadow: var(--mns-shadow);
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 52px) clamp(64px, 9vw, 108px);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy {
+      text-align: center;
+    }
+    .hero-copy .mns-script-line {
+      color: var(--mns-sun); /* 5.27:1 AA on --mns-brand-deep ocean backdrop */
+    }
+    .hero-copy h1 {
+      font-weight: 800;
+      font-size: var(--mns-text-hero);
+      text-transform: uppercase;
+      line-height: 1.06;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 16px rgba(var(--mns-brand-deep-rgb), 0.45);
+    }
+    .hero-copy h1 #heroTitleAccent {
+      display: block;
+      color: var(--mns-sun);
+    }
+    .hero-sub {
+      margin: 14px auto 24px;
+      max-width: 42ch;
+      color: var(--mns-sky-soft);
+      font-weight: 600;
+      font-size: clamp(0.97rem, 1.15vw, 1.125rem);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .hero-scene {
+      width: min(100%, 520px);
+      border-radius: var(--mns-r-card);
+      overflow: hidden;
+      border: 5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--mns-shadow);
+      background: var(--mns-sky-soft);
+    }
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .hero-dot {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: var(--mns-r-circle);
+      border: 4px solid var(--mns-sun);
+      background: var(--mns-sky-soft);
+      box-shadow: var(--mns-shadow);
+      display: grid;
+      place-items: center;
+      animation: mns-bob 5.2s ease-in-out infinite;
+    }
+    .hero-dot:nth-child(2) {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 12px;
+      animation-delay: 0.9s;
+    }
+    .hero-dot:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+    .hero-dot::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 2px dashed var(--mns-sun);
+      border-radius: var(--mns-r-circle);
+      opacity: 0.85;
+      pointer-events: none;
+      animation: mns-orbit 28s linear infinite;
+    }
+    .hero-wave-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      z-index: 1;
+      pointer-events: none;
+      line-height: 0;
+    }
+    .hero-wave-layer svg {
+      width: 100%;
+      height: clamp(54px, 8vw, 110px);
+    }
+    .hero-slide-controls {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .hero-slide-controls button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--mns-r-pill);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(var(--mns-brand-deep-rgb), 0.72);
+      color: var(--mns-white);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+    .hero-slide-controls button:hover {
+      background: var(--mns-sun);
+      border-color: var(--mns-sun);
+      color: var(--mns-brand-deep);
+    }
+    .hero-slide-status {
+      padding: 5px 12px;
+      border-radius: var(--mns-r-pill);
+      background: rgba(var(--mns-brand-deep-rgb), 0.65);
+      font-weight: 700;
+      font-size: var(--mns-text-xs);
+    }
+
+    /* Promises Grid (Storybook Cutout) */
+    .promises-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .promise-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .promise-card::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 52px;
+      height: 52px;
+      background: var(--mns-white);
+      opacity: 0.82;
+      pointer-events: none;
+      -webkit-mask: var(--mns-deco-rings) center / contain no-repeat;
+      mask: var(--mns-deco-rings) center / contain no-repeat;
+    }
+    .promise-art {
+      aspect-ratio: 16 / 10;
+      background: var(--mns-sky-soft);
+      overflow: hidden;
+    }
+    .promise-art svg {
+      width: 100%;
+      height: 100%;
+    }
+    .promise-body {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 12px 14px;
+      align-items: center;
+      padding: 22px;
+    }
+    .promise-ico {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--mns-sky-soft);
+      color: var(--mns-brand-deep);
+    }
+    .promise-body h3 {
+      font-size: var(--mns-text-card);
+      color: var(--mns-brand-deep);
+    }
+    .promise-body p {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--mns-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4-Step Cutout Learning Journey (Storybook Cutout) */
+    .journey {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 28px;
+      padding-top: 12px;
+    }
+    .journey-step {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+    .journey-disc {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 158px;
+      aspect-ratio: 1;
+      border-radius: var(--mns-r-circle);
+      background: var(--disc-bg, var(--mns-sky));
+      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.58), var(--mns-shadow-sm);
+    }
+    .journey-disc::before {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: -12px;
+      width: 46px;
+      height: 46px;
+      background: var(--disc-ring, var(--mns-brand));
+      opacity: 0.72;
+      -webkit-mask: var(--mns-deco-rings) center / contain no-repeat;
+      mask: var(--mns-deco-rings) center / contain no-repeat;
+    }
+    .journey-num {
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--mns-r-circle);
+      background: var(--disc-ring, var(--mns-brand));
+      color: var(--mns-white);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      box-shadow: 0 0 0 4px var(--mns-white);
+    }
+    .journey-step h3 {
+      margin-top: 14px;
+      color: var(--mns-brand-deep);
+      font-size: 1.2rem;
+    }
+    .journey-step p {
+      max-width: 24ch;
+      margin: 6px 0 0;
+      color: var(--mns-muted);
+      font-size: 0.9375rem;
+    }
+    .journey-step--mint { --disc-bg: var(--mns-mint); --disc-ring: var(--mns-ring-mint); }
+    .journey-step--sun { --disc-bg: var(--mns-sun-soft); --disc-ring: var(--mns-ring-sun); }
+    .journey-step--sky { --disc-bg: var(--mns-sky); --disc-ring: var(--mns-ring-ocean); }
+    .journey-step--rose { --disc-bg: var(--mns-sky-soft); --disc-ring: var(--mns-ring-rose); }
+
+    /* Organic 4-Blob Intro Collage (Classic Compact) */
+    .compact-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--mns-ink);
+    }
+    .check-badge {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      flex: none;
+      border: 2px solid var(--mns-brand);
+      border-radius: var(--mns-r-circle);
+      color: var(--mns-brand);
+      background: var(--mns-white);
+    }
+    .blob-collage {
+      position: relative;
+      aspect-ratio: 1 / 0.9;
+      width: min(100%, 480px);
+      margin-inline: auto;
+    }
+    .blob-tile {
+      position: absolute;
+      overflow: hidden;
+      border: 6px solid var(--mns-sun);
+      background: var(--mns-sky-soft);
+      box-shadow: var(--mns-shadow);
+    }
+    .blob-tile svg { width: 100%; height: 100%; }
+    .blob-tile--1 { left: 0; top: 4%; width: 45%; height: 42%; border-radius: 58% 42% 54% 46% / 52% 56% 44% 48%; }
+    .blob-tile--2 { right: 0; top: 0; width: 43%; height: 40%; border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%; }
+    .blob-tile--3 { left: 15%; top: 24%; width: 64%; height: 50%; border-radius: 40% 60% 52% 48% / 56% 44% 56% 44%; z-index: 2; }
+    .blob-tile--4 { right: 2%; bottom: 0; width: 45%; height: 40%; border-radius: 54% 46% 60% 40% / 44% 58% 42% 56%; z-index: 3; }
+
+    /* Numbered Interactive Program Slider (Classic Compact) */
+    .prog-slide {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .prog-slide.is-active { display: grid; }
+    .prog-copy { position: relative; padding: 16px 0; }
+    .prog-num {
+      position: absolute;
+      left: -6px;
+      top: -32px;
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: clamp(6.5rem, 14vw, 12rem);
+      line-height: 1;
+      color: var(--mns-brand);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .prog-copy > *:not(.prog-num) { position: relative; z-index: 1; }
+    .prog-copy h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); color: var(--mns-brand-deep); margin-bottom: 12px; }
+    .prog-copy p { color: var(--mns-muted); max-width: 44ch; margin-bottom: 22px; }
+    .prog-fan {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      max-width: 560px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .prog-photo {
+      position: absolute;
+      overflow: hidden;
+      border: 6px solid var(--mns-white);
+      border-radius: var(--mns-r-photo);
+      box-shadow: var(--mns-shadow);
+      background: var(--mns-sky-soft);
+      transition: transform 0.45s var(--mns-ease);
+    }
+    .prog-photo svg { width: 100%; height: 100%; }
+    .prog-photo--1 { top: 0; left: 12%; width: 76%; height: 76%; }
+    .prog-photo--2 { bottom: 0; left: 0; width: 46%; height: 52%; transform: rotate(-4deg); }
+    .prog-photo--3 { right: 0; bottom: 4%; width: 40%; height: 46%; transform: rotate(3deg); }
+    .prog-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .prog-nav button {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border: 2px solid var(--mns-line);
+      border-radius: var(--mns-r-pill);
+      background: var(--mns-white);
+      color: var(--mns-muted);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+    }
+    .prog-nav button[aria-current="true"] {
+      background: var(--mns-primary);
+      border-color: var(--mns-brand);
+      color: var(--mns-brand-deep);
+    }
+
+    /* 5-Tile Scalloped Activity Bento Mosaic (Storybook Cutout) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .bento-tile {
+      --tile-accent: var(--mns-brand);
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      border-radius: var(--mns-r-card);
+      background: var(--mns-brand-deep);
+      box-shadow: var(--mns-shadow);
+      isolation: isolate;
+    }
+    .bento-tile--1 { min-height: 300px; border-radius: 120px 120px 26px 26px; }
+    .bento-tile--2 { --tile-accent: var(--mns-ring-sun); border-radius: 26px 26px 26px 76px; }
+    .bento-tile--3 { --tile-accent: var(--mns-ring-ocean); border-radius: 76px 26px 26px 26px; }
+    .bento-tile--4 { --tile-accent: var(--mns-ring-rose); border-radius: 26px 76px 26px 26px; }
+    .bento-tile--5 { --tile-accent: var(--mns-ring-mint); border-radius: 26px 26px 76px 26px; }
+    .bento-tile svg.bento-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s var(--mns-ease);
+    }
+    .bento-tile:hover svg.bento-bg { transform: scale(1.05); }
+    .bento-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(var(--mns-brand-deep-rgb), 0.05) 35%, rgba(var(--mns-brand-deep-rgb), 0.88) 100%);
+    }
+    .bento-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 2;
+      padding: 20px 64px 20px 22px;
+      color: var(--mns-white);
+    }
+    .bento-tag {
+      display: inline-flex;
+      margin: 0 0 8px;
+      padding: 4px 12px;
+      border-radius: var(--mns-r-pill);
+      background: var(--tile-accent);
+      color: var(--mns-white);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .bento-content h3 {
+      font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+      color: var(--mns-white);
+    }
+    .bento-go {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--mns-r-circle);
+      background: var(--mns-white);
+      color: var(--tile-accent);
+    }
+
+    /* Circular Teachers Carousel + Leadership Groups */
+    .carousel {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 18px 8px 10px;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track .mns-teacher {
+      flex: 0 0 76%;
+      scroll-snap-align: start;
+    }
+    .round-btn {
+      display: none;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--mns-brand);
+      border-radius: var(--mns-r-circle);
+      background: var(--mns-white);
+      color: var(--mns-brand-deep);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .round-btn:hover {
+      background: var(--mns-primary);
+      color: var(--mns-ink);
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .group-card {
+      padding: 20px 14px;
+      text-align: center;
+    }
+    .group-card b {
+      display: block;
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: 2.25rem;
+      line-height: 1.05;
+      color: var(--mns-brand);
+    }
+    .group-card span {
+      display: block;
+      font-size: var(--mns-text-xs);
+      font-weight: 700;
+      color: var(--mns-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .group-card h4 {
+      margin-top: 6px;
+      color: var(--mns-brand-deep);
+      font-size: 1.05rem;
+    }
+
+    /* News Cards, Notices Panel & Public Docs Panel */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .news-card {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+      align-content: start;
+    }
+    .news-thumb {
+      border-radius: var(--mns-r-thumb);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--mns-sky-soft);
+    }
+    .news-thumb svg { width: 100%; height: 100%; }
+    .news-meta {
+      margin: 0;
+      font-size: var(--mns-text-sm);
+      color: var(--mns-muted);
+      font-weight: 600;
+    }
+    .news-meta b { color: var(--mns-brand); }
+    .news-card h3 {
+      font-size: 1.25rem;
+      color: var(--mns-brand-deep);
+    }
+    .news-card p {
+      margin: 0;
+      color: var(--mns-muted);
+      font-size: 0.94rem;
+    }
+
+    .notices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .notice-list { display: grid; gap: 12px; }
+    .notice-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px 12px 12px;
+      border: 2px solid transparent;
+      border-radius: 22px;
+      background: var(--mns-white);
+      color: var(--mns-ink);
+      transition: transform 0.3s var(--mns-ease), border-color 0.2s, box-shadow 0.3s var(--mns-ease);
+    }
+    .notice-row:hover {
+      transform: translateX(5px);
+      border-color: var(--mns-brand);
+      box-shadow: var(--mns-shadow-sm);
+    }
+    .notice-date {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: var(--mns-r-date);
+      background: var(--mns-sun);
+      color: var(--mns-brand-deep);
+      text-align: center;
+    }
+    .notice-date b { font-family: var(--mns-font-head); font-weight: 800; font-size: 1.45rem; line-height: 1; }
+    .notice-date small { font-size: 0.72rem; font-weight: 700; }
+    .notice-title { font-family: var(--mns-font-head); font-weight: 800; color: var(--mns-brand-deep); font-size: 1.02rem; }
+
+    .public-panel {
+      padding: clamp(24px, 3.8vw, 44px);
+      border: 2px solid rgba(var(--mns-brand-rgb), 0.32);
+      border-left: 10px solid var(--mns-brand);
+      border-radius: var(--mns-r-card);
+      background: linear-gradient(135deg, var(--mns-sky-soft) 0%, var(--mns-white) 72%);
+      box-shadow: var(--mns-shadow);
+    }
+    .doc-list { display: grid; gap: 10px; margin: 18px 0 20px; }
+    .doc-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 18px;
+      border: 2px solid var(--mns-line);
+      border-radius: var(--mns-r-thumb);
+      background: var(--mns-white);
+    }
+    .doc-list time { font-size: var(--mns-text-sm); font-weight: 700; color: var(--mns-muted); }
+    .doc-list a { font-family: var(--mns-font-head); font-weight: 800; color: var(--mns-brand-deep); }
+
+    /* Parent Voices Stage */
+    .voice-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 960px;
+      margin-inline: auto;
+      align-items: center;
+    }
+    .voice-stage {
+      position: relative;
+      padding: clamp(28px, 4.5vw, 52px);
+      border-radius: var(--mns-r-panel);
+      background: var(--mns-sky-soft);
+    }
+    .voice-item { display: none; margin: 0; }
+    .voice-item.is-active { display: block; }
+    .voice-item blockquote {
+      margin: 0 0 22px;
+      font-family: var(--mns-font-head);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      line-height: 1.48;
+      color: var(--mns-brand-deep);
+    }
+    .voice-item figcaption {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      color: var(--mns-brand);
+    }
+    .voice-item figcaption small {
+      display: block;
+      font-family: var(--mns-font-body);
+      font-weight: 600;
+      color: var(--mns-muted);
+    }
+    .voice-avatar {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: var(--mns-r-circle);
+      background: var(--mns-sun);
+      color: var(--mns-brand-deep);
+      border: 3px solid var(--mns-white);
+    }
+    .voice-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+    .voice-dots button {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid var(--mns-brand);
+      border-radius: var(--mns-r-circle);
+      background: transparent;
+    }
+    .voice-dots button::before { content: ""; position: absolute; inset: -10px; }
+    .voice-dots button[aria-current="true"] {
+      background: var(--mns-brand);
+      box-shadow: 0 0 0 5px var(--mns-sky);
+    }
+
+    /* Enrollment & Contact Panels */
+    .enroll-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .enroll-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 240px;
+    }
+    .enroll-art::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      aspect-ratio: 1;
+      border-radius: var(--mns-r-circle);
+      background: var(--mns-sun-soft);
+    }
+    .enroll-art > svg { position: relative; z-index: 1; width: min(260px, 82%); }
+    .speech-bubble {
+      display: inline-block;
+      margin: 16px 0 18px;
+      padding: 12px 24px;
+      border-radius: 22px 22px 22px 4px;
+      background: var(--mns-sun);
+      color: var(--mns-brand-deep);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      text-transform: uppercase;
+      transform: rotate(-1.5deg);
+    }
+    .contact-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+    }
+    .art-disc {
+      display: grid;
+      place-items: center;
+      width: 240px;
+      aspect-ratio: 1;
+      border-radius: var(--mns-r-circle);
+      background: var(--mns-primary);
+      box-shadow: 0 0 0 10px var(--mns-sun-soft);
+      overflow: hidden;
+    }
+    .float-badge {
+      position: absolute;
+      padding: 10px 16px;
+      border: 2px solid var(--mns-brand);
+      border-radius: 16px;
+      background: var(--mns-white);
+      color: var(--mns-brand-deep);
+      font-family: var(--mns-font-head);
+      font-weight: 800;
+      box-shadow: var(--mns-shadow-sm);
+    }
+    .float-badge--a { right: 4px; top: 8px; transform: rotate(5deg); }
+    .float-badge--b { left: 4px; bottom: 8px; transform: rotate(-5deg); }
+    .form-note { margin: 0; font-weight: 700; min-height: 1.4em; }
+    .form-note.is-ok { color: var(--mns-success); }
+    .form-note.is-err { color: var(--mns-error); }
+
+    /* Token Specimen Strip */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      padding: 14px;
+      border-radius: var(--mns-r-card);
+      border: 2px solid var(--mns-line);
+      background: var(--mns-white);
+    }
+    .swatch-chip {
+      height: 54px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(var(--mns-brand-deep-rgb), 0.14);
+    }
+    .swatch b { display: block; font-family: var(--mns-font-head); color: var(--mns-brand-deep); font-size: 0.95rem; }
+    .swatch code { font-size: 0.78rem; color: var(--mns-muted); }
+
+    /* Footer helpers */
+    .footer-brand { text-align: center; }
+    .footer-brand .mns-brand-badge { margin: 0 auto 14px; }
+    .footer-list { display: grid; gap: 10px; }
+    .footer-contact li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+    .footer-contact svg { flex: none; margin-top: 4px; color: var(--mns-brand-deep); }
+
+    /* Mobile-First Responsive Upgrades */
+    @media (min-width: 480px) {
+      .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .specimen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) {
+      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .doc-list li { flex-direction: row; align-items: baseline; gap: 16px; }
+      .carousel-track .mns-teacher { flex-basis: calc((100% - 24px) / 2); }
+      .round-btn { display: grid; }
+      .carousel { grid-template-columns: auto 1fr auto; }
+      .notice-date { width: 66px; height: 66px; }
+      .specimen-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .promises-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-tile--1 { grid-column: 1 / -1; }
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 36px; }
+      .hero-copy { text-align: left; }
+      .hero-sub { margin-inline: 0; }
+      .hero-actions { justify-content: flex-start; }
+      .hero-dots { justify-content: flex-start; }
+      .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .journey::before {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        top: 90px;
+        border-top: 3px dashed rgba(var(--mns-brand-rgb), 0.36);
+      }
+      .compact-intro-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
+      .prog-slide.is-active { grid-template-columns: 5fr 7fr; gap: 44px; }
+      .prog-nav { justify-content: flex-end; }
+      .notices-grid { grid-template-columns: 5fr 7fr; gap: 42px; }
+      .voice-wrap { grid-template-columns: 1fr auto; gap: 36px; }
+      .voice-dots { flex-direction: column; }
+      .enroll-grid { grid-template-columns: 5fr 6fr; gap: 44px; }
+      .contact-grid { grid-template-columns: 1.25fr 1fr; gap: 44px; }
+      .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .specimen-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .mns-brand-label { display: none; }
+      .bento-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(215px, 1fr));
+      }
+      .bento-tile--1 {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span 2;
+        border-radius: 190px 190px 26px 26px;
+      }
+      .carousel-track .mns-teacher { flex-basis: calc((100% - 72px) / 4); }
+      .groups-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <a class="mns-skip-link mns-sr-only" href="#main">Bỏ qua điều hướng</a>
+
+  <!-- Interactive Layout Mode Bar -->
+  <div class="demo-bar" role="region" aria-label="Chuyển chế độ bố cục">
+    <div class="mns-wrap demo-bar__in">
+      <div class="demo-bar__meta">
+        <span class="demo-pill">mam-non-storybook-ui v2.0</span>
+        <span>Chế độ đang xem: <strong id="modeReadout">Storybook Cutout (1333px)</strong></span>
+      </div>
+      <div class="demo-switcher" role="group" aria-label="Chọn chế độ bố cục">
+        <button type="button" data-set-layout="storybook" aria-pressed="true">Storybook Cutout (1333px)</button>
+        <button type="button" data-set-layout="compact" aria-pressed="false">Classic Compact (1200px)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Utility Topbar -->
+  <div class="mns-topbar">
+    <div class="mns-wrap mns-topbar-in">
+      <p class="mns-topbar-item mns-topbar-address">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>128 Đường Hoa Cúc, Quận Hải Châu, Đà Nẵng</span>
+      </p>
+      <div class="mns-topbar-right">
+        <p class="mns-topbar-item mns-topbar-contact">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <a href="mailto:lienhe@mnnangmai.example.vn">lienhe@mnnangmai.example.vn</a>
+        </p>
+        <p class="mns-topbar-item mns-topbar-contact">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9.1 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2.9Z"/></svg>
+          <a href="tel:02363000303">0236-300-0303</a>
+        </p>
+        <a class="mns-topbar-login" href="#lien-he">Tuyển sinh</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Sky Navbar with Overhanging Sun Crest -->
+  <header class="mns-header">
+    <div class="mns-wrap mns-navbar-in">
+      <a class="mns-brand" href="#main" aria-label="Trường Mầm non Nắng Mai — Trang chủ">
+        <span class="mns-brand-badge">
+          <svg width="68" height="68" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="24" fill="#fff0b8" stroke="#24597d" stroke-width="3"/>
+            <path d="M40 10v8M40 62v8M10 40h8M62 40h8M19 19l6 6M55 55l6 6M61 19l-6 6M25 55l-6 6" stroke="#24597d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M28 45c2.5 5 7 8 12 8s9.5-3 12-8" stroke="#326f97" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="33" cy="36" r="3" fill="#24597d"/>
+            <circle cx="47" cy="36" r="3" fill="#24597d"/>
+          </svg>
+        </span>
+        <span class="mns-brand-label">Mầm non Nắng Mai<small>Hải Châu, Đà Nẵng</small></span>
+      </a>
+
+      <nav class="mns-nav" id="site-nav" aria-label="Menu chính">
+        <a href="#main" class="is-active" aria-current="page">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#gia-tri">Chương trình</a>
+        <a href="#doi-ngu">Đội ngũ</a>
+        <a href="#tin-tuc">Tin tức</a>
+        <a href="#lien-he">Liên hệ</a>
+        <a href="#tokens">Tokens</a>
+      </nav>
+
+      <button class="mns-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="mns-sr-only">Mở menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 40px-Radius Sky Storybook Hero -->
+    <section class="hero-wrap" aria-label="Giới thiệu nổi bật">
+      <div class="mns-wrap">
+        <div class="hero-stage">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="mns-script-line">Gieo mầm yêu thương mỗi sáng mai</p>
+              <h1 id="heroTitle"><span id="heroTitleLead">Trường Mầm non </span><span id="heroTitleAccent">Nắng Mai</span></h1>
+              <p class="hero-sub" id="heroSub">Ngôi nhà cổ tích tràn ngập nắng gió Đà Nẵng, nơi các bé từ 12 tháng đến 6 tuổi tự do khám phá, sáng tạo và lớn khôn hạnh phúc.</p>
+              <div class="hero-actions">
+                <a class="mns-btn mns-btn--light" href="#tuyen-sinh">
+                  <span>Đăng ký tham quan</span>
+                  <span class="mns-btn-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+                </a>
+                <a class="mns-btn mns-btn--solid" href="#gia-tri">
+                  <span>Khám phá chương trình</span>
+                  <span class="mns-btn-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+                </a>
+              </div>
+              <div class="hero-dots" aria-hidden="true">
+                <span class="hero-dot">
+                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="10" fill="#ffd449"/><path d="M16 52c2-10 8-15 16-15s14 5 16 15" fill="#326f97"/><circle cx="29" cy="23" r="1.8" fill="#1f3b4d"/><circle cx="35" cy="23" r="1.8" fill="#1f3b4d"/></svg>
+                </span>
+                <span class="hero-dot">
+                  <svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M10 42a22 22 0 0 1 44 0" stroke="#ffd449" stroke-width="6" stroke-linecap="round"/><path d="M18 42a14 14 0 0 1 28 0" stroke="#e1f0d9" stroke-width="6" stroke-linecap="round"/><rect x="18" y="42" width="28" height="12" rx="6" fill="#326f97"/></svg>
+                </span>
+                <span class="hero-dot">
+                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" fill="#e1f0d9"/><path d="M22 34c4-10 16-10 20 0" stroke="#24597d" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="40" r="5" fill="#ffd449"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-art">
+              <div class="hero-scene">
+                <svg viewBox="0 0 560 360" fill="none" role="img" aria-label="Minh họa ngôi trường Mầm non Nắng Mai ngập nắng và cầu vồng">
+                  <rect width="560" height="360" fill="#eaf7ff"/>
+                  <circle cx="468" cy="76" r="42" fill="#ffd449"/>
+                  <circle cx="468" cy="76" r="56" stroke="#ffd449" stroke-width="4" stroke-dasharray="8 10"/>
+                  <path d="M84 260a196 196 0 0 1 392 0" stroke="#bfe3ff" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M114 260a166 166 0 0 1 332 0" stroke="#fff0b8" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M144 260a136 136 0 0 1 272 0" stroke="#e1f0d9" stroke-width="12" stroke-linecap="round"/>
+                  <ellipse cx="110" cy="84" rx="44" ry="20" fill="#ffffff"/>
+                  <ellipse cx="146" cy="80" rx="34" ry="18" fill="#ffffff"/>
+                  <ellipse cx="320" cy="64" rx="38" ry="16" fill="#ffffff"/>
+                  <path d="M0 286 Q140 248 280 278 T560 270 V360 H0 Z" fill="#e1f0d9"/>
+                  <rect x="176" y="168" width="208" height="118" rx="22" fill="#ffffff" stroke="#326f97" stroke-width="5"/>
+                  <path d="M158 178 280 104 402 178Z" fill="#ffd449" stroke="#24597d" stroke-width="5" stroke-linejoin="round"/>
+                  <rect x="252" y="218" width="56" height="68" rx="24" fill="#bfe3ff" stroke="#24597d" stroke-width="4"/>
+                  <circle cx="216" cy="218" r="18" fill="#bde9ff" stroke="#326f97" stroke-width="4"/>
+                  <circle cx="344" cy="218" r="18" fill="#bde9ff" stroke="#326f97" stroke-width="4"/>
+                  <circle cx="280" cy="148" r="13" fill="#ffffff" stroke="#24597d" stroke-width="3.5"/>
+                  <g transform="translate(88 226)">
+                    <circle cx="22" cy="18" r="15" fill="#ffd449" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="7" y="34" width="30" height="34" rx="14" fill="#326f97" stroke="#ffffff" stroke-width="4"/>
+                  </g>
+                  <g transform="translate(426 226)">
+                    <circle cx="22" cy="18" r="15" fill="#fff0b8" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="7" y="34" width="30" height="34" rx="14" fill="#24597d" stroke="#ffffff" stroke-width="4"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="hero-slide-controls">
+                <button type="button" id="heroPrev" aria-label="Thông điệp trước">‹</button>
+                <span class="hero-slide-status mns-tabular" id="heroStatus" aria-live="polite">1 / 3</span>
+                <button type="button" id="heroNext" aria-label="Thông điệp tiếp theo">›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-wave-layer" aria-hidden="true">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+              <path d="M0 54 C240 112 460 12 720 62 C980 112 1220 26 1440 68 V120 H0 Z" fill="#bfe3ff" fill-opacity="0.38"/>
+              <path d="M0 78 C300 28 560 116 880 64 C1120 24 1300 92 1440 72 V120 H0 Z" fill="#f8fcff" fill-opacity="0.95"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sweeping 200px-Corner Stats Strip -->
+    <section class="mns-section" aria-label="Con số nổi bật">
+      <div class="mns-stats-panel">
+        <div class="mns-stats-in">
+          <div class="mns-stat">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffffff"/><path d="M24 36s10-7.5 10-15a10 10 0 1 0-20 0c0 7.5 10 15 10 15Z" fill="#ffd449" stroke="#24597d" stroke-width="2.5"/><circle cx="24" cy="21" r="3.5" fill="#24597d"/></svg>
+            <p><b class="mns-tabular" data-count="2" data-pad="2">02</b><span>Cơ sở xanh tại Đà Nẵng</span></p>
+          </div>
+          <div class="mns-stat">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffffff"/><circle cx="24" cy="19" r="7" fill="#ffd449" stroke="#24597d" stroke-width="2.5"/><path d="M13 36c1.5-6.5 5.5-10 11-10s9.5 3.5 11 10" stroke="#24597d" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <p><b class="mns-tabular" data-count="360">360</b><span>Bé đang học tập hạnh phúc</span></p>
+          </div>
+          <div class="mns-stat">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffffff"/><rect x="12" y="14" width="24" height="17" rx="4" fill="#e1f0d9" stroke="#24597d" stroke-width="2.5"/><path d="M18 35h12" stroke="#24597d" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <p><b class="mns-tabular" data-count="14">14</b><span>Lớp học tràn ánh sáng tự nhiên</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORYBOOK CUTOUT SIGNATURE: Quick Topic Pills + Promises + 4-Step Journey -->
+    <section class="mns-section only-storybook" id="gioi-thieu">
+      <div class="mns-wrap">
+        <nav class="mns-quick-nav" aria-label="Khám phá nhanh">
+          <span class="mns-quick-nav__label" aria-hidden="true">Khám phá nhanh · Chế độ Storybook Cutout</span>
+          <a class="mns-quick-pill" href="#tin-tuc" style="--pill-color: var(--mns-ring-ocean);">
+            <span class="mns-quick-pill__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 19h16M4 11h16M4 5h10"/></svg></span>
+            Tin tức
+          </a>
+          <a class="mns-quick-pill" href="#gia-tri" style="--pill-color: var(--mns-ring-sun);">
+            <span class="mns-quick-pill__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+            Chương trình
+          </a>
+          <a class="mns-quick-pill" href="#cong-khai" style="--pill-color: var(--mns-ring-rose);">
+            <span class="mns-quick-pill__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></span>
+            Công khai
+          </a>
+          <a class="mns-quick-pill" href="#hoat-dong" style="--pill-color: var(--mns-ring-mint);">
+            <span class="mns-quick-pill__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-4.6-9-9a5.2 5.2 0 0 1 9-3.5A5.2 5.2 0 0 1 21 12c-2 4.4-9 9-9 9Z"/></svg></span>
+            Hoạt động
+          </a>
+        </nav>
+
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Cam kết của Nắng Mai</h2>
+          <p>Ba giá trị đồng hành giúp mỗi ngày đến lớp của bé trở thành một chuyến phiêu lưu diệu kỳ.</p>
+        </header>
+
+        <div class="promises-grid">
+          <article class="mns-card promise-card">
+            <div class="promise-art">
+              <svg viewBox="0 0 360 225" fill="none"><rect width="360" height="225" fill="#eaf7ff"/><circle cx="180" cy="112" r="68" fill="#fff0b8"/><path d="M132 144 Q180 86 228 144" stroke="#326f97" stroke-width="8" stroke-linecap="round"/><circle cx="180" cy="96" r="22" fill="#ffd449" stroke="#24597d" stroke-width="4"/></svg>
+            </div>
+            <div class="promise-body">
+              <span class="promise-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg></span>
+              <h3>Lấy trẻ làm trung tâm</h3>
+              <p>Tôn trọng nhịp độ phát triển tự nhiên, khơi dậy trí tò mò thông qua vui chơi sáng tạo và trải nghiệm thực tế.</p>
+            </div>
+          </article>
+
+          <article class="mns-card promise-card">
+            <div class="promise-art">
+              <svg viewBox="0 0 360 225" fill="none"><rect width="360" height="225" fill="#e1f0d9"/><circle cx="180" cy="112" r="68" fill="#ffffff"/><path d="M180 150s-38-24-48-48a28 28 0 0 1 48-19 28 28 0 0 1 48 19c-10 24-48 48-48 48Z" fill="#ffd449" stroke="#24597d" stroke-width="4"/></svg>
+            </div>
+            <div class="promise-body">
+              <span class="promise-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.6-9-9a5.2 5.2 0 0 1 9-3.5A5.2 5.2 0 0 1 21 12c-2 4.4-9 9-9 9Z"/></svg></span>
+              <h3>Chăm sóc &amp; Yêu thương</h3>
+              <p>Thực đơn cân bằng dinh dưỡng theo tuần, cô giáo dịu dàng lắng nghe và kết nối chặt chẽ cùng phụ huynh.</p>
+            </div>
+          </article>
+
+          <article class="mns-card promise-card">
+            <div class="promise-art">
+              <svg viewBox="0 0 360 225" fill="none"><rect width="360" height="225" fill="#bfe3ff"/><circle cx="180" cy="112" r="68" fill="#eaf7ff"/><path d="M180 62 132 82v38c0 30 20 50 48 58 28-8 48-28 48-58V82l-48-20Z" fill="#e1f0d9" stroke="#24597d" stroke-width="4"/><path d="m162 114 12 12 26-26" stroke="#24597d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="promise-body">
+              <span class="promise-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <h3>An toàn &amp; Thân thiện</h3>
+              <p>Phòng học tràn ánh sáng, sân vườn phủ cây xanh, học cụ bo tròn đạt chuẩn an toàn mầm non quốc gia.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Step Cutout Learning Journey -->
+        <ol class="journey" aria-label="Hành trình 4 bước khám phá">
+          <li class="journey-step journey-step--mint">
+            <span class="journey-disc">
+              <svg class="mns-cutout" width="104" height="104" viewBox="0 0 104 104" fill="none" aria-hidden="true"><rect x="20" y="42" width="64" height="44" rx="12" fill="#bfe3ff" stroke="#24597d" stroke-width="3.5"/><path d="M14 48 52 18 90 48Z" fill="#ffd449" stroke="#24597d" stroke-width="3.5" stroke-linejoin="round"/><rect x="44" y="58" width="16" height="28" rx="8" fill="#ffffff"/></svg>
+              <span class="journey-num">1</span>
+            </span>
+            <h3>Ngôi trường xanh</h3>
+            <p>Sân chơi rợp bóng mát và không gian học mở gần gũi thiên nhiên.</p>
+          </li>
+          <li class="journey-step journey-step--sun">
+            <span class="journey-disc">
+              <svg class="mns-cutout" width="104" height="104" viewBox="0 0 104 104" fill="none" aria-hidden="true"><rect x="20" y="28" width="64" height="50" rx="12" fill="#ffffff" stroke="#24597d" stroke-width="3.5"/><path d="M52 28v50M30 44h14M60 44h14M30 56h14M60 56h14" stroke="#326f97" stroke-width="3.5" stroke-linecap="round"/></svg>
+              <span class="journey-num">2</span>
+            </span>
+            <h3>Cô và trò đọc sách</h3>
+            <p>Nuôi dưỡng ngôn ngữ và trí tưởng tượng qua những trang truyện tranh.</p>
+          </li>
+          <li class="journey-step journey-step--sky">
+            <span class="journey-disc">
+              <svg class="mns-cutout" width="104" height="104" viewBox="0 0 104 104" fill="none" aria-hidden="true"><circle cx="38" cy="40" r="14" fill="#ffd449" stroke="#24597d" stroke-width="3.5"/><circle cx="66" cy="40" r="14" fill="#e1f0d9" stroke="#24597d" stroke-width="3.5"/><path d="M20 76c3-13 11-18 18-18s15 5 18 18M48 76c3-13 11-18 18-18s15 5 18 18" stroke="#24597d" stroke-width="3.5" stroke-linecap="round"/></svg>
+              <span class="journey-num">3</span>
+            </span>
+            <h3>Cùng học, cùng chơi</h3>
+            <p>Trẻ sẻ chia, hợp tác và tự tin tỏa sáng bên bạn bè cùng trang lứa.</p>
+          </li>
+          <li class="journey-step journey-step--rose">
+            <span class="journey-disc">
+              <svg class="mns-cutout" width="104" height="104" viewBox="0 0 104 104" fill="none" aria-hidden="true"><circle cx="52" cy="52" r="24" fill="#fff0b8" stroke="#24597d" stroke-width="3.5"/><path d="M52 20v12M52 72v12M20 52h12M72 52h12" stroke="#326f97" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="52" r="8" fill="#326f97"/></svg>
+              <span class="journey-num">4</span>
+            </span>
+            <h3>Khám phá STEAM</h3>
+            <p>Thí nghiệm khoa học nhỏ, tạo hình nghệ thuật và vận động sáng tạo.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CLASSIC COMPACT SIGNATURE: Organic 4-Blob Collage + Numbered Program Slider -->
+    <section class="mns-section only-compact" id="gioi-thieu-compact">
+      <div class="mns-wrap compact-intro-grid">
+        <div>
+          <p class="mns-kicker">Chế độ Classic Compact · 1200px Wrap</p>
+          <h2 class="mns-section-title">Mầm non Nắng Mai</h2>
+          <p style="margin-top: 16px; color: var(--mns-muted);">Môi trường giáo dục ấm cúng và giàu sáng tạo dành cho trẻ từ 12 tháng đến 6 tuổi. Chúng tôi đồng hành cùng phụ huynh vun đắp nền tảng thể chất, cảm xúc và tư duy đầu đời vững chắc.</p>
+          <ul class="checklist">
+            <li><span class="check-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span>Đội ngũ giáo viên chuẩn mầm non, tận tâm</li>
+            <li><span class="check-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span>Chương trình học tích hợp trải nghiệm &amp; nghệ thuật</li>
+            <li><span class="check-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span>Không gian xanh an toàn, camera minh bạch</li>
+          </ul>
+          <a class="mns-btn mns-btn--outline" href="#doi-ngu">
+            <span>Gặp gỡ đội ngũ</span>
+            <span class="mns-btn-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="blob-collage" aria-hidden="true">
+          <div class="blob-tile blob-tile--1"><svg viewBox="0 0 200 180"><rect width="200" height="180" fill="#bfe3ff"/><circle cx="100" cy="90" r="44" fill="#ffd449"/></svg></div>
+          <div class="blob-tile blob-tile--2"><svg viewBox="0 0 200 180"><rect width="200" height="180" fill="#e1f0d9"/><path d="M40 130 Q100 40 160 130" stroke="#24597d" stroke-width="10" fill="none" stroke-linecap="round"/></svg></div>
+          <div class="blob-tile blob-tile--3"><svg viewBox="0 0 280 220"><rect width="280" height="220" fill="#eaf7ff"/><rect x="70" y="76" width="140" height="90" rx="18" fill="#ffffff" stroke="#326f97" stroke-width="5"/><path d="M56 86 140 34 224 86Z" fill="#ffd449" stroke="#24597d" stroke-width="5"/></svg></div>
+          <div class="blob-tile blob-tile--4"><svg viewBox="0 0 200 180"><rect width="200" height="180" fill="#fff0b8"/><circle cx="74" cy="90" r="24" fill="#326f97"/><circle cx="126" cy="90" r="24" fill="#bde9ff"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mns-section only-compact" aria-label="Chương trình học theo độ tuổi">
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Chương trình học</h2>
+          <p>Khơi mở sự tò mò và nuôi dưỡng năng lực riêng theo từng giai đoạn tuổi mầm non.</p>
+        </header>
+        <div id="programSlider">
+          <article class="prog-slide is-active">
+            <div class="prog-copy">
+              <span class="prog-num" aria-hidden="true">01</span>
+              <h3>Nhà trẻ (12 – 36 tháng)</h3>
+              <p>Tập trung phát triển giác quan, vận động thô – tinh, nếp sinh hoạt êm ái và cảm giác an toàn như vòng tay gia đình.</p>
+              <a class="mns-btn mns-btn--outline" href="#lien-he"><span>Tư vấn lớp Nhà trẻ</span><span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span></a>
+            </div>
+            <div class="prog-fan" aria-hidden="true">
+              <div class="prog-photo prog-photo--1"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#eaf7ff"/><circle cx="180" cy="120" r="64" fill="#ffd449"/></svg></div>
+              <div class="prog-photo prog-photo--2"><svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#e1f0d9"/><circle cx="120" cy="90" r="42" fill="#326f97"/></svg></div>
+              <div class="prog-photo prog-photo--3"><svg viewBox="0 0 220 160"><rect width="220" height="160" fill="#fff0b8"/><rect x="65" y="45" width="90" height="70" rx="18" fill="#24597d"/></svg></div>
+            </div>
+          </article>
+          <article class="prog-slide">
+            <div class="prog-copy">
+              <span class="prog-num" aria-hidden="true">02</span>
+              <h3>Mẫu giáo Mầm &amp; Chồi (3 – 4 tuổi)</h3>
+              <p>Học qua kể chuyện tương tác, âm nhạc vận động, vườn rau trải nghiệm và rèn kỹ năng tự lập tích cực mỗi ngày.</p>
+              <a class="mns-btn mns-btn--outline" href="#lien-he"><span>Tư vấn lớp Mầm – Chồi</span><span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span></a>
+            </div>
+            <div class="prog-fan" aria-hidden="true">
+              <div class="prog-photo prog-photo--1"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#e1f0d9"/><rect x="110" y="64" width="140" height="110" rx="26" fill="#326f97"/></svg></div>
+              <div class="prog-photo prog-photo--2"><svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#bfe3ff"/><circle cx="120" cy="90" r="44" fill="#ffd449"/></svg></div>
+              <div class="prog-photo prog-photo--3"><svg viewBox="0 0 220 160"><rect width="220" height="160" fill="#eaf7ff"/><circle cx="110" cy="80" r="34" fill="#24597d"/></svg></div>
+            </div>
+          </article>
+          <article class="prog-slide">
+            <div class="prog-copy">
+              <span class="prog-num" aria-hidden="true">03</span>
+              <h3>Mẫu giáo Lá — Hành trang lớp 1 (5 – 6 tuổi)</h3>
+              <p>Làm quen chữ cái, tư duy toán học STEAM, thuyết trình tự tin và tâm thế háo hức sẵn sàng bước vào bậc Tiểu học.</p>
+              <a class="mns-btn mns-btn--outline" href="#lien-he"><span>Tư vấn lớp Lá</span><span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span></a>
+            </div>
+            <div class="prog-fan" aria-hidden="true">
+              <div class="prog-photo prog-photo--1"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#fff0b8"/><path d="M90 175 180 65 270 175Z" fill="#326f97"/></svg></div>
+              <div class="prog-photo prog-photo--2"><svg viewBox="0 0 240 180"><rect width="240" height="180" fill="#eaf7ff"/><circle cx="120" cy="90" r="44" fill="#24597d"/></svg></div>
+              <div class="prog-photo prog-photo--3"><svg viewBox="0 0 220 160"><rect width="220" height="160" fill="#e1f0d9"/><circle cx="110" cy="80" r="34" fill="#ffd449"/></svg></div>
+            </div>
+          </article>
+          <div class="prog-nav" role="group" aria-label="Chọn khối lớp">
+            <button type="button" data-prog="0" aria-current="true">01</button>
+            <button type="button" data-prog="1">02</button>
+            <button type="button" data-prog="2">03</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED WAVE-SEAM SECTION: 12-Col Asymmetric Ocean/Sun/Mint/Sky Pillar Cards (7/5 · 5/7) -->
+    <section class="mns-section-seam" id="gia-tri" style="--mns-section-tint: var(--mns-tint-sun);">
+      <span class="mns-section-surface" aria-hidden="true"></span>
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Bốn trụ cột ươm mầm</h2>
+          <p>Lưới bất đối xứng 7/5 &amp; 5/7 kết hợp sắc xanh đại dương, vàng nắng, bạc hà và xanh trời trên nền giấy ô kẻ.</p>
+        </header>
+        <ul class="mns-values">
+          <li class="mns-value mns-value--ocean">
+            <span class="mns-value-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.6-9-9a5.2 5.2 0 0 1 9-3.5A5.2 5.2 0 0 1 21 12c-2 4.4-9 9-9 9Z"/></svg></span>
+            <h3>Yêu thương trọn vẹn</h3>
+            <p>Mỗi em bé đều được lắng nghe, tôn trọng cá tính và đón nhận bằng nụ cười mỗi sáng.</p>
+          </li>
+          <li class="mns-value mns-value--sun">
+            <span class="mns-value-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg></span>
+            <h3>Sáng tạo tự nhiên</h3>
+            <p>Khơi gợi trí tưởng tượng qua mỹ thuật, âm nhạc và dự án khám phá theo mùa.</p>
+          </li>
+          <li class="mns-value mns-value--mint">
+            <span class="mns-value-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>An toàn &amp; Xanh sạch</h3>
+            <p>Bếp ăn một chiều chuẩn dinh dưỡng, sân vườn nhiều cây xanh thoáng mát.</p>
+          </li>
+          <li class="mns-value mns-value--sky">
+            <span class="mns-value-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+            <h3>Kết nối gia đình</h3>
+            <p>Cập nhật nhật ký hoạt động mỗi ngày, đồng hành cùng ba mẹ nuôi dưỡng hạnh phúc.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STORYBOOK CUTOUT SIGNATURE: 5-Tile Scalloped Bento Mosaic -->
+    <section class="mns-section-seam only-storybook" id="hoat-dong" style="--mns-section-tint: var(--mns-tint-mint);">
+      <span class="mns-section-surface" aria-hidden="true"></span>
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Hoạt động của các bé</h2>
+          <p>Lưới Bento 5 ô bo vòm cổ tích lưu giữ khoảnh khắc vui học ngập tràn tiếng cười tại Nắng Mai.</p>
+        </header>
+        <div class="bento-grid">
+          <article class="bento-tile bento-tile--1">
+            <svg class="bento-bg" viewBox="0 0 480 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="420" fill="#bfe3ff"/><circle cx="240" cy="150" r="90" fill="#ffd449"/><path d="M0 310 Q140 250 260 300 T480 280 V420 H0 Z" fill="#e1f0d9"/></svg>
+            <div class="bento-content">
+              <p class="bento-tag">Trải nghiệm thiên nhiên</p>
+              <h3>Một ngày làm bác nông dân nhí tại vườn rau Nắng Mai</h3>
+            </div>
+            <span class="bento-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </article>
+          <article class="bento-tile bento-tile--2">
+            <svg class="bento-bg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#fff0b8"/><circle cx="160" cy="100" r="56" fill="#326f97"/></svg>
+            <div class="bento-content"><p class="bento-tag">Âm nhạc</p><h3>Giai điệu tuổi thơ</h3></div>
+            <span class="bento-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </article>
+          <article class="bento-tile bento-tile--3">
+            <svg class="bento-bg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#eaf7ff"/><rect x="80" y="54" width="160" height="110" rx="24" fill="#ffd449"/></svg>
+            <div class="bento-content"><p class="bento-tag">Tạo hình</p><h3>Xưởng màu sáng tạo</h3></div>
+            <span class="bento-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </article>
+          <article class="bento-tile bento-tile--4">
+            <svg class="bento-bg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#bde9ff"/><circle cx="160" cy="100" r="56" fill="#e1f0d9"/></svg>
+            <div class="bento-content"><p class="bento-tag">Hội thi</p><h3>Rung chuông vàng nhí</h3></div>
+            <span class="bento-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </article>
+          <article class="bento-tile bento-tile--5">
+            <svg class="bento-bg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#e1f0d9"/><circle cx="160" cy="100" r="56" fill="#ffd449"/></svg>
+            <div class="bento-content"><p class="bento-tag">Vận động</p><h3>Ngày hội thể thao bé khỏe</h3></div>
+            <span class="bento-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED: Circular Leadership & Teachers Carousel (+ 5-Group Org Cards in Compact) -->
+    <section class="mns-section" id="doi-ngu">
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Ban giám hiệu &amp; Đội ngũ</h2>
+          <p>Những người cô dịu dàng, giàu kinh nghiệm luôn nâng bước tuổi thơ của các bé mỗi ngày.</p>
+        </header>
+
+        <div class="carousel">
+          <button class="round-btn" type="button" id="teacherPrev" aria-label="Giáo viên trước">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5"/><path d="m11 19-7-7 7-7"/></svg>
+          </button>
+          <div class="carousel-track" id="teacherTrack" tabindex="0" aria-label="Danh sách ban giám hiệu và giáo viên">
+            <article class="mns-teacher">
+              <span class="mns-teacher-photo"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bfe3ff"/><circle cx="100" cy="78" r="34" fill="#fff0b8" stroke="#24597d" stroke-width="4"/><path d="M46 178c6-34 26-52 54-52s48 18 54 52" fill="#326f97"/></svg></span>
+              <h3>Cô Lê Minh Châu</h3>
+              <p>Hiệu trưởng nhà trường</p>
+            </article>
+            <article class="mns-teacher">
+              <span class="mns-teacher-photo"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e1f0d9"/><circle cx="100" cy="78" r="34" fill="#fff0b8" stroke="#24597d" stroke-width="4"/><path d="M46 178c6-34 26-52 54-52s48 18 54 52" fill="#24597d"/></svg></span>
+              <h3>Cô Nguyễn Thảo Vy</h3>
+              <p>Phó Hiệu trưởng chuyên môn</p>
+            </article>
+            <article class="mns-teacher">
+              <span class="mns-teacher-photo"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff0b8"/><circle cx="100" cy="78" r="34" fill="#eaf7ff" stroke="#24597d" stroke-width="4"/><path d="M46 178c6-34 26-52 54-52s48 18 54 52" fill="#326f97"/></svg></span>
+              <h3>Cô Trần Bảo Ngọc</h3>
+              <p>Tổ trưởng chuyên môn Khối Lá</p>
+            </article>
+            <article class="mns-teacher">
+              <span class="mns-teacher-photo"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#bde9ff"/><circle cx="100" cy="78" r="34" fill="#fff0b8" stroke="#24597d" stroke-width="4"/><path d="M46 178c6-34 26-52 54-52s48 18 54 52" fill="#24597d"/></svg></span>
+              <h3>Cô Phạm Gia Hân</h3>
+              <p>Giáo viên chủ nhiệm Khối Chồi</p>
+            </article>
+            <article class="mns-teacher">
+              <span class="mns-teacher-photo"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#eaf7ff"/><circle cx="100" cy="78" r="34" fill="#fff0b8" stroke="#24597d" stroke-width="4"/><path d="M46 178c6-34 26-52 54-52s48 18 54 52" fill="#326f97"/></svg></span>
+              <h3>Cô Đỗ Khánh Linh</h3>
+              <p>Giáo viên chủ nhiệm Khối Mầm</p>
+            </article>
+          </div>
+          <button class="round-btn" type="button" id="teacherNext" aria-label="Giáo viên tiếp theo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <ul class="groups-grid only-compact" aria-label="Các tổ chuyên môn">
+          <li class="mns-card group-card"><b class="mns-tabular">03</b><span>Thành viên</span><h4>Ban Giám hiệu</h4></li>
+          <li class="mns-card group-card"><b class="mns-tabular">08</b><span>Giáo viên</span><h4>Tổ Nhà trẻ</h4></li>
+          <li class="mns-card group-card"><b class="mns-tabular">10</b><span>Giáo viên</span><h4>Tổ Mẫu giáo Mầm</h4></li>
+          <li class="mns-card group-card"><b class="mns-tabular">12</b><span>Giáo viên</span><h4>Tổ Chồi – Lá</h4></li>
+          <li class="mns-card group-card"><b class="mns-tabular">09</b><span>Nhân viên</span><h4>Tổ Nuôi dưỡng</h4></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SHARED: News Grid (24px Cards) + Split Notices Panel (40px) + Public Docs -->
+    <section class="mns-section" id="tin-tuc">
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Tin tức &amp; Hoạt động</h2>
+          <p>Cập nhật sự kiện, trải nghiệm và những câu chuyện đáng yêu mỗi tuần tại trường.</p>
+        </header>
+        <div class="news-grid">
+          <article class="mns-card news-card">
+            <div class="news-thumb"><svg viewBox="0 0 360 270"><rect width="360" height="270" fill="#bfe3ff"/><circle cx="180" cy="128" r="62" fill="#ffd449"/><path d="M0 216 Q180 176 360 216 V270 H0 Z" fill="#e1f0d9"/></svg></div>
+            <p class="news-meta"><b>Sự kiện</b> · <time datetime="2026-09-05">05/09/2026</time></p>
+            <h3>Ngày hội đến trường của bé năm học mới</h3>
+            <p>Sân trường rực rỡ cờ hoa, bóng bay xanh trời và những tiết mục múa hát rộn ràng đón chào năm học mới.</p>
+          </article>
+          <article class="mns-card news-card">
+            <div class="news-thumb"><svg viewBox="0 0 360 270"><rect width="360" height="270" fill="#e1f0d9"/><rect x="96" y="64" width="168" height="142" rx="26" fill="#ffffff" stroke="#326f97" stroke-width="5"/><circle cx="180" cy="135" r="36" fill="#ffd449"/></svg></div>
+            <p class="news-meta"><b>Giáo dục STEAM</b> · <time datetime="2026-10-12">12/10/2026</time></p>
+            <h3>Bé tự tay làm đèn lồng giấy tái chế thân thiện</h3>
+            <p>Hoạt động thủ công cuối tuần giúp trẻ rèn luyện sự khéo léo và ý thức gìn giữ môi trường xanh.</p>
+          </article>
+          <article class="mns-card news-card">
+            <div class="news-thumb"><svg viewBox="0 0 360 270"><rect width="360" height="270" fill="#fff0b8"/><circle cx="136" cy="135" r="46" fill="#bfe3ff"/><circle cx="224" cy="135" r="46" fill="#326f97"/></svg></div>
+            <p class="news-meta"><b>Dinh dưỡng</b> · <time datetime="2026-10-18">18/10/2026</time></p>
+            <h3>Thực đơn mùa thu cân bằng vi chất cho trẻ</h3>
+            <p>Nhà bếp công khai thực đơn hai tuần không trùng lặp, ưu tiên rau củ tươi sạch tại địa phương.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mns-section" aria-label="Thông báo và công khai">
+      <div class="mns-wrap">
+        <div class="mns-panel mns-panel--sky-soft notices-grid">
+          <div>
+            <p class="mns-kicker">Cập nhật từ nhà trường</p>
+            <h2 class="mns-section-title">Thông báo</h2>
+            <p style="margin: 12px 0 24px; color: var(--mns-muted);">Lịch họp phụ huynh, lịch nghỉ lễ và kế hoạch khám sức khỏe định kỳ được đăng tải kịp thời.</p>
+            <a class="mns-btn mns-btn--solid" href="#cong-khai">
+              <span>Xem văn bản công khai</span>
+              <span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </a>
+          </div>
+          <ul class="notice-list">
+            <li><a class="notice-row" href="#cong-khai"><time class="notice-date" datetime="2026-10-20"><b class="mns-tabular">20</b><small>10/2026</small></time><span class="notice-title">Thông báo khám sức khỏe định kỳ học kỳ I cho trẻ các khối lớp</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></li>
+            <li><a class="notice-row" href="#cong-khai"><time class="notice-date" datetime="2026-10-08"><b class="mns-tabular">08</b><small>10/2026</small></time><span class="notice-title">Lịch họp phụ huynh đầu năm và trao đổi kế hoạch chăm sóc trẻ</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></li>
+            <li><a class="notice-row" href="#cong-khai"><time class="notice-date" datetime="2026-09-25"><b class="mns-tabular">25</b><small>09/2026</small></time><span class="notice-title">Hướng dẫn đăng ký câu lạc bộ mỹ thuật &amp; nhịp điệu buổi chiều</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mns-section only-storybook" id="cong-khai">
+      <div class="mns-wrap">
+        <div class="public-panel">
+          <p class="mns-kicker">Minh bạch thông tin · Storybook Cutout</p>
+          <h2 class="mns-section-title" style="font-size: clamp(1.6rem, 2.8vw, 2.3rem);">Văn bản công khai</h2>
+          <ul class="doc-list">
+            <li><time class="mns-tabular" datetime="2026-09-10">10/09/2026</time><a href="#cong-khai">Công khai chất lượng giáo dục và đội ngũ năm học 2026 – 2027</a></li>
+            <li><time class="mns-tabular" datetime="2026-09-02">02/09/2026</time><a href="#cong-khai">Công khai cơ sở vật chất, thực đơn bán trú và các khoản thu theo quy định</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parent Voices Stage -->
+    <section class="mns-section" aria-label="Chia sẻ của phụ huynh">
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Phụ huynh nói gì</h2>
+        </header>
+        <div class="voice-wrap">
+          <div class="voice-stage">
+            <figure class="voice-item is-active" data-voice="0">
+              <blockquote>“Mỗi sáng bé Bắp đều háo hức tự mang ba lô đến lớp. Các cô rất nhẹ nhàng, gửi ảnh sinh hoạt đều đặn nên gia đình hoàn toàn yên tâm.”</blockquote>
+              <figcaption><span class="voice-avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.6-9-9a5.2 5.2 0 0 1 9-3.5A5.2 5.2 0 0 1 21 12c-2 4.4-9 9-9 9Z"/></svg></span><span>Chị Hoàng Minh Anh<small>Phụ huynh bé Bắp — Lớp Chồi 2</small></span></figcaption>
+            </figure>
+            <figure class="voice-item" data-voice="1">
+              <blockquote>“Khuôn viên nhiều cây xanh, phòng học thoáng sáng. Sau một học kỳ tại Nắng Mai, bé Mây tự tin kể chuyện và biết phụ giúp ba mẹ việc nhỏ ở nhà.”</blockquote>
+              <figcaption><span class="voice-avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.6-9-9a5.2 5.2 0 0 1 9-3.5A5.2 5.2 0 0 1 21 12c-2 4.4-9 9-9 9Z"/></svg></span><span>Anh Ngô Quốc Bảo<small>Phụ huynh bé Mây — Lớp Lá 1</small></span></figcaption>
+            </figure>
+          </div>
+          <div class="voice-dots" role="group" aria-label="Chọn lời chia sẻ">
+            <button type="button" data-voice-btn="0" aria-current="true"><span class="mns-sr-only">Lời chia sẻ 1</span></button>
+            <button type="button" data-voice-btn="1"><span class="mns-sr-only">Lời chia sẻ 2</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 40px Plush Sky Enrollment Panel -->
+    <section class="mns-section" id="tuyen-sinh">
+      <div class="mns-wrap">
+        <div class="mns-panel mns-panel--sky enroll-grid">
+          <div class="enroll-art" aria-hidden="true">
+            <svg class="mns-cutout" viewBox="0 0 260 220" fill="none">
+              <circle cx="90" cy="96" r="28" fill="#ffd449" stroke="#24597d" stroke-width="4"/>
+              <rect x="64" y="126" width="52" height="64" rx="22" fill="#326f97" stroke="#24597d" stroke-width="4"/>
+              <circle cx="170" cy="88" r="28" fill="#fff0b8" stroke="#24597d" stroke-width="4"/>
+              <rect x="144" y="118" width="52" height="72" rx="22" fill="#e1f0d9" stroke="#24597d" stroke-width="4"/>
+              <path d="M116 146 144 146" stroke="#24597d" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="mns-script-line">Trường Mầm non Nắng Mai</p>
+            <h2 class="mns-section-title" style="color: var(--mns-brand-deep);">Tuyển sinh 2026 – 2027</h2>
+            <p class="speech-bubble">“Mỗi ngày đến lớp là một ngày vui!”</p>
+            <ul class="checklist">
+              <li><span class="check-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span>Nhận trẻ từ 12 tháng đến 6 tuổi tại cả 02 cơ sở</li>
+              <li><span class="check-badge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span>Đón trẻ từ 07:00 – 17:00, Thứ 2 đến Thứ 6</li>
+            </ul>
+            <a class="mns-btn mns-btn--light" href="#lien-he">
+              <span>Đăng ký tư vấn ngay</span>
+              <span class="mns-btn-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 40px Plush Mint Contact Panel -->
+    <section class="mns-section" id="lien-he">
+      <div class="mns-wrap">
+        <div class="mns-panel mns-panel--mint contact-grid">
+          <div>
+            <h2 class="mns-section-title">Liên hệ với chúng tôi</h2>
+            <p style="margin: 10px 0 24px; color: var(--mns-muted);">Quý phụ huynh để lại thông tin để bộ phận tuyển sinh Nắng Mai liên hệ đặt lịch tham quan trường.</p>
+            <form class="mns-form" id="demoForm" novalidate>
+              <div class="mns-field"><label for="c-name">Họ và tên phụ huynh *</label><input id="c-name" type="text" placeholder="Nguyễn Minh Quân" required /></div>
+              <div class="mns-field"><label for="c-phone">Số điện thoại *</label><input id="c-phone" type="tel" placeholder="0236-300-0303" required /></div>
+              <div class="mns-field"><label for="c-email">Email</label><input id="c-email" type="email" placeholder="phuhuynh@example.vn" /></div>
+              <div class="mns-field mns-field--wide"><label for="c-msg">Lời nhắn (độ tuổi của bé, thời gian mong muốn)</label><textarea id="c-msg" rows="3" placeholder="Bé nhà mình 3 tuổi, muốn tham quan cơ sở Hải Châu..."></textarea></div>
+              <div class="mns-form-actions" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+                <button class="mns-btn mns-btn--solid" type="submit">
+                  <span>Gửi lời nhắn</span>
+                  <span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></span>
+                </button>
+                <p class="form-note" id="formNote" role="status"></p>
+              </div>
+            </form>
+          </div>
+          <div class="contact-art" aria-hidden="true">
+            <span class="float-badge float-badge--a">02 cơ sở</span>
+            <span class="float-badge float-badge--b">07:00 – 17:00</span>
+            <span class="art-disc">
+              <svg width="180" height="180" viewBox="0 0 180 180" fill="none"><circle cx="90" cy="68" r="32" fill="#ffd449" stroke="#24597d" stroke-width="4"/><path d="M38 164c6-34 26-52 52-52s46 18 52 52" fill="#326f97"/><circle cx="79" cy="64" r="3.5" fill="#1f3b4d"/><circle cx="101" cy="64" r="3.5" fill="#1f3b4d"/><path d="M80 76c4 5 16 5 20 0" stroke="#1f3b4d" stroke-width="3" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Token Specimen Strip -->
+    <section class="mns-section" id="tokens" aria-label="Bảng mẫu token thiết kế">
+      <div class="mns-wrap">
+        <header class="mns-section-head">
+          <h2 class="mns-section-title">Token Specimen</h2>
+          <p>Bảng màu Sky / Ocean / Sun / Mint, 3 phông chữ (Baloo 2 · Quicksand · Birthstone) và bo góc 24px / 40px.</p>
+        </header>
+        <div class="specimen-grid">
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-brand);"></div><b>Ocean Brand</b><code>--mns-brand · #326f97</code></div>
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-brand-deep);"></div><b>Ocean Deep</b><code>--mns-brand-deep · #24597d</code></div>
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-primary);"></div><b>Primary Sky</b><code>--mns-primary · #bfe3ff</code></div>
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-sun);"></div><b>Sunny Yellow</b><code>--mns-sun · #ffd449</code></div>
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-mint);"></div><b>Fresh Mint</b><code>--mns-mint · #e1f0d9</code></div>
+          <div class="swatch"><div class="swatch-chip" style="background: var(--mns-paper) var(--mns-bg-grid) 0 0 / 42px 34px repeat;"></div><b>Paper Grid</b><code>--mns-paper · #f8fcff</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sunny Yellow Marquee Ribbon -->
+    <div class="mns-marquee" aria-hidden="true">
+      <div class="mns-marquee-track">
+        <span>Tuyển sinh năm học mới 2026 – 2027</span>
+        <span>Trường Mầm non Nắng Mai — Đà Nẵng</span>
+        <span>Yêu thương · Sáng tạo · An toàn</span>
+        <span>Tuyển sinh năm học mới 2026 – 2027</span>
+        <span>Trường Mầm non Nắng Mai — Đà Nẵng</span>
+        <span>Yêu thương · Sáng tạo · An toàn</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scalloped Wave Sky Footer -->
+  <footer class="mns-footer">
+    <div class="mns-wrap mns-footer-grid">
+      <div class="footer-brand">
+        <span class="mns-brand-badge mns-brand-badge--lg">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="24" fill="#fff0b8" stroke="#24597d" stroke-width="3"/>
+            <path d="M40 10v8M40 62v8M10 40h8M62 40h8M19 19l6 6M55 55l6 6M61 19l-6 6M25 55l-6 6" stroke="#24597d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M28 45c2.5 5 7 8 12 8s9.5-3 12-8" stroke="#326f97" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="33" cy="36" r="3" fill="#24597d"/>
+            <circle cx="47" cy="36" r="3" fill="#24597d"/>
+          </svg>
+        </span>
+        <p class="mns-script-line">Gieo mầm yêu thương, nuôi dưỡng tuổi thơ</p>
+      </div>
+      <div>
+        <h2 class="mns-footer-title">Liên kết nhanh</h2>
+        <ul class="footer-list">
+          <li><a href="#main">Trang chủ</a></li>
+          <li><a href="#gia-tri">Chương trình học</a></li>
+          <li><a href="#doi-ngu">Đội ngũ giáo viên</a></li>
+          <li><a href="#tin-tuc">Tin tức &amp; Thông báo</a></li>
+          <li><a href="#lien-he">Liên hệ tuyển sinh</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mns-footer-title">Liên hệ với Nắng Mai</h2>
+        <ul class="footer-list footer-contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Cơ sở 1:</b> 128 Đường Hoa Cúc, Quận Hải Châu, Đà Nẵng</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Cơ sở 2:</b> 45 Đường Mây Xanh, Quận Sơn Trà, Đà Nẵng</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9.1 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2.9Z"/></svg><span>0236-300-0303 · lienhe@mnnangmai.example.vn</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="mns-footer-title">Tuyển sinh 2026</h2>
+        <p style="margin-bottom: 16px;">Đón trẻ từ 12 tháng đến 6 tuổi. Mở cửa tham quan từ Thứ 2 đến Thứ 6.</p>
+        <a class="mns-btn mns-btn--light" href="#lien-he">
+          <span>Đặt lịch tham quan</span>
+          <span class="mns-btn-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="mns-footer-bottom">
+      <div class="mns-wrap">© 2026 Trường Mầm non Nắng Mai (Dữ liệu minh họa hư cấu cho bộ giao diện mam-non-storybook-ui v2.0)</div>
+    </div>
+  </footer>
+
+  <!-- Teardrop Back-to-Top Pin -->
+  <button class="mns-to-top" id="toTop" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    <span class="mns-sr-only">Lên đầu trang</span>
+  </button>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const scrollBehavior = () => (reduced.matches ? 'auto' : 'smooth');
+
+      // 1. Live Layout Switcher: Storybook Cutout (1333px) <-> Classic Compact (1200px)
+      const readout = document.getElementById('modeReadout');
+      const modeBtns = [...document.querySelectorAll('[data-set-layout]')];
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.setLayout;
+          document.documentElement.dataset.layout = mode;
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (readout) {
+            readout.textContent = mode === 'compact' ? 'Classic Compact (1200px)' : 'Storybook Cutout (1333px)';
+          }
+        });
+      });
+
+      // 2. Mobile Nav Drawer
+      const navToggle = document.querySelector('.mns-nav-toggle');
+      const nav = document.getElementById('site-nav');
+      const setMenu = (open) => {
+        nav?.classList.toggle('is-open', open);
+        navToggle?.setAttribute('aria-expanded', String(open));
+        const label = navToggle?.querySelector('.mns-sr-only');
+        if (label) label.textContent = open ? 'Đóng menu' : 'Mở menu';
+      };
+      navToggle?.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+      nav?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+      // 3. Hero Copy Slideshow
+      const heroSlides = [
+        { lead: 'Trường Mầm non ', accent: 'Nắng Mai', sub: 'Ngôi nhà cổ tích tràn ngập nắng gió Đà Nẵng, nơi các bé từ 12 tháng đến 6 tuổi tự do khám phá, sáng tạo và lớn khôn hạnh phúc.' },
+        { lead: 'Ươm mầm ', accent: 'Hạnh phúc', sub: 'Chương trình trải nghiệm thiên nhiên, âm nhạc và STEAM khơi mở niềm vui học hỏi tự nhiên của từng em bé.' },
+        { lead: 'Không gian ', accent: 'Xanh & An toàn', sub: 'Hai cơ sở rợp bóng cây tại Hải Châu và Sơn Trà cùng đội ngũ giáo viên tận tâm đồng hành với gia đình.' },
+      ];
+      let hIdx = 0;
+      const hLead = document.getElementById('heroTitleLead');
+      const hAccent = document.getElementById('heroTitleAccent');
+      const hSub = document.getElementById('heroSub');
+      const hStatus = document.getElementById('heroStatus');
+      const showHero = (next) => {
+        hIdx = (next + heroSlides.length) % heroSlides.length;
+        if (hLead) hLead.textContent = heroSlides[hIdx].lead;
+        if (hAccent) hAccent.textContent = heroSlides[hIdx].accent;
+        if (hSub) hSub.textContent = heroSlides[hIdx].sub;
+        if (hStatus) hStatus.textContent = (hIdx + 1) + ' / ' + heroSlides.length;
+      };
+      document.getElementById('heroPrev')?.addEventListener('click', () => showHero(hIdx - 1));
+      document.getElementById('heroNext')?.addEventListener('click', () => showHero(hIdx + 1));
+
+      // 4. Compact Program Slider
+      const progSlides = [...document.querySelectorAll('.prog-slide')];
+      const progBtns = [...document.querySelectorAll('[data-prog]')];
+      progBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.prog);
+          progSlides.forEach((s, idx) => s.classList.toggle('is-active', idx === i));
+          progBtns.forEach((b, idx) => (idx === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+        });
+      });
+
+      // 5. Circular Teachers Carousel
+      const track = document.getElementById('teacherTrack');
+      const step = () => Math.max((track?.clientWidth || 300) * 0.75, 240);
+      document.getElementById('teacherPrev')?.addEventListener('click', () => {
+        if (!track) return;
+        const end = track.scrollWidth - track.clientWidth;
+        track.scrollTo({ left: track.scrollLeft <= 4 ? end : track.scrollLeft - step(), behavior: scrollBehavior() });
+      });
+      document.getElementById('teacherNext')?.addEventListener('click', () => {
+        if (!track) return;
+        const end = track.scrollWidth - track.clientWidth;
+        track.scrollTo({ left: track.scrollLeft >= end - 4 ? 0 : track.scrollLeft + step(), behavior: scrollBehavior() });
+      });
+
+      // 6. Parent Voices Switcher
+      const voices = [...document.querySelectorAll('[data-voice]')];
+      const vBtns = [...document.querySelectorAll('[data-voice-btn]')];
+      vBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.voiceBtn);
+          voices.forEach((v, idx) => v.classList.toggle('is-active', idx === i));
+          vBtns.forEach((b, idx) => (idx === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+        });
+      });
+
+      // 7. Demo Contact Form Validation
+      const form = document.getElementById('demoForm');
+      const note = document.getElementById('formNote');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name')?.value.trim();
+        const phone = document.getElementById('c-phone')?.value.trim();
+        if (!name || !phone) {
+          note.className = 'form-note is-err';
+          note.textContent = 'Vui lòng nhập đầy đủ Họ tên và Số điện thoại.';
+          return;
+        }
+        note.className = 'form-note is-ok';
+        note.textContent = 'Đã ghi nhận yêu cầu minh họa! Nhà trường sẽ sớm liên hệ với phụ huynh.';
+        form.reset();
+      });
+
+      // 8. Back-to-Top Teardrop Pin via IntersectionObserver
+      const toTop = document.getElementById('toTop');
+      if (toTop && 'IntersectionObserver' in window) {
+        const sentinel = document.createElement('div');
+        sentinel.style.cssText = 'position:absolute;top:400px;left:0;width:1px;height:1px;pointer-events:none';
+        document.body.prepend(sentinel);
+        new IntersectionObserver(([entry]) => {
+          toTop.classList.toggle('is-visible', !entry.isIntersecting);
+        }).observe(sentinel);
+      }
+      toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
+
+      // 9. One-Shot Count-Up Stats (Reduced-Motion Safe)
+      if (!reduced.matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            io.unobserve(target);
+            const end = Number(target.dataset.count || 0);
+            const pad = Number(target.dataset.pad || 0);
+            const t0 = performance.now();
+            const tick = (now) => {
+              const p = Math.min((now - t0) / 950, 1);
+              target.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))).padStart(pad, '0');
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>

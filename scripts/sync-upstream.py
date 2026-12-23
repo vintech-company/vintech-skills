@@ -83,6 +83,24 @@ def install_skill_locally(name: str, target_dir: Path) -> None:
     print(f"  [install] {dest} (+ symlink {link} -> {rel_target})")
 
 
+def verify_with_skillspector(name: str, target_dir: Path) -> None:
+    """Mandatory non-bypassable NVIDIA SkillSpector verification gate before landing any upstream skill."""
+    verify_script = REPO_ROOT / "scripts" / "verify-skills.py"
+    baseline_path = REPO_ROOT / "security" / "baselines" / f"{name}.yaml"
+    cmd = [sys.executable, str(verify_script), str(target_dir)]
+    if baseline_path.is_file():
+        cmd.extend(["--baseline", str(baseline_path)])
+    else:
+        cmd.append("--strict-external")
+    print(f"  [verify]   Running mandatory NVIDIA SkillSpector gate on '{name}'...")
+    proc = subprocess.run(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"SECURITY GATE BLOCKED upstream skill '{name}' (exit {proc.returncode}). "
+            "Review SkillSpector findings manually before allowing this skill into the repository."
+        )
+
+
 def sync_one(entry: dict, check_only: bool, force: bool, install_local: bool) -> str:
     name = entry["name"]
     repo = entry["repo"]
@@ -121,13 +139,16 @@ def sync_one(entry: dict, check_only: bool, force: bool, install_local: bool) ->
         if not (src_dir / "SKILL.md").is_file():
             raise RuntimeError(f"Expected SKILL.md not found at {source_path} in {repo}")
 
-        mirror_directory(src_dir, target_dir)
-
+        # Stage in temp directory and enforce mandatory NVIDIA SkillSpector gate BEFORE touching repo!
+        staged_dir = Path(tmp) / "staged" / name
+        mirror_directory(src_dir, staged_dir)
         for rel_file in include_files:
             extra_src = clone_dir / rel_file
             if extra_src.is_file():
-                extra_dst = target_dir / Path(rel_file).name
-                shutil.copy2(extra_src, extra_dst)
+                shutil.copy2(extra_src, staged_dir / Path(rel_file).name)
+
+        verify_with_skillspector(name, staged_dir)
+        mirror_directory(staged_dir, target_dir)
 
         meta = {
             "name": name,

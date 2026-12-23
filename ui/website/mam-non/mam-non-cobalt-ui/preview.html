@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trường Mầm non Hướng Dương — Đà Nẵng | mam-non-cobalt-ui v2.0 Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Birthstone&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    /* Preview-Specific Compositions (Mobile-First, Zero Zoom Hacks) */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--mnc-r-pill);
+      background: var(--mnc-primary-ultra);
+      border: 1px solid var(--mnc-line-hover);
+    }
+    .theme-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 4px 11px;
+      border: 0;
+      border-radius: var(--mnc-r-pill);
+      background: transparent;
+      color: var(--mnc-muted);
+      font-family: var(--mnc-font-head);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color var(--mnc-dur-fast) ease, color var(--mnc-dur-fast) ease;
+    }
+    .theme-switch-btn[aria-pressed="true"] {
+      background: var(--mnc-brand);
+      color: #ffffff;
+    }
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* Hero Stage */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--mnc-header-bg) 0%, var(--mnc-brand-deep) 100%);
+      color: #ffffff;
+    }
+    .hero-backdrop {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
+      overflow: hidden;
+    }
+    .hero-backdrop svg {
+      width: 100%;
+      height: 100%;
+    }
+    .hero-in {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 0 44px;
+      text-align: center;
+    }
+    .hero-copy {
+      max-width: 580px;
+    }
+    .hero-script {
+      font-family: var(--mnc-font-script);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--mnc-sun);
+      margin: 0 0 8px;
+    }
+    .hero h1 {
+      color: #ffffff;
+      font-size: var(--mnc-text-hero);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.06;
+      text-shadow: 0 2px 16px rgba(18, 35, 72, 0.38);
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--mnc-sun);
+    }
+    .hero-sub {
+      margin: 14px auto 24px;
+      max-width: 44ch;
+      color: var(--mnc-footer-ink);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-btn-ghost {
+      border-color: rgba(255, 255, 255, 0.8);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .hero-btn-ghost .mnc-btn-dot {
+      background: var(--mnc-sun);
+      color: var(--mnc-heading);
+    }
+    .hero-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Orbiting Circular Hero Dots */
+    .hero-dots {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .hero-dot {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--mnc-ease);
+    }
+    .hero-dot:nth-child(2) {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 16px;
+    }
+    .hero-dot:hover {
+      transform: scale(1.06);
+    }
+    .hero-dot::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 2px dashed var(--mnc-sun);
+      border-radius: 50%;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hero-dot-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--mnc-sun);
+      background: var(--mnc-sky-soft);
+      box-shadow: var(--mnc-shadow), 0 0 0 7px rgba(255, 255, 255, 0.16);
+    }
+    .hero-wave {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-dot::after {
+        animation: mnc-orbit 28s linear infinite;
+      }
+      .hero-dot {
+        animation: mnc-bob 5.5s ease-in-out infinite;
+      }
+      .hero-dot:nth-child(2) {
+        animation-delay: -1.8s;
+      }
+      .hero-dot:nth-child(3) {
+        animation-delay: -3.2s;
+      }
+    }
+    @keyframes mnc-orbit {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes mnc-bob {
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Asymmetric Stats Ribbon */
+    .stats-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: -1px;
+    }
+    .stats-panel {
+      margin-left: 16px;
+      padding: 24px 0;
+      background: color-mix(in srgb, var(--mnc-header-bg) 90%, var(--mnc-paper));
+      color: #ffffff;
+      border-bottom-left-radius: 56px;
+      box-shadow: var(--mnc-shadow-header);
+    }
+    .stats-in {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      width: min(var(--mnc-wrap), calc(100% - 32px));
+      margin-inline: auto;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+    }
+    .stat-item + .stat-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .stat-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--mnc-sun);
+      flex-shrink: 0;
+    }
+    .stat-item b {
+      display: block;
+      font-family: var(--mnc-font-head);
+      font-size: var(--mnc-text-stat);
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .stat-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--mnc-footer-ink);
+    }
+
+    /* Wave-Seamed Section Helper */
+    .wave-band {
+      position: relative;
+      isolation: isolate;
+      padding-block: clamp(44px, 5.5vw, 76px);
+    }
+    .wave-band--sun { background: var(--mnc-sun-wash); }
+    .wave-band--mint { background: var(--mnc-mint-wash); }
+    .wave-band--sky { background: var(--mnc-sky-wash); }
+    .wave-band--coral { background: var(--mnc-coral-wash); }
+
+    /* Pastel Program Pillar Cards */
+    .pillar-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 20px;
+      border-radius: var(--mnc-r-card);
+      border: 2px solid transparent;
+      color: var(--mnc-ink);
+      transition: transform var(--mnc-dur-base) var(--mnc-ease), border-color var(--mnc-dur-fast) ease, box-shadow var(--mnc-dur-base) var(--mnc-ease);
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--mnc-line-hover);
+      box-shadow: var(--mnc-shadow);
+    }
+    .pillar-card--brand { background: var(--mnc-primary-soft); }
+    .pillar-card--sun   { background: var(--mnc-sun-soft); }
+    .pillar-card--mint  { background: var(--mnc-mint-soft); }
+    .pillar-card--coral { background: var(--mnc-coral-soft); }
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pillar-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--mnc-surface);
+      color: var(--mnc-brand-deep);
+      flex-shrink: 0;
+    }
+    .pillar-card--brand .pillar-icon {
+      background: var(--mnc-sun);
+      color: var(--mnc-heading);
+    }
+    .pillar-age {
+      padding: 4px 12px;
+      border-radius: var(--mnc-r-pill);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--mnc-heading);
+      font-family: var(--mnc-font-head);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pillar-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--mnc-heading);
+      margin-bottom: 8px;
+    }
+    .pillar-card p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--mnc-ink);
+    }
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pillar-tags li {
+      padding: 3px 10px;
+      border-radius: var(--mnc-r-pill);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--mnc-brand-deep);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Interactive Program Slider */
+    .program-slider {
+      margin-top: 36px;
+      padding: clamp(22px, 3.5vw, 40px);
+      border-radius: var(--mnc-r-panel);
+      border: 2px solid var(--mnc-line);
+      background: var(--mnc-surface);
+    }
+    .program-slide {
+      display: none;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .program-slide.is-active {
+      display: grid;
+    }
+    .slide-text {
+      position: relative;
+      padding-top: 12px;
+    }
+    .slide-num {
+      position: absolute;
+      left: -6px;
+      top: -28px;
+      font-family: var(--mnc-font-head);
+      font-size: clamp(96px, 14vw, 160px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--mnc-header-bg);
+      opacity: 0.10;
+      pointer-events: none;
+      user-select: none;
+    }
+    .slide-text > *:not(.slide-num) {
+      position: relative;
+      z-index: 1;
+    }
+    .slide-text h3 {
+      font-size: var(--mnc-text-2xl);
+      font-weight: 800;
+      color: var(--mnc-brand-deep);
+      margin-bottom: 10px;
+    }
+    .slide-text p {
+      color: var(--mnc-muted);
+      max-width: 48ch;
+      margin-bottom: 20px;
+    }
+    .slide-art {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 5px solid var(--mnc-surface);
+      box-shadow: var(--mnc-shadow);
+      background: var(--mnc-sky-soft);
+      aspect-ratio: 16 / 10;
+    }
+    .slide-art svg {
+      width: 100%;
+      height: 100%;
+    }
+    .slider-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    /* Enrollment Split Panel */
+    .enroll-section {
+      padding-block: clamp(28px, 4vw, 48px);
+    }
+    .enroll-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+    }
+    .enroll-copy {
+      padding: clamp(28px, 4.5vw, 56px);
+    }
+    .enroll-copy h2 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--mnc-heading);
+    }
+    .enroll-art {
+      position: relative;
+      display: grid;
+      place-items: end center;
+      padding: 16px 24px 0;
+      min-height: 260px;
+    }
+    .enroll-art::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -24%;
+      width: min(76%, 340px);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--mnc-sun-soft);
+      z-index: 0;
+    }
+    .enroll-art svg {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 360px);
+      height: auto;
+    }
+
+    /* Teachers Carousel */
+    .carousel-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 16px 6px 8px;
+    }
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .carousel-track .mnc-teacher {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    .round-btn {
+      display: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--mnc-header-bg);
+      border-radius: 50%;
+      background: var(--mnc-surface);
+      color: var(--mnc-header-bg);
+      transition: background-color var(--mnc-dur-fast) ease, color var(--mnc-dur-fast) ease;
+    }
+    .round-btn:hover {
+      background: var(--mnc-header-bg);
+      color: #ffffff;
+    }
+
+    /* Weekly Menu & Schedule */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .menu-card {
+      padding: 20px;
+      border: 2px solid var(--mnc-line);
+      border-radius: var(--mnc-r-card);
+      background: var(--mnc-surface);
+    }
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .menu-table thead {
+      display: none;
+    }
+    .menu-table tbody tr {
+      display: block;
+      margin-bottom: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--mnc-line);
+      border-radius: 14px;
+      background: var(--mnc-surface-alt);
+    }
+    .menu-table tbody tr:last-child {
+      margin-bottom: 0;
+    }
+    .menu-table td {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--mnc-line);
+      font-size: 15px;
+      color: var(--mnc-ink);
+    }
+    .menu-table td:last-child {
+      border-bottom: 0;
+    }
+    .menu-table td::before {
+      content: attr(data-label);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mnc-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .meal-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 3px 12px;
+      border-radius: var(--mnc-r-pill);
+      font-family: var(--mnc-font-head);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .meal-tag--sun   { background: var(--mnc-sun-soft); color: var(--mnc-warning); }
+    .meal-tag--mint  { background: var(--mnc-mint-soft); color: var(--mnc-success); }
+    .meal-tag--sky   { background: var(--mnc-sky-soft); color: var(--mnc-brand-deep); }
+    .meal-tag--coral { background: var(--mnc-coral-soft); color: var(--mnc-error); }
+
+    .schedule-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .schedule-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--mnc-primary-ultra);
+      border: 1px solid var(--mnc-line);
+    }
+    .schedule-time {
+      padding: 4px 10px;
+      border-radius: var(--mnc-r-pill);
+      background: var(--mnc-sun-soft);
+      color: var(--mnc-heading);
+      font-family: var(--mnc-font-head);
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .schedule-list strong {
+      display: block;
+      font-family: var(--mnc-font-head);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--mnc-brand-deep);
+    }
+    .schedule-list span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--mnc-muted);
+    }
+
+    /* News & Notices */
+    .news-card-media {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--mnc-sky-soft);
+      margin-bottom: 14px;
+    }
+    .news-card-media svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s var(--mnc-ease);
+    }
+    .mnc-card:hover .news-card-media svg {
+      transform: scale(1.04);
+    }
+    .news-meta {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mnc-muted);
+    }
+    .news-meta b {
+      color: var(--mnc-header-bg);
+    }
+    .news-card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--mnc-brand-deep);
+      margin-bottom: 8px;
+    }
+    .news-excerpt {
+      margin: 0;
+      font-size: 15px;
+      color: var(--mnc-muted);
+      line-height: 1.55;
+    }
+
+    .notices-panel {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      padding: clamp(22px, 4vw, 44px);
+      border-radius: var(--mnc-r-panel);
+      background: var(--mnc-surface);
+      border: 2px solid var(--mnc-line);
+    }
+    .notice-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Contact Panel */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(24px, 4.5vw, 56px);
+      border-radius: var(--mnc-r-panel);
+      background: var(--mnc-mint-wash);
+      border: 2px solid var(--mnc-line);
+    }
+    .contact-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px 22px;
+    }
+    .form-wide {
+      grid-column: 1 / -1;
+    }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .form-note {
+      margin: 0;
+      min-height: 1.4em;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .form-note.is-ok { color: var(--mnc-success); }
+    .form-note.is-err { color: var(--mnc-error); }
+
+    .contact-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+    }
+    .art-disc {
+      width: min(290px, 80%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--mnc-primary-soft);
+      box-shadow: 0 0 0 10px var(--mnc-sun-soft);
+    }
+    .art-disc svg {
+      width: 100%;
+      height: 100%;
+    }
+    .float-badge {
+      position: absolute;
+      padding: 8px 16px;
+      border: 2px solid var(--mnc-header-bg);
+      border-radius: 14px;
+      background: var(--mnc-surface);
+      color: var(--mnc-brand-deep);
+      font-family: var(--mnc-font-head);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+      box-shadow: var(--mnc-shadow);
+    }
+    .float-badge--a { right: 4%; top: 4%; transform: rotate(5deg); }
+    .float-badge--b { left: 4%; bottom: 6%; transform: rotate(-5deg); }
+
+    /* Token Specimen Strip */
+    .specimen-box {
+      padding: clamp(20px, 3.5vw, 36px);
+      border: 2px solid var(--mnc-line);
+      border-radius: var(--mnc-r-panel);
+      background: var(--mnc-surface);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .swatch-card {
+      border: 1.5px solid var(--mnc-line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--mnc-surface);
+    }
+    .swatch-chip {
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 10px;
+      font-family: var(--mnc-font-head);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .swatch-meta {
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--mnc-muted);
+    }
+    .swatch-meta strong {
+      display: block;
+      color: var(--mnc-heading);
+      font-family: var(--mnc-font-head);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--mnc-line);
+    }
+    .radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--mnc-line);
+      align-items: center;
+    }
+    .radius-demo {
+      display: grid;
+      place-items: center;
+      padding: 10px 18px;
+      min-height: 56px;
+      background: var(--mnc-primary-soft);
+      border: 2px solid var(--mnc-header-bg);
+      color: var(--mnc-heading);
+      font-family: var(--mnc-font-head);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Footer Grid & Pin Back-to-Top */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .footer-brand {
+      text-align: center;
+    }
+    .footer-crest {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 12px;
+      border-width: 5px;
+    }
+    .footer-links,
+    .footer-contact {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .footer-contact svg {
+      color: var(--mnc-sun);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--mnc-surface);
+      color: var(--mnc-header-bg);
+      transition: background-color var(--mnc-dur-fast) ease, color var(--mnc-dur-fast) ease, transform var(--mnc-dur-fast) ease;
+    }
+    .socials a:hover {
+      background: var(--mnc-sun);
+      color: var(--mnc-heading);
+      transform: translateY(-2px);
+    }
+
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + var(--mnc-safe-bottom));
+      z-index: var(--mnc-z-floating);
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 58px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--mnc-heading);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .to-top:hover .pin-shape {
+      fill: var(--mnc-brand);
+    }
+    .to-top:hover .pin-arrow {
+      color: #ffffff;
+    }
+    .pin-arrow {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -50%);
+      color: var(--mnc-brand-deep);
+      transition: color 0.2s ease;
+    }
+
+    /* Mobile-First Breakpoint Enhancements */
+    @media (min-width: 640px) {
+      .stats-panel {
+        border-bottom-left-radius: 76px;
+      }
+      .stats-in {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .stat-item {
+        justify-content: center;
+      }
+      .stat-item + .stat-item {
+        border-top: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .carousel-shell {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .round-btn {
+        display: grid;
+      }
+      .carousel-track .mnc-teacher {
+        flex-basis: calc((100% - 22px) / 2);
+      }
+
+      /* Desktop Weekly Menu Table View */
+      .menu-table thead {
+        display: table-header-group;
+      }
+      .menu-table th {
+        padding: 12px 14px;
+        text-align: left;
+        background: var(--mnc-primary-ultra);
+        color: var(--mnc-heading);
+        font-family: var(--mnc-font-head);
+        font-size: 15px;
+        font-weight: 800;
+        border-bottom: 2px solid var(--mnc-line);
+      }
+      .menu-table tbody tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: var(--mnc-surface);
+      }
+      .menu-table td {
+        display: table-cell;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--mnc-line);
+        vertical-align: top;
+      }
+      .menu-table td::before {
+        display: none;
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+      .type-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        min-height: clamp(510px, 72dvh, 640px);
+        display: flex;
+        align-items: flex-end;
+      }
+      .hero-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        aspect-ratio: auto;
+        max-height: none;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(105deg, rgba(25, 43, 82, 0.25) 0%, rgba(25, 43, 82, 0.62) 55%, rgba(25, 43, 82, 0.72) 100%);
+      }
+      .hero-in {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 72px 0 88px;
+        text-align: left;
+      }
+      .hero-copy {
+        order: 2;
+        width: min(560px, 50%);
+        text-align: center;
+      }
+      .hero-dots {
+        order: 1;
+        margin-top: 0;
+        gap: 18px;
+      }
+      .hero-dot {
+        width: 132px;
+        height: 132px;
+      }
+      .hero-dot:nth-child(2) {
+        width: 156px;
+        height: 156px;
+        margin-bottom: 28px;
+      }
+      .hero-wave {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        inset: auto 0 -1px 0;
+        width: 100%;
+        height: 92px;
+        pointer-events: none;
+      }
+      .stats-panel {
+        margin-left: max(24px, calc((100vw - var(--mnc-wrap)) / 2 - 24px));
+        border-bottom-left-radius: 104px;
+      }
+
+      .program-slide.is-active {
+        grid-template-columns: 5fr 6fr;
+        gap: 36px;
+      }
+      .enroll-grid {
+        grid-template-columns: 5fr 6fr;
+      }
+      .enroll-art {
+        order: -1;
+        min-height: 360px;
+      }
+      .menu-grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      }
+      .notices-panel {
+        grid-template-columns: 5fr 7fr;
+        gap: 40px;
+      }
+      .contact-panel {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 40px;
+      }
+      .contact-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .carousel-track .mnc-teacher {
+        flex-basis: calc((100% - 66px) / 4);
+      }
+      .footer-grid {
+        grid-template-columns: 1.1fr 0.8fr 1.5fr 1.1fr;
+      }
+      .footer-brand {
+        grid-column: auto;
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="mnc-skip-link mnc-sr-only" href="#main">Bỏ qua điều hướng</a>
+
+  <!-- Info Topbar + Live Theme Switcher -->
+  <div class="mnc-topbar">
+    <div class="mnc-wrap mnc-topbar-in">
+      <p class="mnc-topbar-item mnc-topbar-address">
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/>
+        </svg>
+        <span>Số 128 Đường Hoa Mai, Quận Hải Châu, TP. Đà Nẵng</span>
+      </p>
+      <div class="mnc-topbar-right">
+        <p class="mnc-topbar-item">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/>
+          </svg>
+          <a href="mailto:lienhe@mnhuongduong.example.vn">lienhe@mnhuongduong.example.vn</a>
+        </p>
+        <p class="mnc-topbar-item">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/>
+          </svg>
+          <a href="tel:02363000202">0236-300-0202</a>
+        </p>
+        <div class="theme-switch" role="group" aria-label="Chọn bảng màu giao diện">
+          <button class="theme-switch-btn" type="button" data-set-theme="cobalt" aria-pressed="true">
+            <span class="swatch-dot" style="background: var(--mnc-brand)"></span>Cobalt
+          </button>
+          <button class="theme-switch-btn" type="button" data-set-theme="emerald" aria-pressed="false">
+            <span class="swatch-dot" style="background: #16794c"></span>Emerald
+          </button>
+        </div>
+        <a class="mnc-topbar-pill" href="#lien-he">Tham quan trường</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solid Royal Header + Overlapping Circular Crest + Mobile Drawer -->
+  <header class="mnc-header">
+    <div class="mnc-wrap mnc-navbar-in">
+      <a class="mnc-brand" href="#top" aria-label="Trang chủ Trường Mầm non Hướng Dương">
+        <span class="mnc-brand-badge">
+          <!-- Custom Inline SVG Crest: Sunflower Preschool Emblem -->
+          <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" fill="#eaf5ff"/>
+            <g fill="#ffd66b" stroke="#946200" stroke-width="1.5">
+              <ellipse cx="60" cy="24" rx="8" ry="15"/>
+              <ellipse cx="60" cy="96" rx="8" ry="15"/>
+              <ellipse cx="24" cy="60" rx="15" ry="8"/>
+              <ellipse cx="96" cy="60" rx="15" ry="8"/>
+              <ellipse cx="35" cy="35" rx="8" ry="14" transform="rotate(-45 35 35)"/>
+              <ellipse cx="85" cy="85" rx="8" ry="14" transform="rotate(-45 85 85)"/>
+              <ellipse cx="85" cy="35" rx="8" ry="14" transform="rotate(45 85 35)"/>
+              <ellipse cx="35" cy="85" rx="8" ry="14" transform="rotate(45 35 85)"/>
+            </g>
+            <circle cx="60" cy="60" r="24" fill="#3157a4"/>
+            <path d="M47 64C49 71 54 75 60 75C66 75 71 71 73 64" stroke="#ffd66b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="52" cy="56" r="3" fill="#ffffff"/>
+            <circle cx="68" cy="56" r="3" fill="#ffffff"/>
+            <path d="M60 39L64 46H56L60 39Z" fill="#75cfa0"/>
+          </svg>
+        </span>
+        <span class="mnc-brand-name">MN Hướng Dương</span>
+      </a>
+
+      <nav class="mnc-nav" id="site-nav" aria-label="Menu chính">
+        <a href="#top" class="is-active" aria-current="page">Trang chủ</a>
+        <a href="#chuong-trinh">Chương trình</a>
+        <a href="#tuyen-sinh">Tuyển sinh</a>
+        <a href="#doi-ngu">Đội ngũ</a>
+        <a href="#thuc-don">Thực đơn</a>
+        <a href="#tin-tuc">Tin tức</a>
+        <a href="#lien-he">Liên hệ</a>
+        <a href="#tokens">Tokens</a>
+      </nav>
+
+      <button class="mnc-nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="site-nav">
+        <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/>
+        </svg>
+        <span class="mnc-sr-only">Mở menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Playful Kindergarten Hero -->
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a68c7"/>
+              <stop offset="55%" stop-color="#69a5ea"/>
+              <stop offset="100%" stop-color="#bfe3ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="680" fill="url(#skyGrad)"/>
+          <!-- Sun & soft clouds -->
+          <circle cx="230" cy="140" r="68" fill="#ffd66b" opacity="0.92"/>
+          <circle cx="230" cy="140" r="94" stroke="#ffd66b" stroke-width="3" stroke-dasharray="10 10" opacity="0.65"/>
+          <g fill="#ffffff" opacity="0.88">
+            <rect x="420" y="95" width="140" height="44" rx="22"/>
+            <circle cx="465" cy="95" r="28"/>
+            <circle cx="510" cy="90" r="34"/>
+            <rect x="1080" y="110" width="160" height="48" rx="24"/>
+            <circle cx="1135" cy="108" r="32"/>
+            <circle cx="1185" cy="104" r="36"/>
+          </g>
+          <!-- Gentle green hills -->
+          <path d="M0 470C280 390 560 440 840 480C1080 515 1280 430 1440 450V680H0Z" fill="#75cfa0" opacity="0.72"/>
+          <path d="M0 530C340 470 720 560 1120 490C1280 462 1380 476 1440 495V680H0Z" fill="#4cb382" opacity="0.85"/>
+          <!-- Sunny Kindergarten Building -->
+          <g transform="translate(140 250)">
+            <rect x="60" y="90" width="320" height="160" rx="18" fill="#fff5d6"/>
+            <path d="M35 102L220 18L405 102Z" fill="#f49a9e"/>
+            <rect x="184" y="160" width="72" height="90" rx="36" fill="#3157a4"/>
+            <circle cx="220" cy="86" r="26" fill="#ffd66b" stroke="#ffffff" stroke-width="4"/>
+            <rect x="92" y="132" width="54" height="54" rx="12" fill="#91c9f7" stroke="#ffffff" stroke-width="4"/>
+            <rect x="294" y="132" width="54" height="54" rx="12" fill="#91c9f7" stroke="#ffffff" stroke-width="4"/>
+            <path d="M220 0V20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M222 2L254 12L222 22Z" fill="#ffd66b"/>
+          </g>
+          <!-- Trees & Rainbow Arc -->
+          <path d="M520 340C620 210 810 210 910 340" stroke="#ffd66b" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+          <path d="M542 345C632 235 798 235 888 345" stroke="#f49a9e" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+          <path d="M564 350C642 260 788 260 866 350" stroke="#75cfa0" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="mnc-wrap hero-in">
+        <div class="hero-copy">
+          <p class="hero-script">Ươm mầm yêu thương, chắp cánh tuổi thơ</p>
+          <h1>Trường Mầm non <span>Hướng Dương</span></h1>
+          <p class="hero-sub">
+            Môi trường giáo dục sáng tạo, an toàn và tràn ngập tiếng cười dành cho bé từ 12 tháng đến 6 tuổi tại Đà Nẵng.
+          </p>
+          <div class="hero-actions">
+            <a class="mnc-btn mnc-btn--light" href="#tuyen-sinh">
+              <span>Đăng ký tuyển sinh</span>
+              <span class="mnc-btn-dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </span>
+            </a>
+            <a class="mnc-btn mnc-btn--outline hero-btn-ghost" href="#chuong-trinh">
+              <span>Khám phá chương trình</span>
+              <span class="mnc-btn-dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Circular Child Activity Medallions -->
+        <div class="hero-dots" aria-hidden="true">
+          <span class="hero-dot">
+            <span class="hero-dot-inner">
+              <svg viewBox="0 0 160 160" fill="none">
+                <rect width="160" height="160" fill="#fff5d6"/>
+                <circle cx="80" cy="68" r="26" fill="#ffdbb8"/>
+                <path d="M54 66C54 44 106 44 106 66C98 54 62 54 54 66Z" fill="#293952"/>
+                <circle cx="71" cy="68" r="3" fill="#192b52"/>
+                <circle cx="89" cy="68" r="3" fill="#192b52"/>
+                <path d="M72 78C76 83 84 83 88 78" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                <path d="M44 150C44 114 116 114 116 150Z" fill="#3157a4"/>
+                <circle cx="118" cy="110" r="14" fill="#f49a9e"/>
+                <rect x="28" y="106" width="26" height="20" rx="5" fill="#75cfa0"/>
+              </svg>
+            </span>
+          </span>
+          <span class="hero-dot">
+            <span class="hero-dot-inner">
+              <svg viewBox="0 0 160 160" fill="none">
+                <rect width="160" height="160" fill="#eaf7ee"/>
+                <circle cx="80" cy="64" r="28" fill="#ffe0c2"/>
+                <path d="M50 64C50 38 110 38 110 64C102 48 58 48 50 64Z" fill="#3b2c26"/>
+                <circle cx="48" cy="54" r="10" fill="#3b2c26"/>
+                <circle cx="112" cy="54" r="10" fill="#3b2c26"/>
+                <circle cx="70" cy="66" r="3.2" fill="#192b52"/>
+                <circle cx="90" cy="66" r="3.2" fill="#192b52"/>
+                <path d="M70 76C75 83 85 83 90 76" stroke="#b32f3f" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M40 156C40 112 120 112 120 156Z" fill="#f49a9e"/>
+                <path d="M68 112L80 128L92 112" fill="#ffffff"/>
+                <circle cx="80" cy="136" r="10" fill="#ffd66b"/>
+              </svg>
+            </span>
+          </span>
+          <span class="hero-dot">
+            <span class="hero-dot-inner">
+              <svg viewBox="0 0 160 160" fill="none">
+                <rect width="160" height="160" fill="#eaf5ff"/>
+                <circle cx="80" cy="68" r="26" fill="#ffdbb8"/>
+                <path d="M52 64C54 40 106 40 108 64Z" fill="#192b52"/>
+                <circle cx="71" cy="69" r="3" fill="#192b52"/>
+                <circle cx="89" cy="69" r="3" fill="#192b52"/>
+                <path d="M73 79C77 83 83 83 87 79" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                <path d="M44 150C44 114 116 114 116 150Z" fill="#75cfa0"/>
+                <rect x="60" y="114" width="40" height="28" rx="6" fill="#ffd66b"/>
+                <line x1="80" y1="114" x2="80" y2="142" stroke="#946200" stroke-width="2"/>
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Layered Royal Wave Transition -->
+      <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="var(--mnc-header-bg)" opacity="0.22" d="M0 44C360 10 720 100 1440 34V120H0Z"/>
+        <path fill="var(--mnc-header-bg)" opacity="0.45" d="M0 64C420 26 880 112 1440 50V120H0Z"/>
+        <path fill="var(--mnc-paper)" d="M0 84C380 44 900 124 1440 68V120H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Asymmetric Stats Ribbon -->
+    <section class="stats-wrap" aria-label="Nhà trường trong những con số">
+      <div class="stats-panel">
+        <div class="stats-in">
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z"/></svg>
+            </span>
+            <div>
+              <b class="mnc-tabular" data-count="18">18</b>
+              <span>Lớp học ngập tràn ánh nắng</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,116a12,12,0,1,1,12,12A12,12,0,0,1,92,116Zm72,49.55a48.13,48.13,0,0,1-72,0,8,8,0,1,1,12-10.58,32.12,32.12,0,0,0,48,0,8,8,0,1,1,12,10.58ZM164,128a12,12,0,1,1,12-12A12,12,0,0,1,164,128Z"/></svg>
+            </span>
+            <div>
+              <b class="mnc-tabular" data-count="320">320</b>
+              <span>Bé đang vui học mỗi ngày</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M178,36c-20.09,0-37.92,7.93-50,21.56C115.92,43.93,98.09,36,78,36a66.08,66.08,0,0,0-66,66c0,72.34,105.81,130.14,110.31,132.57a12,12,0,0,0,11.38,0C138.19,232.14,244,174.34,244,102A66.08,66.08,0,0,0,178,36Z"/></svg>
+            </span>
+            <div>
+              <b class="mnc-tabular" data-count="12">12</b>
+              <span>Nhận bé từ 12 tháng – 6 tuổi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pastel Program Pillar Cards + Interactive Numbered Slider -->
+    <section class="wave-band wave-band--sun" id="chuong-trinh">
+      <div class="mnc-wrap">
+        <header class="mnc-section-head">
+          <p class="mnc-script">Học qua chơi, lớn lên tự nhiên</p>
+          <h2 class="mnc-section-title">Chương trình giáo dục</h2>
+          <p>Bốn giai đoạn phát triển hài hòa theo nhịp lớn khôn của từng bé, kết hợp STEAM mầm non và kỹ năng tự lập.</p>
+        </header>
+
+        <div class="mnc-grid-4">
+          <article class="pillar-card pillar-card--brand">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M178,36c-20.09,0-37.92,7.93-50,21.56C115.92,43.93,98.09,36,78,36a66.08,66.08,0,0,0-66,66c0,72.34,105.81,130.14,110.31,132.57a12,12,0,0,0,11.38,0C138.19,232.14,244,174.34,244,102A66.08,66.08,0,0,0,178,36Z"/></svg>
+              </span>
+              <span class="pillar-age">12 – 24 tháng</span>
+            </div>
+            <h3>Khối Nhà trẻ</h3>
+            <p>Chăm sóc dịu dàng theo nhịp sinh học, kích thích giác quan, vận động tinh và tập nói đầu đời.</p>
+            <ul class="pillar-tags">
+              <li>Chơi giác quan</li>
+              <li>Âm nhạc sớm</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-card--sun">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Z"/></svg>
+              </span>
+              <span class="pillar-age">3 – 4 tuổi</span>
+            </div>
+            <h3>Mẫu giáo Bé (Mầm)</h3>
+            <p>Hình thành nếp tự phục vụ, giao tiếp tự tin cùng bạn bè qua kể chuyện, vẽ màu và đóng vai.</p>
+            <ul class="pillar-tags">
+              <li>Kỹ năng tự lập</li>
+              <li>Kể chuyện</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-card--mint">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212Z"/></svg>
+              </span>
+              <span class="pillar-age">4 – 5 tuổi</span>
+            </div>
+            <h3>Mẫu giáo Nhỡ (Chồi)</h3>
+            <p>Khơi mở tư duy đặt câu hỏi với góc thí nghiệm nhỏ, chăm sóc vườn rau xanh và làm việc nhóm.</p>
+            <ul class="pillar-tags">
+              <li>STEAM xanh</li>
+              <li>Tiếng Anh vui</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-card--coral">
+            <div class="pillar-top">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-34.34,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+              </span>
+              <span class="pillar-age">5 – 6 tuổi</span>
+            </div>
+            <h3>Tiền Tiểu học (Lá)</h3>
+            <p>Làm quen chữ cái, toán tư duy nhẹ nhàng và rèn sự tập trung để bé tự tin bước vào lớp Một.</p>
+            <ul class="pillar-tags">
+              <li>Hành trang lớp 1</li>
+              <li>Thuyết trình nhí</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Numbered Program Slider -->
+        <div class="program-slider" data-program-slider>
+          <article class="program-slide is-active" data-slide="0">
+            <div class="slide-text">
+              <span class="slide-num" aria-hidden="true">01</span>
+              <h3>Phương pháp học qua trải nghiệm sáng tạo</h3>
+              <p>
+                Mỗi tuần là một dự án nhỏ gần gũi: pha màu cầu vồng, gieo hạt hướng dương hay lắp ghép cầu gỗ. Cô giáo gợi mở bằng câu hỏi để bé mạnh dạn nói lên ý tưởng của riêng mình.
+              </p>
+              <a class="mnc-btn mnc-btn--outline" href="#lien-he">
+                <span>Đăng ký học thử</span>
+                <span class="mnc-btn-dot" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </span>
+              </a>
+            </div>
+            <div class="slide-art" aria-hidden="true">
+              <svg viewBox="0 0 480 300" fill="none">
+                <rect width="480" height="300" fill="#eaf5ff"/>
+                <circle cx="96" cy="70" r="46" fill="#ffd66b" opacity="0.6"/>
+                <rect x="64" y="136" width="352" height="114" rx="22" fill="#ffffff" stroke="#c9d7f2" stroke-width="4"/>
+                <rect x="92" y="162" width="110" height="62" rx="12" fill="#fff5d6"/>
+                <circle cx="130" cy="193" r="18" fill="#f49a9e"/>
+                <circle cx="164" cy="193" r="14" fill="#75cfa0"/>
+                <rect x="224" y="162" width="164" height="18" rx="9" fill="#91c9f7"/>
+                <rect x="224" y="192" width="120" height="14" rx="7" fill="#eaf1ff"/>
+                <path d="M296 76L334 114L384 62" stroke="#1747c8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="program-slide" data-slide="1">
+            <div class="slide-text">
+              <span class="slide-num" aria-hidden="true">02</span>
+              <h3>Sân vườn thiên nhiên &amp; vận động mỗi sáng</h3>
+              <p>
+                Hơn 600 m² sân chơi rợp bóng cây với khu vườn rau sạch, cầu thăng bằng gỗ và trò chơi dân gian giúp trẻ khỏe mạnh, dẻo dai và yêu thiên nhiên.
+              </p>
+              <a class="mnc-btn mnc-btn--outline" href="#lien-he">
+                <span>Đặt lịch tham quan</span>
+                <span class="mnc-btn-dot" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </span>
+              </a>
+            </div>
+            <div class="slide-art" aria-hidden="true">
+              <svg viewBox="0 0 480 300" fill="none">
+                <rect width="480" height="300" fill="#eaf7ee"/>
+                <circle cx="382" cy="70" r="38" fill="#ffd66b"/>
+                <path d="M0 220C120 180 340 250 480 205V300H0Z" fill="#75cfa0"/>
+                <circle cx="120" cy="148" r="46" fill="#216b45" opacity="0.85"/>
+                <rect x="113" y="180" width="14" height="58" rx="7" fill="#946200"/>
+                <circle cx="290" cy="196" r="24" fill="#f49a9e"/>
+                <circle cx="348" cy="186" r="20" fill="#91c9f7"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="program-slide" data-slide="2">
+            <div class="slide-text">
+              <span class="slide-num" aria-hidden="true">03</span>
+              <h3>Nghệ thuật, âm nhạc &amp; cảm xúc tích cực</h3>
+              <p>
+                Các giờ múa hát, cảm thụ nhịp điệu và vẽ tranh tự do giúp bé nhận diện cảm xúc, biết sẻ chia và nuôi dưỡng sự tự tin từ những bước chân đầu đời.
+              </p>
+              <a class="mnc-btn mnc-btn--outline" href="#thuc-don">
+                <span>Xem lịch sinh hoạt</span>
+                <span class="mnc-btn-dot" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </span>
+              </a>
+            </div>
+            <div class="slide-art" aria-hidden="true">
+              <svg viewBox="0 0 480 300" fill="none">
+                <rect width="480" height="300" fill="#fff0f0"/>
+                <circle cx="150" cy="150" r="78" fill="#ffd66b" opacity="0.65"/>
+                <circle cx="320" cy="145" r="64" fill="#91c9f7" opacity="0.7"/>
+                <path d="M210 198V96L318 76V176" stroke="#3157a4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="192" cy="198" r="18" fill="#1747c8"/>
+                <circle cx="300" cy="176" r="18" fill="#1747c8"/>
+              </svg>
+            </div>
+          </article>
+
+          <div class="slider-controls mnc-pills" role="group" aria-label="Chọn điểm nổi bật chương trình">
+            <button class="mnc-pill is-active" type="button" data-slide-to="0" aria-current="true">01 · Trải nghiệm</button>
+            <button class="mnc-pill" type="button" data-slide-to="1">02 · Sân vườn</button>
+            <button class="mnc-pill" type="button" data-slide-to="2">03 · Nghệ thuật</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enrollment Gradient CTA Banner (#bfe3ff -> #a6d6f7) -->
+    <section class="enroll-section" id="tuyen-sinh">
+      <div class="mnc-wrap--panel">
+        <div class="mnc-enroll-panel enroll-grid">
+          <div class="enroll-copy">
+            <p class="mnc-script">Trường Mầm non Hướng Dương</p>
+            <h2>Tuyển sinh năm học 2026 – 2027</h2>
+            <p class="mnc-bubble">“Mỗi ngày đến trường là một ngày vui”</p>
+            <ul class="mnc-checklist">
+              <li>
+                <span class="mnc-checklist-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>
+                </span>
+                Nhận trẻ từ 12 tháng đến 6 tuổi, sĩ số nhỏ theo chuẩn độ tuổi
+              </li>
+              <li>
+                <span class="mnc-checklist-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>
+                </span>
+                Giờ đón trẻ linh hoạt 7:00 – 17:00 (Thứ 2 đến Thứ 6)
+              </li>
+            </ul>
+            <a class="mnc-btn mnc-btn--light" href="#lien-he">
+              <span>Đăng ký tư vấn ngay</span>
+              <span class="mnc-btn-dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Charming Illustrated Teacher & Child Scene -->
+          <div class="enroll-art" aria-hidden="true">
+            <svg viewBox="0 0 380 340" fill="none">
+              <!-- Teacher -->
+              <circle cx="145" cy="112" r="36" fill="#ffdfc2"/>
+              <path d="M108 112C108 66 182 66 182 112C174 88 116 88 108 112Z" fill="#293952"/>
+              <circle cx="133" cy="114" r="3.5" fill="#192b52"/>
+              <circle cx="157" cy="114" r="3.5" fill="#192b52"/>
+              <path d="M135 127C140 133 150 133 155 127" stroke="#b32f3f" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M90 340C90 218 200 218 200 340Z" fill="#3157a4"/>
+              <path d="M132 168L145 190L158 168" fill="#ffffff"/>
+              <!-- Smiling Child -->
+              <circle cx="255" cy="176" r="28" fill="#ffe4ca"/>
+              <path d="M227 174C229 144 281 144 283 174Z" fill="#3b2c26"/>
+              <circle cx="246" cy="178" r="3" fill="#192b52"/>
+              <circle cx="264" cy="178" r="3" fill="#192b52"/>
+              <path d="M247 188C251 193 259 193 263 188" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M214 340C214 252 296 252 296 340Z" fill="#f49a9e"/>
+              <!-- Sunflower held by child -->
+              <line x1="205" y1="226" x2="205" y2="288" stroke="#216b45" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="205" cy="212" r="20" fill="#ffd66b" stroke="#946200" stroke-width="2"/>
+              <circle cx="205" cy="212" r="8" fill="#946200"/>
+              <!-- Floating Stars -->
+              <circle cx="64" cy="108" r="8" fill="#ffd66b"/>
+              <circle cx="318" cy="116" r="10" fill="#75cfa0"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circular Teacher Team Grid / Carousel -->
+    <section class="wave-band wave-band--mint" id="doi-ngu">
+      <div class="mnc-wrap">
+        <header class="mnc-section-head">
+          <p class="mnc-script">Tận tâm như người mẹ hiền</p>
+          <h2 class="mnc-section-title">Đội ngũ giáo viên</h2>
+          <p>Các cô giáo tốt nghiệp chuyên ngành Giáo dục Mầm non, giàu lòng yêu trẻ và luôn đồng hành lắng nghe phụ huynh.</p>
+        </header>
+
+        <div class="carousel-shell" data-carousel>
+          <button class="round-btn" type="button" data-carousel-prev aria-label="Xem giáo viên trước">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg>
+          </button>
+
+          <div class="carousel-track" data-carousel-track tabindex="0" aria-label="Danh sách đội ngũ giáo viên">
+            <article class="mnc-teacher">
+              <span class="mnc-teacher-photo">
+                <span class="mnc-teacher-frame">
+                  <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <rect width="200" height="200" fill="#eaf1ff"/>
+                    <circle cx="100" cy="84" r="38" fill="#ffdfc2"/>
+                    <path d="M60 88C60 40 140 40 140 88C130 62 70 62 60 88Z" fill="#293952"/>
+                    <circle cx="88" cy="86" r="3.5" fill="#192b52"/>
+                    <circle cx="112" cy="86" r="3.5" fill="#192b52"/>
+                    <path d="M90 100C95 106 105 106 110 100" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M44 200C44 142 156 142 156 200Z" fill="#3157a4"/>
+                    <path d="M88 144L100 162L112 144" fill="#ffd66b"/>
+                  </svg>
+                </span>
+              </span>
+              <h3>Cô Nguyễn Minh Anh</h3>
+              <p>Hiệu trưởng · 15 năm kinh nghiệm</p>
+            </article>
+
+            <article class="mnc-teacher">
+              <span class="mnc-teacher-photo">
+                <span class="mnc-teacher-frame">
+                  <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <rect width="200" height="200" fill="#fff5d6"/>
+                    <circle cx="100" cy="84" r="38" fill="#ffe2c6"/>
+                    <path d="M58 92C58 38 142 38 142 92C132 64 68 64 58 92Z" fill="#463228"/>
+                    <circle cx="88" cy="86" r="3.5" fill="#192b52"/>
+                    <circle cx="112" cy="86" r="3.5" fill="#192b52"/>
+                    <path d="M90 100C95 106 105 106 110 100" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M44 200C44 142 156 142 156 200Z" fill="#75cfa0"/>
+                    <path d="M88 144L100 162L112 144" fill="#ffffff"/>
+                  </svg>
+                </span>
+              </span>
+              <h3>Cô Trần Thảo Vy</h3>
+              <p>Tổ trưởng Chuyên môn Mẫu giáo</p>
+            </article>
+
+            <article class="mnc-teacher">
+              <span class="mnc-teacher-photo">
+                <span class="mnc-teacher-frame">
+                  <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <rect width="200" height="200" fill="#fff0f0"/>
+                    <circle cx="100" cy="84" r="38" fill="#ffdfc2"/>
+                    <path d="M60 88C60 40 140 40 140 88C128 60 72 60 60 88Z" fill="#2c2638"/>
+                    <circle cx="100" cy="36" r="14" fill="#2c2638"/>
+                    <circle cx="88" cy="86" r="3.5" fill="#192b52"/>
+                    <circle cx="112" cy="86" r="3.5" fill="#192b52"/>
+                    <path d="M90 100C95 106 105 106 110 100" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M44 200C44 142 156 142 156 200Z" fill="#f49a9e"/>
+                    <path d="M88 144L100 162L112 144" fill="#ffffff"/>
+                  </svg>
+                </span>
+              </span>
+              <h3>Cô Lê Thu Hà</h3>
+              <p>Giáo viên Lớp Mầm Hướng Dương</p>
+            </article>
+
+            <article class="mnc-teacher">
+              <span class="mnc-teacher-photo">
+                <span class="mnc-teacher-frame">
+                  <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <rect width="200" height="200" fill="#eaf5ff"/>
+                    <circle cx="100" cy="84" r="38" fill="#ffe3c8"/>
+                    <path d="M60 92C60 42 140 42 140 92C132 66 68 66 60 92Z" fill="#192b52"/>
+                    <circle cx="88" cy="86" r="3.5" fill="#192b52"/>
+                    <circle cx="112" cy="86" r="3.5" fill="#192b52"/>
+                    <path d="M90 100C95 106 105 106 110 100" stroke="#b32f3f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M44 200C44 142 156 142 156 200Z" fill="#91c9f7"/>
+                    <path d="M88 144L100 162L112 144" fill="#ffd66b"/>
+                  </svg>
+                </span>
+              </span>
+              <h3>Cô Phạm Ngọc Lan</h3>
+              <p>Giáo viên Âm nhạc &amp; Mỹ thuật</p>
+            </article>
+          </div>
+
+          <button class="round-btn" type="button" data-carousel-next aria-label="Xem giáo viên tiếp theo">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Menu, Daily Schedule & News/Notices -->
+    <section class="wave-band wave-band--sky" id="thuc-don">
+      <div class="mnc-wrap">
+        <header class="mnc-section-head">
+          <p class="mnc-script">Bữa ăn ngon, bé lớn khôn</p>
+          <h2 class="mnc-section-title">Thực đơn tuần &amp; Lịch sinh hoạt</h2>
+          <p>Thực phẩm tươi sạch kiểm duyệt mỗi sáng theo chuẩn dinh dưỡng mầm non, thay đổi phong phú theo mùa.</p>
+        </header>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div class="menu-toolbar">
+              <h3 style="font-size: 21px; font-weight: 800; color: var(--mnc-brand-deep);">Thực đơn tuần này</h3>
+              <div class="mnc-pills" role="tablist" aria-label="Chọn ngày trong tuần">
+                <button class="mnc-pill is-active" type="button" role="tab" aria-selected="true" data-day="mon">Thứ 2</button>
+                <button class="mnc-pill" type="button" role="tab" aria-selected="false" data-day="tue">Thứ 3</button>
+                <button class="mnc-pill" type="button" role="tab" aria-selected="false" data-day="wed">Thứ 4</button>
+                <button class="mnc-pill" type="button" role="tab" aria-selected="false" data-day="thu">Thứ 5</button>
+                <button class="mnc-pill" type="button" role="tab" aria-selected="false" data-day="fri">Thứ 6</button>
+              </div>
+            </div>
+
+            <table class="menu-table">
+              <thead>
+                <tr>
+                  <th>Bữa ăn</th>
+                  <th>Nhà trẻ (12–36T)</th>
+                  <th>Mẫu giáo (3–6T)</th>
+                  <th>Dinh dưỡng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Bữa ăn"><span class="meal-tag meal-tag--sun">Bữa sáng</span></td>
+                  <td data-label="Nhà trẻ (12–36T)" id="menu-bf-nt">Cháo thịt bằm bí đỏ ninh mềm</td>
+                  <td data-label="Mẫu giáo (3–6T)" id="menu-bf-mg">Phở gà ta rau mùi thơm</td>
+                  <td data-label="Dinh dưỡng" id="menu-bf-note">Giàu Vitamin A, dễ tiêu hóa</td>
+                </tr>
+                <tr>
+                  <td data-label="Bữa ăn"><span class="meal-tag meal-tag--mint">Bữa trưa</span></td>
+                  <td data-label="Nhà trẻ (12–36T)" id="menu-ln-nt">Cơm nát cá hồi sốt cà, canh rau ngót</td>
+                  <td data-label="Mẫu giáo (3–6T)" id="menu-ln-mg">Cơm tẻ, cá thu kho thơm, canh bí xanh tôm</td>
+                  <td data-label="Dinh dưỡng" id="menu-ln-note">Omega-3, Canxi, chất xơ xanh</td>
+                </tr>
+                <tr>
+                  <td data-label="Bữa ăn"><span class="meal-tag meal-tag--sky">Bữa xế</span></td>
+                  <td data-label="Nhà trẻ (12–36T)" id="menu-sn-nt">Súp gà nấm tuyết hạt sen</td>
+                  <td data-label="Mẫu giáo (3–6T)" id="menu-sn-mg">Mì Quảng gà trứng cút</td>
+                  <td data-label="Dinh dưỡng" id="menu-sn-note">Bổ sung năng lượng buổi chiều</td>
+                </tr>
+                <tr>
+                  <td data-label="Bữa ăn"><span class="meal-tag meal-tag--coral">Tráng miệng</span></td>
+                  <td data-label="Nhà trẻ (12–36T)" id="menu-ds-nt">Sữa hạt óc chó &amp; chuối chín nghiền</td>
+                  <td data-label="Mẫu giáo (3–6T)" id="menu-ds-mg">Sữa chua nhà làm &amp; thanh long đỏ</td>
+                  <td data-label="Dinh dưỡng" id="menu-ds-note">Lợi khuẩn tiêu hóa &amp; Vitamin C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="menu-card" aria-label="Thời gian biểu một ngày của bé">
+            <h3 style="font-size: 21px; font-weight: 800; color: var(--mnc-brand-deep); margin-bottom: 14px;">Một ngày của bé</h3>
+            <ul class="schedule-list">
+              <li>
+                <span class="schedule-time mnc-tabular">07:00 – 08:15</span>
+                <div><strong>Đón trẻ &amp; thể dục sáng</strong><span>Khởi động âm nhạc nhẹ nhàng, ăn sáng tại lớp</span></div>
+              </li>
+              <li>
+                <span class="schedule-time mnc-tabular">08:30 – 10:30</span>
+                <div><strong>Hoạt động học &amp; sân vườn</strong><span>Dự án STEAM, góc nghệ thuật, chơi ngoài trời</span></div>
+              </li>
+              <li>
+                <span class="schedule-time mnc-tabular">11:00 – 14:00</span>
+                <div><strong>Bữa trưa &amp; ngủ trưa</strong><span>Rửa tay 6 bước, ăn trưa, nghe nhạc ru ngủ sâu</span></div>
+              </li>
+              <li>
+                <span class="schedule-time mnc-tabular">14:30 – 16:00</span>
+                <div><strong>Bữa xế &amp; câu lạc bộ</strong><span>Kể chuyện, âm nhạc, làm quen tiếng Anh vui</span></div>
+              </li>
+              <li>
+                <span class="schedule-time mnc-tabular">16:15 – 17:00</span>
+                <div><strong>Nêu gương &amp; trả trẻ</strong><span>Trao đổi cùng phụ huynh tình hình trong ngày</span></div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- News Cards & Notices -->
+        <div id="tin-tuc" style="margin-top: 52px;">
+          <header class="mnc-section-head">
+            <h2 class="mnc-section-title">Tin tức &amp; Hoạt động</h2>
+            <p>Lưu giữ những khoảnh khắc trong trẻo và các thông báo quan trọng gửi đến quý phụ huynh.</p>
+          </header>
+
+          <div class="mnc-grid-3">
+            <article class="mnc-card">
+              <div class="news-card-media" aria-hidden="true">
+                <svg viewBox="0 0 360 270" fill="none">
+                  <rect width="360" height="270" fill="#fff5d6"/>
+                  <circle cx="80" cy="70" r="34" fill="#ffd66b"/>
+                  <rect x="44" y="130" width="272" height="96" rx="16" fill="#ffffff"/>
+                  <circle cx="110" cy="178" r="24" fill="#f49a9e"/>
+                  <circle cx="180" cy="178" r="24" fill="#75cfa0"/>
+                  <circle cx="250" cy="178" r="24" fill="#91c9f7"/>
+                </svg>
+              </div>
+              <p class="news-meta"><b>Hoạt động lớp</b> · 18/05/2026</p>
+              <h3 class="news-card-title">Ngày hội Sắc màu tuổi thơ &amp; Triển lãm tranh bé vẽ</h3>
+              <p class="news-excerpt">Hơn 120 bức tranh ngộ nghĩnh do các bé khối Mầm – Chồi – Lá tự tay sáng tác đã được trưng bày ngay tại sân trường.</p>
+            </article>
+
+            <article class="mnc-card">
+              <div class="news-card-media" aria-hidden="true">
+                <svg viewBox="0 0 360 270" fill="none">
+                  <rect width="360" height="270" fill="#eaf7ee"/>
+                  <path d="M0 190C110 150 240 220 360 175V270H0Z" fill="#75cfa0"/>
+                  <circle cx="180" cy="126" r="46" fill="#216b45" opacity="0.82"/>
+                  <rect x="174" y="156" width="12" height="46" rx="6" fill="#946200"/>
+                  <circle cx="272" cy="74" r="26" fill="#ffd66b"/>
+                </svg>
+              </div>
+              <p class="news-meta"><b>Trải nghiệm xanh</b> · 10/05/2026</p>
+              <h3 class="news-card-title">Bé làm bác nông dân nhí thu hoạch vườn rau sạch</h3>
+              <p class="news-excerpt">Các bạn nhỏ khối Lá hào hứng tưới cây, nhận biết rau mồng tơi, cải ngọt và học cách trân quý thực phẩm hàng ngày.</p>
+            </article>
+
+            <article class="mnc-card">
+              <div class="news-card-media" aria-hidden="true">
+                <svg viewBox="0 0 360 270" fill="none">
+                  <rect width="360" height="270" fill="#eaf1ff"/>
+                  <rect x="64" y="68" width="232" height="140" rx="20" fill="#3157a4"/>
+                  <circle cx="180" cy="138" r="38" fill="#ffd66b"/>
+                  <path d="M168 122L200 138L168 154Z" fill="#192b52"/>
+                </svg>
+              </div>
+              <p class="news-meta"><b>Góc phụ huynh</b> · 02/05/2026</p>
+              <h3 class="news-card-title">Hội thảo đồng hành giúp bé tự tin trước khi vào lớp 1</h3>
+              <p class="news-excerpt">Chia sẻ cùng chuyên gia tâm lý mầm non về thói quen đọc sách 15 phút mỗi tối và rèn kỹ năng giao tiếp tự tin.</p>
+            </article>
+          </div>
+
+          <div class="notices-panel">
+            <div>
+              <h3 class="mnc-section-title" style="font-size: clamp(24px, 3vw, 36px);">Thông báo mới</h3>
+              <p style="color: var(--mnc-muted); margin: 10px 0 22px;">Lịch khám sức khỏe định kỳ, họp phụ huynh và kế hoạch tuyển sinh được cập nhật minh bạch tại đây.</p>
+              <a class="mnc-btn mnc-btn--solid" href="#lien-he">
+                <span>Nhận lịch tuyển sinh</span>
+                <span class="mnc-btn-dot" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </span>
+              </a>
+            </div>
+
+            <ul class="notice-list">
+              <li>
+                <a class="mnc-notice-row" href="#tuyen-sinh">
+                  <time class="mnc-notice-date mnc-tabular" datetime="2026-05-20"><b>20</b><small>05/2026</small></time>
+                  <span class="mnc-notice-title">Thông báo kế hoạch tuyển sinh các khối Nhà trẻ &amp; Mẫu giáo năm học 2026–2027</span>
+                  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" style="color: var(--mnc-header-bg)" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="mnc-notice-row" href="#thuc-don">
+                  <time class="mnc-notice-date mnc-tabular" datetime="2026-05-14"><b>14</b><small>05/2026</small></time>
+                  <span class="mnc-notice-title">Lịch cân đo sức khỏe định kỳ học kỳ II và tư vấn dinh dưỡng cá nhân hóa</span>
+                  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" style="color: var(--mnc-header-bg)" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="mnc-notice-row" href="#lien-he">
+                  <time class="mnc-notice-date mnc-tabular" datetime="2026-05-05"><b>05</b><small>05/2026</small></time>
+                  <span class="mnc-notice-title">Thông báo tổ chức Lễ Tổng kết năm học &amp; Vui Tết Thiếu nhi 01/06</span>
+                  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" style="color: var(--mnc-header-bg)" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Inquiry Panel (Underline Inputs) -->
+    <section class="mnc-section" id="lien-he">
+      <div class="mnc-wrap--panel">
+        <div class="contact-panel">
+          <div>
+            <h2 class="mnc-section-title" style="font-size: clamp(28px, 3.4vw, 42px);">Liên hệ tham quan trường</h2>
+            <p style="color: var(--mnc-muted); margin: 10px 0 24px;">Quý phụ huynh để lại thông tin, cô phụ trách tuyển sinh sẽ gọi lại tư vấn chi tiết chương trình và học phí.</p>
+            <form class="contact-form" id="demoContactForm" novalidate>
+              <div class="mnc-field">
+                <label for="f-name">Họ và tên phụ huynh *</label>
+                <input id="f-name" name="ho_ten" type="text" placeholder="Ví dụ: Nguyễn Minh Tâm" required />
+              </div>
+              <div class="mnc-field">
+                <label for="f-phone">Số điện thoại *</label>
+                <input id="f-phone" name="so_dien_thoai" type="tel" placeholder="0236-300-0202" required />
+              </div>
+              <div class="mnc-field">
+                <label for="f-age">Độ tuổi của bé</label>
+                <input id="f-age" name="do_tuoi" type="text" placeholder="Ví dụ: 3 tuổi (lớp Mầm)" />
+              </div>
+              <div class="mnc-field form-wide">
+                <label for="f-msg">Lời nhắn gửi nhà trường</label>
+                <textarea id="f-msg" name="loi_nhan" rows="3" placeholder="Mong muốn tham quan lớp học vào sáng Thứ 4..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="mnc-btn mnc-btn--solid" type="submit">
+                  <span>Gửi thông tin</span>
+                  <span class="mnc-btn-dot" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89Z"/></svg>
+                  </span>
+                </button>
+                <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-art" aria-hidden="true">
+            <span class="float-badge float-badge--a">Mầm non<br>Hướng Dương</span>
+            <span class="float-badge float-badge--b mnc-tabular">7:00 – 17:00</span>
+            <span class="art-disc">
+              <svg viewBox="0 0 280 280" fill="none">
+                <rect width="280" height="280" fill="#eaf5ff"/>
+                <circle cx="140" cy="140" r="96" fill="#ffd66b" opacity="0.45"/>
+                <rect x="64" y="114" width="152" height="102" rx="16" fill="#ffffff" stroke="#3157a4" stroke-width="5"/>
+                <path d="M52 122L140 62L228 122Z" fill="#f49a9e"/>
+                <rect x="118" y="156" width="44" height="60" rx="22" fill="#3157a4"/>
+                <circle cx="140" cy="108" r="14" fill="#ffd66b"/>
+                <rect x="80" y="142" width="26" height="26" rx="6" fill="#91c9f7"/>
+                <rect x="174" y="142" width="26" height="26" rx="6" fill="#91c9f7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Token Swatch & Typography Specimen Strip -->
+    <section class="mnc-section" id="tokens" style="padding-top: 8px;">
+      <div class="mnc-wrap">
+        <div class="specimen-box">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 18px;">
+            <div>
+              <h2 style="font-size: 24px; font-weight: 800; color: var(--mnc-heading);">Token Specimen Strip — <code style="font-size: 0.9em; color: var(--mnc-brand);">mam-non-cobalt-ui v2.0</code></h2>
+              <p style="margin: 4px 0 0; color: var(--mnc-muted); font-size: 14.5px;">Chuyển đổi Cobalt / Emerald ở thanh trên cùng để kiểm tra tính nhất quán token trực tiếp.</p>
+            </div>
+          </div>
+
+          <div class="swatch-grid">
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-brand); color: #ffffff;">7.58:1 AA+</div>
+              <div class="swatch-meta"><strong>--mnc-brand</strong>Primary Cobalt / Emerald</div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-header-bg); color: #ffffff;">6.93:1 AA+</div>
+              <div class="swatch-meta"><strong>--mnc-header-bg</strong>Solid Royal Header</div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-footer-bg); color: var(--mnc-footer-ink);">9.12:1 AAA</div>
+              <div class="swatch-meta"><strong>--mnc-footer-bg</strong>Navy Footer Chrome</div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-sun); color: var(--mnc-heading);">10.0:1 Ink</div>
+              <div class="swatch-meta"><strong>--mnc-sun</strong>#ffd66b Fill / Dark Ink</div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-coral); color: var(--mnc-heading);">Coral Pastel</div>
+              <div class="swatch-meta"><strong>--mnc-coral</strong>#f49a9e / #fff0f0</div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-chip" style="background: var(--mnc-mint); color: var(--mnc-heading);">Mint Pastel</div>
+              <div class="swatch-meta"><strong>--mnc-mint</strong>#75cfa0 / #eaf7ee</div>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <p style="margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--mnc-muted); text-transform: uppercase;">Display · Baloo 2 (600–800)</p>
+              <p style="margin: 0; font-family: var(--mnc-font-head); font-size: 28px; font-weight: 800; line-height: 1.15; color: var(--mnc-heading);">Mầm Non Sáng Tạo</p>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--mnc-muted); text-transform: uppercase;">Body · Quicksand (400–700 max)</p>
+              <p style="margin: 0; font-family: var(--mnc-font-body); font-size: 16px; font-weight: 600; color: var(--mnc-ink);">Tiếng Việt có dấu rõ nét, thân thiện khi đọc trên điện thoại và máy tính.</p>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--mnc-muted); text-transform: uppercase;">Accent · Birthstone (400)</p>
+              <p class="mnc-script" style="margin: 0;">Nuôi dưỡng yêu thương mỗi ngày</p>
+            </div>
+          </div>
+
+          <div class="radius-row">
+            <span class="radius-demo" style="border-radius: var(--mnc-r-pill);">Pill 999px</span>
+            <span class="radius-demo" style="border-radius: var(--mnc-r-card);">Card 16px</span>
+            <span class="radius-demo" style="border-radius: var(--mnc-r-panel);">Panel 24px</span>
+            <span class="radius-demo" style="border-radius: 50%; width: 72px; height: 72px; padding: 0;">50%</span>
+            <span class="radius-demo" style="border-radius: var(--mnc-r-card); background: linear-gradient(140deg, var(--mnc-enroll-start) 25%, var(--mnc-enroll-end));">Enroll Gradient</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navy Footer (#29477f) with Scalloped Top Edge -->
+  <footer class="mnc-footer">
+    <div class="mnc-wrap footer-grid">
+      <div class="footer-brand">
+        <span class="mnc-brand-badge footer-crest">
+          <svg width="96" height="96" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" fill="#eaf5ff"/>
+            <g fill="#ffd66b" stroke="#946200" stroke-width="1.5">
+              <ellipse cx="60" cy="24" rx="8" ry="15"/>
+              <ellipse cx="60" cy="96" rx="8" ry="15"/>
+              <ellipse cx="24" cy="60" rx="15" ry="8"/>
+              <ellipse cx="96" cy="60" rx="15" ry="8"/>
+              <ellipse cx="35" cy="35" rx="8" ry="14" transform="rotate(-45 35 35)"/>
+              <ellipse cx="85" cy="85" rx="8" ry="14" transform="rotate(-45 85 85)"/>
+              <ellipse cx="85" cy="35" rx="8" ry="14" transform="rotate(45 85 35)"/>
+              <ellipse cx="35" cy="85" rx="8" ry="14" transform="rotate(45 35 85)"/>
+            </g>
+            <circle cx="60" cy="60" r="24" fill="#3157a4"/>
+            <path d="M47 64C49 71 54 75 60 75C66 75 71 71 73 64" stroke="#ffd66b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="52" cy="56" r="3" fill="#ffffff"/>
+            <circle cx="68" cy="56" r="3" fill="#ffffff"/>
+          </svg>
+        </span>
+        <p class="mnc-script" style="font-size: 32px; margin: 0 auto; max-width: 15em;">Ươm mầm yêu thương, chắp cánh tuổi thơ</p>
+      </div>
+
+      <div>
+        <h2 class="mnc-footer-title">Về nhà trường</h2>
+        <ul class="footer-links">
+          <li><a href="#top">Trang chủ</a></li>
+          <li><a href="#chuong-trinh">Chương trình học</a></li>
+          <li><a href="#doi-ngu">Đội ngũ giáo viên</a></li>
+          <li><a href="#thuc-don">Thực đơn tuần</a></li>
+          <li><a href="#tin-tuc">Tin tức &amp; Thông báo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mnc-footer-title">Liên hệ với chúng tôi</h2>
+        <ul class="footer-contact">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+            <span>Số 128 Đường Hoa Mai, Quận Hải Châu, TP. Đà Nẵng</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+            <a href="tel:02363000202">0236-300-0202</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43Z"/></svg>
+            <a href="mailto:lienhe@mnhuongduong.example.vn">lienhe@mnhuongduong.example.vn</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg>
+            <span>Thứ 2 – Thứ 6: 07:00 – 17:00</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mnc-footer-title">Tuyển sinh 2026 – 2027</h2>
+        <p style="margin: 0 0 18px; font-size: 15px;">Nhận bé từ 12 tháng đến 6 tuổi, đón trẻ từ 7:00 mỗi ngày học.</p>
+        <a class="mnc-btn mnc-btn--light" href="#lien-he">
+          <span>Đăng ký ngay</span>
+          <span class="mnc-btn-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg>
+          </span>
+        </a>
+        <div class="socials">
+          <a href="#top" aria-label="Facebook Trường Mầm non Hướng Dương">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></svg>
+          </a>
+          <a href="#top" aria-label="YouTube Trường Mầm non Hướng Dương">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.49,88.08a32.16,32.16,0,0,0-22.57-22.57C192,60,128,60,128,60s-64,0-83.92,5.51A32.16,32.16,0,0,0,21.51,88.08C16,108,16,128,16,128s0,20,5.51,39.92a32.16,32.16,0,0,0,22.57,22.57C64,196,128,196,128,196s64,0,83.92-5.51a32.16,32.16,0,0,0,22.57-22.57C240,148,240,128,240,128S240,108,234.49,88.08ZM108,156V100l52,28Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="mnc-footer-bottom">
+      <div class="mnc-wrap">
+        <p>© 2026 Trường Mầm non Hướng Dương — Đà Nẵng (Dữ liệu minh họa mẫu cho hệ thống thiết kế mam-non-cobalt-ui v2.0)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Teardrop Pin Back-to-Top -->
+  <button class="to-top" id="toTop" type="button" aria-label="Lên đầu trang">
+    <svg width="48" height="58" viewBox="0 0 75 90" fill="none" aria-hidden="true">
+      <path class="pin-shape" d="M37.5 88L12 62A27 27 0 1 1 63 62Z" fill="var(--mnc-sun)"/>
+    </svg>
+    <span class="pin-arrow" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg>
+    </span>
+  </button>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const scrollBehavior = () => (reduced.matches ? 'auto' : 'smooth');
+
+      // 1. Theme Switcher (Cobalt Default <-> Emerald Variant)
+      const themeButtons = document.querySelectorAll('[data-set-theme]');
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-theme');
+          if (mode === 'emerald') {
+            document.documentElement.setAttribute('data-theme', 'emerald');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      // 2. Mobile Navigation Drawer
+      const navToggle = document.getElementById('navToggle');
+      const siteNav = document.getElementById('site-nav');
+      const setDrawer = (open) => {
+        siteNav.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        const sr = navToggle.querySelector('.mnc-sr-only');
+        if (sr) sr.textContent = open ? 'Đóng menu' : 'Mở menu';
+      };
+      navToggle.addEventListener('click', () => setDrawer(!siteNav.classList.contains('is-open')));
+      siteNav.addEventListener('click', (e) => { if (e.target.closest('a')) setDrawer(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
+      // 3. Program Slider Tabs
+      const sliderRoot = document.querySelector('[data-program-slider]');
+      if (sliderRoot) {
+        const slides = [...sliderRoot.querySelectorAll('.program-slide')];
+        const btns = [...sliderRoot.querySelectorAll('[data-slide-to]')];
+        const showSlide = (idx) => {
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          btns.forEach((b, i) => {
+            b.classList.toggle('is-active', i === idx);
+            if (i === idx) b.setAttribute('aria-current', 'true');
+            else b.removeAttribute('aria-current');
+          });
+        };
+        btns.forEach((b) => b.addEventListener('click', () => showSlide(Number(b.dataset.slideTo))));
+      }
+
+      // 4. Teacher Carousel Scroll Buttons
+      document.querySelectorAll('[data-carousel]').forEach((root) => {
+        const track = root.querySelector('[data-carousel-track]');
+        const step = () => Math.max(track.clientWidth * 0.75, 240);
+        root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => {
+          const atStart = track.scrollLeft <= 4;
+          track.scrollTo({ left: atStart ? track.scrollWidth : track.scrollLeft - step(), behavior: scrollBehavior() });
+        });
+        root.querySelector('[data-carousel-next]')?.addEventListener('click', () => {
+          const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+          track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step(), behavior: scrollBehavior() });
+        });
+      });
+
+      // 5. Interactive Weekly Menu Tabs (Safe textContent updates)
+      const MENUS = {
+        mon: [
+          'Cháo thịt bằm bí đỏ ninh mềm', 'Phở gà ta rau mùi thơm', 'Giàu Vitamin A, dễ tiêu hóa',
+          'Cơm nát cá hồi sốt cà, canh rau ngót', 'Cơm tẻ, cá thu kho thơm, canh bí xanh tôm', 'Omega-3, Canxi, chất xơ xanh',
+          'Súp gà nấm tuyết hạt sen', 'Mì Quảng gà trứng cút', 'Bổ sung năng lượng buổi chiều',
+          'Sữa hạt óc chó & chuối chín nghiền', 'Sữa chua nhà làm & thanh long đỏ', 'Lợi khuẩn tiêu hóa & Vitamin C'
+        ],
+        tue: [
+          'Bún mọc thịt heo bằm mềm', 'Bánh canh cá lóc đồng Đà Nẵng', 'Đạm dễ hấp thu cho buổi sáng',
+          'Cơm nát thịt bò hầm khoai tây, canh mồng tơi', 'Cơm tẻ, gà rim nghệ, canh cải ngọt nấu thịt', 'Giàu Sắt, Kẽm và Vitamin nhóm B',
+          'Cháo đậu xanh tôm tươi', 'Bánh flan sữa tươi & bánh mì mềm', 'Tăng cường Canxi chiều',
+          'Sữa tươi không đường & đu đủ chín', 'Cam sành vắt tươi & lê ngọt', 'Tăng đề kháng tự nhiên'
+        ],
+        wed: [
+          'Cháo yến mạch thịt gà xé nhỏ', 'Nui sao nấu sườn non cà rốt', 'Chất xơ hòa tan & tinh bột chậm',
+          'Cơm nát tôm rim nhạt, canh bí đỏ thịt bằm', 'Cơm tẻ, thịt viên sốt cà, canh chua cá bông lau', 'Cân bằng đạm động – thực vật',
+          'Chè hạt sen táo đỏ ít ngọt', 'Bún riêu cua đồng đậu phụ', 'Giàu Canxi tự nhiên',
+          'Sữa đậu nành ấm & bơ dầm', 'Dưa hấu đỏ & sữa chua uống', 'Bù nước & điện giải dịu mát'
+        ],
+        thu: [
+          'Súp cua trứng cút măng tây', 'Xôi đậu xanh ruốc thịt thăn', 'No lâu, giàu dưỡng chất sáng',
+          'Cơm nát cá basa hấp gừng, canh rau dền', 'Cơm tẻ, bò xào bông cải, canh khoai mỡ tôm', 'Phát triển trí não & chiều cao',
+          'Cháo lươn đồng khoai môn', 'Bánh cuốn nhân thịt mộc nhĩ', 'Dễ ăn, đổi vị chiều',
+          'Sữa hạt hạnh nhân & xoài chín', 'Táo đỏ cắt lát & sữa tươi', 'Giàu chất chống oxy hóa'
+        ],
+        fri: [
+          'Miến gà xé mềm nấu nấm hương', 'Bánh mì ốp la sữa tươi nóng', 'Khởi đầu cuối tuần đầy hào hứng',
+          'Cơm nát thịt kho trứng cút, canh cải bó xôi', 'Cơm tẻ, tôm rim dừa, canh rau củ thập cẩm', 'Đa dạng sắc màu rau củ',
+          'Bánh bông lan cam tươi nhà nướng', 'Cháo sườn non đậu Hà Lan', 'Thơm mềm, bé rất yêu thích',
+          'Sữa chua nếp cẩm xay mịn', 'Nho không hạt & sữa hạt sen', 'Dịu nhẹ, tròn vị cuối tuần'
+        ]
+      };
+      const cellIds = [
+        'menu-bf-nt', 'menu-bf-mg', 'menu-bf-note',
+        'menu-ln-nt', 'menu-ln-mg', 'menu-ln-note',
+        'menu-sn-nt', 'menu-sn-mg', 'menu-sn-note',
+        'menu-ds-nt', 'menu-ds-mg', 'menu-ds-note'
+      ];
+      const dayTabs = document.querySelectorAll('[data-day]');
+      dayTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const data = MENUS[tab.dataset.day];
+          if (!data) return;
+          dayTabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          cellIds.forEach((id, idx) => {
+            const cell = document.getElementById(id);
+            if (cell) cell.textContent = data[idx];
+          });
+        });
+      });
+
+      // 6. Demo Contact Form Validation (Client-Side Only)
+      const form = document.getElementById('demoContactForm');
+      const note = document.getElementById('formNote');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('f-name').value.trim();
+        const phoneVal = document.getElementById('f-phone').value.trim();
+        if (!nameVal || phoneVal.replace(/[^0-9]/g, '').length < 8) {
+          note.className = 'form-note is-err';
+          note.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ (tối thiểu 8 chữ số).';
+          return;
+        }
+        note.className = 'form-note is-ok';
+        note.textContent = 'Cảm ơn ' + nameVal + '! Yêu cầu minh họa đã được ghi nhận (chế độ xem trước tĩnh).';
+        form.reset();
+      });
+
+      // 7. Count-Up Stats & Back-to-Top Observer
+      const toTop = document.getElementById('toTop');
+      if ('IntersectionObserver' in window) {
+        const sentinel = document.createElement('div');
+        sentinel.style.cssText = 'position:absolute;top:400px;left:0;width:1px;height:1px;pointer-events:none';
+        document.body.prepend(sentinel);
+        new IntersectionObserver(([entry]) => {
+          toTop.classList.toggle('is-visible', !entry.isIntersecting);
+        }).observe(sentinel);
+      }
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
+
+      if (!reduced.matches && 'IntersectionObserver' in window) {
+        const counters = document.querySelectorAll('[data-count]');
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            cio.unobserve(target);
+            const targetNum = Number(target.dataset.count);
+            const start = performance.now();
+            const tick = (now) => {
+              const p = Math.min((now - start) / 950, 1);
+              target.textContent = String(Math.round(targetNum * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach((el) => cio.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>

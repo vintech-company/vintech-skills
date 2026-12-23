@@ -1,6 +1,16 @@
 {
   "skills": [
     {
+      "name": "skill-inspector",
+      "repo": "https://github.com/NVIDIA/skillspector.git",
+      "branch": "main",
+      "sourcePath": "skills/skill-inspector",
+      "targetPath": "security/skill-inspector",
+      "includeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
       "name": "vn-tmdt-compliance",
       "repo": "https://github.com/vbc-official/vn-tmdt-compliance.git",
       "branch": "main",

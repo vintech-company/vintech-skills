@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Nội Bộ — Trường Mầm non Hoa Hồng | mam-non-internal-ui Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    /* Page-specific preview layout built strictly on --mni-* tokens (zero hardcoded white/black) */
+    .pv-theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--mni-line-strong);
+      border-radius: var(--mni-radius);
+      background: var(--mni-surface-muted);
+    }
+    .pv-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: var(--mni-radius-sm);
+      background: transparent;
+      color: var(--mni-muted);
+      font-size: var(--mni-text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--mni-dur-fast) ease, color var(--mni-dur-fast) ease;
+    }
+    .pv-theme-btn[aria-pressed="true"] {
+      background: var(--mni-surface);
+      color: var(--mni-accent-dark);
+      box-shadow: 0 1px 4px rgb(var(--mni-shadow-rgb) / 10%);
+    }
+    .pv-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--mni-line-strong);
+    }
+    .pv-dot--staff { background: #db2777; }
+    .pv-dot--family { background: #c2306b; }
+    .pv-dot--dark { background: #1c1822; }
+    .pv-theme-text { display: none; }
+    @media (min-width: 640px) {
+      .pv-theme-text { display: inline; }
+    }
+
+    .pv-year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--mni-line-strong);
+      border-radius: var(--mni-radius-md);
+      background: var(--mni-surface);
+      color: var(--mni-ink);
+      font-size: var(--mni-text-xs);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pv-notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: var(--mni-radius-pill);
+      border: 2px solid var(--mni-surface);
+      background: var(--mni-danger);
+      color: var(--mni-on-danger);
+      font-size: 0.625rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-collapse-btn {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .pv-collapse-btn { display: inline-grid; }
+    }
+
+    .pv-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--mni-space-4);
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .pv-main-grid {
+        grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.95fr);
+      }
+    }
+
+    .pv-stack {
+      display: grid;
+      gap: var(--mni-space-4);
+      min-width: 0;
+    }
+
+    .pv-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--mni-space-2);
+    }
+    @media (min-width: 640px) {
+      .pv-toolbar {
+        grid-template-columns: minmax(180px, 1.4fr) minmax(170px, 1fr) minmax(150px, 0.9fr);
+        align-items: end;
+      }
+    }
+
+    .pv-search-wrap {
+      position: relative;
+      display: grid;
+      gap: 4px;
+    }
+    .pv-search-box {
+      position: relative;
+    }
+    .pv-search-box .mni-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mni-muted);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+    }
+    .pv-search-box .mni-input {
+      padding-left: 34px;
+    }
+
+    .pv-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--mni-space-2);
+      margin-bottom: var(--mni-space-3);
+    }
+    .pv-section-head h2 {
+      margin: 0;
+      font-size: var(--mni-text-lg);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .pv-welcome-art {
+      display: none;
+      align-items: center;
+      gap: var(--mni-space-2);
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .pv-welcome-art { display: flex; }
+    }
+    .pv-art-tile {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--mni-radius-md);
+      background: var(--mni-tone-soft);
+      color: var(--mni-tone);
+    }
+
+    .pv-roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--mni-space-3);
+      padding: var(--mni-space-2) 0;
+      border-top: 1px solid var(--mni-line);
+    }
+    .pv-roster-item:first-child { border-top: 0; padding-top: 0; }
+    .pv-roster-person {
+      display: flex;
+      align-items: center;
+      gap: var(--mni-space-2);
+      min-width: 0;
+    }
+    .pv-roster-person > span { display: grid; min-width: 0; }
+    .pv-roster-person b { font-size: var(--mni-text-sm); }
+    .pv-roster-person small { color: var(--mni-muted); font-size: var(--mni-text-xs); }
+
+    .pv-meal-toggle {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .pv-pill-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--mni-line-strong);
+      border-radius: var(--mni-radius-pill);
+      background: var(--mni-surface);
+      color: var(--mni-muted);
+      font-size: var(--mni-text-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pv-pill-btn[aria-pressed="true"].is-present {
+      border-color: var(--mni-green-ink);
+      background: var(--mni-green-soft);
+      color: var(--mni-green-ink);
+    }
+    .pv-pill-btn[aria-pressed="true"].is-absent {
+      border-color: var(--mni-danger);
+      background: var(--mni-danger-soft);
+      color: var(--mni-danger);
+    }
+
+    .pv-preview-sheet {
+      padding: var(--mni-space-5);
+      border: 1px solid var(--mni-line);
+      border-radius: var(--mni-radius);
+      background: var(--mni-bg);
+      display: grid;
+      gap: var(--mni-space-3);
+    }
+    .pv-preview-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--mni-space-3);
+      margin: 0;
+      padding-top: var(--mni-space-3);
+      border-top: 1px solid var(--mni-line);
+    }
+    .pv-preview-meta dt { color: var(--mni-muted); font-size: var(--mni-text-xs); }
+    .pv-preview-meta dd { margin: 2px 0 0; font-size: var(--mni-text-sm); font-weight: 600; }
+
+    .pv-toast-banner {
+      position: fixed;
+      top: calc(16px + var(--mni-safe-top));
+      right: var(--mni-workspace-px);
+      z-index: var(--mni-z-toast);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--mni-space-2);
+      padding: var(--mni-space-3) var(--mni-space-4);
+      border-radius: var(--mni-radius);
+      background: var(--mni-success-solid);
+      color: var(--mni-on-success);
+      font-size: var(--mni-text-sm);
+      font-weight: 600;
+      box-shadow: var(--mni-shadow-bar);
+    }
+    .pv-toast-banner[hidden] { display: none; }
+
+    .pv-more-list {
+      display: grid;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: var(--mni-space-2) 0;
+    }
+    .pv-more-list + .pv-more-list {
+      border-top: 1px solid var(--mni-line);
+    }
+    .pv-more-list button {
+      display: flex;
+      align-items: center;
+      gap: var(--mni-space-3);
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--mni-space-3);
+      border: 0;
+      border-radius: var(--mni-radius);
+      background: transparent;
+      color: var(--mni-ink);
+      font-size: var(--mni-text-base);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .pv-more-list button:hover {
+      background: var(--mni-accent-soft);
+      color: var(--mni-accent-dark);
+    }
+
+    .pv-row-link {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--mni-ink);
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .pv-row-link:hover {
+      color: var(--mni-accent-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pv-range-note {
+      margin: var(--mni-space-2) 0 0;
+      padding: var(--mni-space-2) var(--mni-space-3);
+      border-radius: var(--mni-radius-sm);
+      background: var(--mni-surface-muted);
+      color: var(--mni-muted);
+      font-size: var(--mni-text-xs);
+    }
+    .pv-range-note b { color: var(--mni-ink); }
+  </style>
+</head>
+<body>
+  <!-- Hidden SVG Symbol Sprite (Lucide Outlined style, stroke-width 2) -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="ic-cal-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="ic-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="ic-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="ic-panel" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="ic-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="ic-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="ic-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-more-v" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="ic-more-h" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <div class="mni-shell" id="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <button type="button" class="mni-drawer-backdrop" id="drawer-backdrop" aria-label="Đóng thanh điều hướng" hidden></button>
+
+    <!-- Adaptive Sidebar (Mobile Drawer -> 72px Tablet Rail -> 236px/72px Desktop) -->
+    <aside class="mni-sidebar" id="app-sidebar" aria-label="Thanh điều hướng chính">
+      <div class="mni-brand">
+        <span class="mni-brand-mark" aria-hidden="true">HH</span>
+        <span class="mni-brand-text">
+          Mầm non <b>Hoa Hồng</b>
+          <small>Cổng Nội Bộ</small>
+        </span>
+      </div>
+
+      <nav class="mni-sidebar-nav" aria-label="Chức năng cổng nội bộ">
+        <button type="button" class="mni-nav-item is-active" aria-current="page" data-nav="Tổng quan">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-home"/></svg>
+          <span class="mni-nav-label">Tổng quan</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Điểm danh & Chấm cơm">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-cal-days"/></svg>
+          <span class="mni-nav-label">Điểm danh &amp; Chấm cơm</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Chấm công CBNV">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-clock"/></svg>
+          <span class="mni-nav-label">Chấm công CBNV</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Sổ sức khỏe trẻ">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-heart"/></svg>
+          <span class="mni-nav-label">Sổ sức khỏe trẻ</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Thực đơn tuần">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-utensils"/></svg>
+          <span class="mni-nav-label">Thực đơn tuần</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Kho hồ sơ & Tài liệu">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-folder"/></svg>
+          <span class="mni-nav-label">Kho hồ sơ &amp; Tài liệu</span>
+        </button>
+        <button type="button" class="mni-nav-item" data-nav="Hồ sơ CBNV & Lớp">
+          <svg class="mni-icon" aria-hidden="true"><use href="#ic-users"/></svg>
+          <span class="mni-nav-label">Hồ sơ CBNV &amp; Lớp</span>
+        </button>
+      </nav>
+
+      <div class="mni-sidebar-footer">
+        <button type="button" class="mni-account-trigger" id="account-trigger" title="Cô Trần Thảo Vy — Tổ trưởng Lớp Mầm 1">
+          <span class="mni-avatar" aria-hidden="true">TV</span>
+          <span class="mni-account-text">
+            <b>Cô Trần Thảo Vy</b>
+            <small>Tổ trưởng · Lớp Mầm 1</small>
+          </span>
+          <svg class="mni-icon mni-icon-sm mni-account-chevron" aria-hidden="true"><use href="#ic-settings"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="mni-workspace" id="main-workspace">
+      <header class="mni-header">
+        <div class="mni-container mni-header-inner">
+          <div class="mni-header-left">
+            <button type="button" class="mni-icon-btn mni-mobile-only" id="mobile-drawer-btn" aria-label="Mở menu điều hướng">
+              <svg class="mni-icon" aria-hidden="true"><use href="#ic-menu"/></svg>
+            </button>
+            <button type="button" class="mni-icon-btn pv-collapse-btn" id="collapse-sidebar-btn" aria-label="Thu gọn hoặc mở rộng thanh bên" title="Thu gọn thanh bên">
+              <svg class="mni-icon" aria-hidden="true"><use href="#ic-panel"/></svg>
+            </button>
+            <span class="pv-year-pill">
+              <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-cal-days"/></svg>
+              <span>Năm học 2026–2027</span>
+            </span>
+          </div>
+
+          <div class="mni-header-right">
+            <!-- 3-Way Live Theme Switcher -->
+            <div class="pv-theme-switch" role="group" aria-label="Chọn giao diện màu">
+              <button type="button" class="pv-theme-btn" data-theme-choice="staff" aria-pressed="true" title="Staff Clean (#db2777)">
+                <span class="pv-dot pv-dot--staff" aria-hidden="true"></span>
+                <span class="pv-theme-text">Staff Clean</span>
+              </button>
+              <button type="button" class="pv-theme-btn" data-theme-choice="family" aria-pressed="false" title="Family Warm (#fffaf7 / #c2306b)">
+                <span class="pv-dot pv-dot--family" aria-hidden="true"></span>
+                <span class="pv-theme-text">Family Warm</span>
+              </button>
+              <button type="button" class="pv-theme-btn" data-theme-choice="dark" aria-pressed="false" title="Plum Dark (#1c1822 / #ec79a7)">
+                <span class="pv-dot pv-dot--dark" aria-hidden="true"></span>
+                <span class="pv-theme-text">Plum Dark</span>
+              </button>
+            </div>
+
+            <button type="button" class="mni-icon-btn" id="demo-unsaved-btn" title="Thử thanh nhắc thay đổi chưa lưu" aria-label="Thông báo nội bộ (2 chưa đọc)">
+              <svg class="mni-icon" aria-hidden="true"><use href="#ic-bell"/></svg>
+              <span class="pv-notif-badge">2</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="mni-container mni-page-content">
+        <!-- Breadcrumb + Page Title + PageInfo -->
+        <div>
+          <nav class="mni-breadcrumb" aria-label="Đường dẫn trang">
+            <ol>
+              <li><a href="#tong-quan">Trang chủ</a><span aria-hidden="true">/</span></li>
+              <li><a href="#hoat-dong">Vận hành nội bộ</a><span aria-hidden="true">/</span></li>
+              <li aria-current="page">Tổng quan Lớp Mầm 1</li>
+            </ol>
+          </nav>
+
+          <div class="mni-title-row">
+            <h1 id="page-heading">Tổng quan vận hành — Trường Mầm non Hoa Hồng</h1>
+            <span class="mni-page-info" id="page-info">
+              <button type="button" class="mni-page-info-trigger" id="page-info-btn" aria-label="Hướng dẫn trang" aria-expanded="false" aria-describedby="page-info-tip">
+                <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-info"/></svg>
+              </button>
+              <span class="mni-page-info-tip" id="page-info-tip" role="tooltip">
+                <strong>Hướng dẫn nhanh:</strong> Chọn nhiều hồ sơ trong danh sách để mở thanh thao tác hàng loạt (BulkBar), thử gõ không dấu trong ô lọc (vd: <em>mam 1</em>), hoặc đổi trạng thái điểm danh Lớp Mầm 1 để kích hoạt UnsavedToast.
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Welcome Hero Banner -->
+        <section class="mni-welcome" aria-label="Lời chào đầu ngày">
+          <div>
+            <p class="mni-welcome-kicker">Cổng Nội Bộ · Cơ sở Trung tâm · Tuần học thứ 07</p>
+            <h2>Chào buổi sáng, Cô Trần Thảo Vy.</h2>
+            <p>Lớp Mầm 1 đã hoàn tất chốt suất ăn bán trú trước 08:30. Còn 2 hồ sơ chuyên môn cần rà soát trong tuần.</p>
+          </div>
+          <div class="pv-welcome-art" aria-hidden="true">
+            <span class="pv-art-tile mni-tone-sun"><svg class="mni-icon" aria-hidden="true"><use href="#ic-book"/></svg></span>
+            <span class="pv-art-tile mni-tone-sky"><svg class="mni-icon" aria-hidden="true"><use href="#ic-folder"/></svg></span>
+            <span class="pv-art-tile mni-tone-green"><svg class="mni-icon" aria-hidden="true"><use href="#ic-cal-days"/></svg></span>
+          </div>
+        </section>
+
+        <!-- Week Context Strip -->
+        <div class="mni-week-strip" role="status">
+          <svg class="mni-icon mni-icon-sm" style="color:var(--mni-accent-dark)" aria-hidden="true"><use href="#ic-cal-days"/></svg>
+          <span><strong>Tuần 07 (19/10 – 25/10/2026)</strong> · Chủ đề: Gia đình &amp; Dinh dưỡng mùa thu</span>
+          <span class="mni-badge mni-tone-sun" style="margin-left:auto">Hạn nộp kế hoạch: Thứ Sáu 17:00</span>
+        </div>
+
+        <!-- 4-Column KPI Summary Cards -->
+        <section class="mni-kpi-grid" aria-label="Chỉ số nhanh trong ngày">
+          <article class="mni-kpi-card mni-tone-green">
+            <span class="mni-kpi-icon"><svg class="mni-icon" aria-hidden="true"><use href="#ic-cal-days"/></svg></span>
+            <div class="mni-kpi-body">
+              <span class="mni-kpi-label">Chấm cơm Lớp Mầm 1</span>
+              <span class="mni-kpi-value" id="kpi-meals">28/30</span>
+              <span class="mni-kpi-detail">2 bé nghỉ có phép</span>
+            </div>
+          </article>
+          <article class="mni-kpi-card mni-tone-sky">
+            <span class="mni-kpi-icon"><svg class="mni-icon" aria-hidden="true"><use href="#ic-clock"/></svg></span>
+            <div class="mni-kpi-body">
+              <span class="mni-kpi-label">Chấm công CBNV</span>
+              <span class="mni-kpi-value">34/36</span>
+              <span class="mni-kpi-detail">2 cô tập huấn quận</span>
+            </div>
+          </article>
+          <article class="mni-kpi-card mni-tone-pink">
+            <span class="mni-kpi-icon"><svg class="mni-icon" aria-hidden="true"><use href="#ic-folder"/></svg></span>
+            <div class="mni-kpi-body">
+              <span class="mni-kpi-label">Hồ sơ tuần này</span>
+              <span class="mni-kpi-value">14/16</span>
+              <span class="mni-kpi-detail">87,5% đã nộp đúng hạn</span>
+            </div>
+          </article>
+          <article class="mni-kpi-card mni-tone-sun">
+            <span class="mni-kpi-icon"><svg class="mni-icon" aria-hidden="true"><use href="#ic-heart"/></svg></span>
+            <div class="mni-kpi-body">
+              <span class="mni-kpi-label">Sổ sức khỏe đợt 1</span>
+              <span class="mni-kpi-value">96%</span>
+              <span class="mni-kpi-detail">Còn 1 lớp cập nhật cân đo</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Operational Two-Column Grid -->
+        <div class="pv-main-grid">
+          <!-- Left Column: Filter Toolbar + Multi-Select ListRows + Class Roster Quick Edit -->
+          <div class="pv-stack">
+            <section class="mni-card" aria-label="Hồ sơ và tài liệu vận hành">
+              <div class="pv-section-head">
+                <h2>Hồ sơ, Thực đơn &amp; Thông báo nội bộ</h2>
+                <button type="button" class="mni-btn mni-btn--secondary" id="open-sample-preview">
+                  <svg class="mni-icon" aria-hidden="true"><use href="#ic-eye"/></svg>
+                  <span>Xem mẫu A4</span>
+                </button>
+              </div>
+
+              <!-- Search + FilterCombobox + DatePicker -->
+              <div class="pv-toolbar">
+                <div class="pv-search-wrap">
+                  <label class="mni-field-label" for="doc-search">Tìm hồ sơ / văn bản</label>
+                  <div class="pv-search-box">
+                    <svg class="mni-icon" aria-hidden="true"><use href="#ic-search"/></svg>
+                    <input type="search" id="doc-search" class="mni-input" placeholder="Gõ tên tài liệu, vd: thuc don, cham cong..." />
+                  </div>
+                </div>
+
+                <!-- Interactive Vietnamese Diacritic-Insensitive FilterCombobox -->
+                <div class="mni-combobox" id="scope-combobox">
+                  <span class="mni-field-label" id="scope-label">Phạm vi / Lớp học</span>
+                  <button type="button" class="mni-combobox-trigger" id="scope-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="scope-label scope-trigger">
+                    <span id="scope-value-text">Tất cả phạm vi</span>
+                    <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-chev-down"/></svg>
+                  </button>
+                  <div class="mni-combobox-popover" id="scope-popover" hidden>
+                    <input type="search" class="mni-input" id="scope-search" role="combobox" aria-label="Tìm phạm vi hoặc lớp học" aria-expanded="true" aria-controls="scope-list" placeholder="Gõ không dấu (vd: mam 1)..." autocomplete="off" />
+                    <ul role="listbox" id="scope-list" aria-labelledby="scope-label"></ul>
+                  </div>
+                </div>
+
+                <!-- Interactive DatePicker -->
+                <div class="mni-datepicker" id="filter-datepicker">
+                  <span class="mni-field-label">Ngày áp dụng</span>
+                  <button type="button" class="mni-datepicker-trigger" id="dp-trigger" aria-haspopup="dialog" aria-expanded="false">
+                    <span id="dp-display" class="mni-tabular">20/10/2026</span>
+                    <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-cal-days"/></svg>
+                  </button>
+                  <div class="mni-datepicker-popover" id="dp-popover" role="dialog" aria-label="Chọn ngày áp dụng" hidden>
+                    <div class="mni-calendar" id="dp-calendar"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Selectable ListRows Card -->
+            <section class="mni-card mni-list-rows" aria-label="Danh sách tài liệu nội bộ">
+              <label class="mni-list-rows-header">
+                <input type="checkbox" class="mni-checkbox" id="select-all-rows" aria-label="Chọn tất cả hồ sơ trên trang" />
+                <span>Chọn tất cả (<span id="visible-count" class="mni-tabular">6</span> hồ sơ)</span>
+              </label>
+              <div id="list-rows-container"></div>
+            </section>
+
+            <!-- Interactive Daily Meal Quick Check (Triggers UnsavedToast) -->
+            <section class="mni-card" aria-label="Chấm cơm nhanh Lớp Mầm 1">
+              <div class="pv-section-head">
+                <h2>Chấm cơm nhanh — Lớp Mầm 1 (thử sửa để bật UnsavedToast)</h2>
+                <span class="mni-badge mni-tone-green">Sĩ số: 30 trẻ</span>
+              </div>
+              <div id="roster-list"></div>
+            </section>
+          </div>
+
+          <!-- Right Column: Mini Calendar Range Widget + Class Summary Table -->
+          <div class="pv-stack">
+            <section class="mni-card" aria-label="Lịch công tác tháng">
+              <div class="pv-section-head">
+                <h2>Lịch công tác (chọn khoảng ngày)</h2>
+                <span class="mni-badge mni-tone-pink">T2 – CN</span>
+              </div>
+              <div class="mni-calendar" id="side-calendar"></div>
+              <p class="pv-range-note" id="range-note">Đang chọn: <b class="mni-tabular">19/10/2026 – 23/10/2026</b> (bấm hai ngày bất kỳ để đổi khoảng)</p>
+            </section>
+
+            <section class="mni-card" aria-label="Tổng hợp điểm danh theo lớp">
+              <div class="pv-section-head">
+                <h2>Tổng hợp lớp trong ngày</h2>
+                <span class="mni-muted" style="font-size:var(--mni-text-xs)">Cơ sở Trung tâm</span>
+              </div>
+              <div class="mni-table-wrap">
+                <table class="mni-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Lớp</th>
+                      <th scope="col">Đi học</th>
+                      <th scope="col">Suất ăn</th>
+                      <th scope="col">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Lớp Mầm 1</strong></td>
+                      <td class="mni-tabular">28/30</td>
+                      <td class="mni-tabular">28</td>
+                      <td><span class="mni-badge mni-tone-green">Đã chốt</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Lớp Chồi 2</strong></td>
+                      <td class="mni-tabular">31/32</td>
+                      <td class="mni-tabular">31</td>
+                      <td><span class="mni-badge mni-tone-green">Đã chốt</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Lớp Lá 1</strong></td>
+                      <td class="mni-tabular">33/35</td>
+                      <td class="mni-tabular">33</td>
+                      <td><span class="mni-badge mni-tone-sun">Đã sửa</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Lớp Nhà trẻ 1</strong></td>
+                      <td class="mni-tabular">19/22</td>
+                      <td class="mni-tabular">19</td>
+                      <td><span class="mni-badge mni-tone-pink">Chờ duyệt</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation (4 Daily Tabs + More Sheet) -->
+    <nav class="mni-bottom-nav" aria-label="Điều hướng nhanh điện thoại">
+      <button type="button" class="mni-bottom-nav-item is-active" aria-current="page">
+        <span class="mni-icon-pill"><svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-home"/></svg></span>
+        <span>Tổng quan</span>
+      </button>
+      <button type="button" class="mni-bottom-nav-item">
+        <span class="mni-icon-pill"><svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-cal-days"/></svg></span>
+        <span>Điểm danh</span>
+      </button>
+      <button type="button" class="mni-bottom-nav-item">
+        <span class="mni-icon-pill"><svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-folder"/></svg></span>
+        <span>Hồ sơ</span>
+      </button>
+      <button type="button" class="mni-bottom-nav-item">
+        <span class="mni-icon-pill"><svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-clock"/></svg></span>
+        <span>Chấm công</span>
+      </button>
+      <button type="button" class="mni-bottom-nav-item" id="mobile-more-btn" aria-haspopup="dialog">
+        <span class="mni-icon-pill"><svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-more-h"/></svg></span>
+        <span>Thêm</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating BulkActionBar -->
+  <div class="mni-bulk-bar" id="bulk-bar" role="region" aria-label="Thao tác hàng loạt" hidden>
+    <span class="mni-bulk-count" aria-live="polite">Đã chọn <b id="bulk-count" class="mni-tabular">0</b> mục</span>
+    <button type="button" class="mni-btn mni-btn--secondary" id="bulk-approve-btn">
+      <svg class="mni-icon" aria-hidden="true"><use href="#ic-check"/></svg>
+      <span>Đánh dấu đã duyệt</span>
+    </button>
+    <button type="button" class="mni-btn mni-btn--danger" id="bulk-delete-btn">
+      <svg class="mni-icon" aria-hidden="true"><use href="#ic-trash"/></svg>
+      <span>Xóa chọn</span>
+    </button>
+    <button type="button" class="mni-icon-btn mni-icon-btn--quiet" id="bulk-clear-btn" aria-label="Hủy chọn" title="Hủy chọn">
+      <svg class="mni-icon" aria-hidden="true"><use href="#ic-x"/></svg>
+    </button>
+  </div>
+
+  <!-- Floating UnsavedToast -->
+  <div class="mni-unsaved-toast" id="unsaved-toast" role="region" aria-label="Thay đổi chưa lưu" hidden>
+    <span class="mni-unsaved-text" aria-live="polite">
+      <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-alert"/></svg>
+      <span id="unsaved-msg">Có thay đổi chưa lưu ở Lớp Mầm 1</span>
+    </span>
+    <button type="button" class="mni-btn mni-btn--secondary" id="unsaved-cancel-btn">Hủy</button>
+    <button type="button" class="mni-btn" id="unsaved-save-btn">Lưu thay đổi</button>
+  </div>
+
+  <!-- Success Feedback Toast -->
+  <div class="pv-toast-banner" id="success-toast" role="status" aria-live="polite" hidden>
+    <svg class="mni-icon mni-icon-sm" aria-hidden="true"><use href="#ic-check"/></svg>
+    <span id="success-toast-text">Đã lưu thành công.</span>
+  </div>
+
+  <!-- Native <dialog> PreviewModal -->
+  <dialog class="mni-modal mni-modal--preview" id="preview-modal" aria-labelledby="preview-modal-title" aria-modal="true">
+    <header class="mni-modal-head">
+      <h2 id="preview-modal-title">Xem trước tài liệu</h2>
+      <button type="button" class="mni-btn mni-btn--secondary" id="close-preview-btn">Đóng</button>
+    </header>
+    <div class="pv-preview-sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span class="mni-badge mni-tone-pink" id="preview-badge">PDF · Khổ A4</span>
+        <span class="mni-muted mni-tabular" id="preview-date" style="font-size:var(--mni-text-xs)">20/10/2026</span>
+      </div>
+      <h3 id="preview-doc-heading" style="margin:0;font-size:var(--mni-text-xl)">Thực đơn tuần 07 — Nhóm lớp Mầm &amp; Chồi</h3>
+      <p id="preview-doc-summary" class="mni-muted" style="margin:0">
+        Bản xem trước bố cục khổ A4 của hệ thống cổng nội bộ Trường Mầm non Hoa Hồng. Nội dung mẫu mô phỏng đầy đủ phần thông tin phân loại, người phụ trách và phê duyệt ban giám hiệu.
+      </p>
+      <dl class="pv-preview-meta">
+        <div><dt>Đơn vị / Lớp</dt><dd id="preview-scope">Lớp Mầm 1</dd></div>
+        <div><dt>Người phụ trách</dt><dd id="preview-author">Cô Trần Thảo Vy</dd></div>
+        <div><dt>Trạng thái</dt><dd id="preview-status">Đã duyệt</dd></div>
+      </dl>
+    </div>
+    <footer class="mni-modal-foot">
+      <button type="button" class="mni-btn mni-btn--ghost" id="preview-download-btn">
+        <svg class="mni-icon" aria-hidden="true"><use href="#ic-download"/></svg>
+        <span>Tải xuống bản sao</span>
+      </button>
+      <button type="button" class="mni-btn" id="preview-ok-btn">Xác nhận đã xem</button>
+    </footer>
+  </dialog>
+
+  <!-- Native <dialog> Mobile More Bottom Sheet -->
+  <dialog class="mni-modal" id="more-sheet" aria-labelledby="more-sheet-title" aria-modal="true">
+    <header class="mni-modal-head">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="mni-avatar" aria-hidden="true">TV</span>
+        <div>
+          <h2 id="more-sheet-title" style="font-size:var(--mni-text-lg)">Cô Trần Thảo Vy</h2>
+          <small class="mni-muted">Tổ trưởng · Lớp Mầm 1</small>
+        </div>
+      </div>
+      <button type="button" class="mni-icon-btn mni-icon-btn--quiet" id="close-more-btn" aria-label="Đóng">
+        <svg class="mni-icon" aria-hidden="true"><use href="#ic-x"/></svg>
+      </button>
+    </header>
+    <ul class="pv-more-list">
+      <li><button type="button" data-more-action="Sổ sức khỏe trẻ"><svg class="mni-icon" aria-hidden="true"><use href="#ic-heart"/></svg>Sổ sức khỏe trẻ</button></li>
+      <li><button type="button" data-more-action="Thực đơn tuần"><svg class="mni-icon" aria-hidden="true"><use href="#ic-utensils"/></svg>Thực đơn tuần</button></li>
+      <li><button type="button" data-more-action="Hồ sơ CBNV & Lớp"><svg class="mni-icon" aria-hidden="true"><use href="#ic-users"/></svg>Hồ sơ CBNV &amp; Lớp</button></li>
+    </ul>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- Fictional Demo Data (100% synthetic) --- */
+      const SCOPES = [
+        { value: '', label: 'Tất cả phạm vi' },
+        { value: 'Lớp Mầm 1', label: 'Lớp Mầm 1' },
+        { value: 'Lớp Chồi 2', label: 'Lớp Chồi 2' },
+        { value: 'Lớp Lá 1', label: 'Lớp Lá 1' },
+        { value: 'Bếp ăn & Thực đơn', label: 'Bếp ăn & Thực đơn' },
+        { value: 'Tổ Chuyên môn', label: 'Tổ Chuyên môn' }
+      ];
+
+      let DOCUMENTS = [
+        { id: 1, ext: 'PDF', tone: 'pink', title: 'Sổ theo dõi sức khỏe định kỳ đợt 1 — Lớp Mầm 1', scope: 'Lớp Mầm 1', author: 'Cô Trần Thảo Vy', date: '20/10/2026', status: 'Đã duyệt', statusTone: 'green', leader: true },
+        { id: 2, ext: 'XLSX', tone: 'green', title: 'Bảng chấm công tháng 10/2026 — Tổ Chuyên môn', scope: 'Tổ Chuyên môn', author: 'Chị Võ Thu Hà', date: '20/10/2026', status: 'Đang cập nhật', statusTone: 'sun', leader: false },
+        { id: 3, ext: 'PDF', tone: 'sun', title: 'Thực đơn tuần 07 — Nhóm lớp Mầm & Chồi', scope: 'Bếp ăn & Thực đơn', author: 'Anh Đặng Quốc Huy', date: '19/10/2026', status: 'Đã duyệt', statusTone: 'green', leader: false },
+        { id: 4, ext: 'DOCX', tone: 'sky', title: 'Thông báo họp giao ban tuần 07 & kiểm tra bán trú', scope: 'Tổ Chuyên môn', author: 'Cô Nguyễn Bảo Ngọc', date: '19/10/2026', status: 'Thông báo mới', statusTone: 'pink', leader: true },
+        { id: 5, ext: 'PDF', tone: 'pink', title: 'Kế hoạch chăm sóc giáo dục tháng 11 — Lớp Chồi 2', scope: 'Lớp Chồi 2', author: 'Cô Lê Minh Châu', date: '18/10/2026', status: 'Chờ duyệt', statusTone: 'sun', leader: false },
+        { id: 6, ext: 'XLSX', tone: 'green', title: 'Tổng hợp điểm danh chuyên cần tuần 06 — Lớp Lá 1', scope: 'Lớp Lá 1', author: 'Cô Phạm Khánh Linh', date: '17/10/2026', status: 'Đã duyệt', statusTone: 'green', leader: false }
+      ];
+
+      const INITIAL_ROSTER = [
+        { id: 'c1', initials: 'BA', name: 'Bé Nguyễn Bảo An', note: 'Ăn bán trú đủ 3 bữa', present: true },
+        { id: 'c2', initials: 'MK', name: 'Bé Trần Minh Khôi', note: 'Dị ứng nhẹ hải sản vỏ', present: true },
+        { id: 'c3', initials: 'NH', name: 'Bé Lê Ngọc Hân', note: 'Phụ huynh xin nghỉ phép', present: false }
+      ];
+      let roster = INITIAL_ROSTER.map(function (item) { return Object.assign({}, item); });
+      let savedRoster = INITIAL_ROSTER.map(function (item) { return Object.assign({}, item); });
+
+      const selectedIds = new Set();
+      let activeScope = '';
+      let searchText = '';
+      let openMenuId = null;
+
+      /* Diacritic-insensitive Vietnamese normalizer */
+      function normalizeVi(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+      }
+
+      /* Toast helper */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('success-toast');
+        document.getElementById('success-toast-text').textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+      }
+
+      /* --- 1. Three-Way Theme Switcher --- */
+      const themeBtns = document.querySelectorAll('[data-theme-choice]');
+      function applyTheme(theme) {
+        if (theme === 'staff') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', theme);
+        themeBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === theme ? 'true' : 'false');
+        });
+      }
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { applyTheme(btn.getAttribute('data-theme-choice')); });
+      });
+
+      /* --- 2. Sidebar Collapse & Mobile Drawer --- */
+      const shell = document.getElementById('app-shell');
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('drawer-backdrop');
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', function () {
+        shell.classList.toggle('is-collapsed');
+      });
+      function setMobileDrawer(open) {
+        sidebar.classList.toggle('is-mobile-open', open);
+        backdrop.hidden = !open;
+      }
+      document.getElementById('mobile-drawer-btn').addEventListener('click', function () { setMobileDrawer(true); });
+      backdrop.addEventListener('click', function () { setMobileDrawer(false); });
+      sidebar.querySelectorAll('.mni-nav-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          sidebar.querySelectorAll('.mni-nav-item').forEach(function (n) {
+            n.classList.remove('is-active');
+            n.removeAttribute('aria-current');
+          });
+          item.classList.add('is-active');
+          item.setAttribute('aria-current', 'page');
+          setMobileDrawer(false);
+          showToast('Đang xem mục: ' + item.getAttribute('data-nav'));
+        });
+      });
+
+      /* --- 3. PageInfo Tooltip --- */
+      const pageInfo = document.getElementById('page-info');
+      const pageInfoBtn = document.getElementById('page-info-btn');
+      pageInfoBtn.addEventListener('click', function () {
+        const next = !pageInfo.classList.contains('is-open');
+        pageInfo.classList.toggle('is-open', next);
+        pageInfoBtn.setAttribute('aria-expanded', String(next));
+      });
+      document.addEventListener('pointerdown', function (ev) {
+        if (!pageInfo.contains(ev.target)) {
+          pageInfo.classList.remove('is-open');
+          pageInfoBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* --- 4. FilterCombobox (Diacritic-Insensitive) --- */
+      const cbRoot = document.getElementById('scope-combobox');
+      const cbTrigger = document.getElementById('scope-trigger');
+      const cbPopover = document.getElementById('scope-popover');
+      const cbSearch = document.getElementById('scope-search');
+      const cbList = document.getElementById('scope-list');
+      const cbValText = document.getElementById('scope-value-text');
+
+      function renderScopeOptions() {
+        const q = normalizeVi(cbSearch.value);
+        const filtered = SCOPES.filter(function (opt) { return !q || normalizeVi(opt.label).includes(q); });
+        cbList.textContent = '';
+        if (!filtered.length) {
+          const empty = document.createElement('li');
+          empty.className = 'mni-muted';
+          empty.textContent = 'Không tìm thấy phạm vi phù hợp';
+          cbList.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function (opt) {
+          const li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(opt.value === activeScope));
+          li.textContent = opt.label;
+          li.addEventListener('click', function () {
+            activeScope = opt.value;
+            cbValText.textContent = opt.label;
+            closeCombobox();
+            renderRows();
+          });
+          cbList.appendChild(li);
+        });
+      }
+      function openCombobox() {
+        cbPopover.hidden = false;
+        cbTrigger.setAttribute('aria-expanded', 'true');
+        cbSearch.value = '';
+        renderScopeOptions();
+        if (!window.matchMedia('(pointer: coarse)').matches) cbSearch.focus();
+      }
+      function closeCombobox() {
+        cbPopover.hidden = true;
+        cbTrigger.setAttribute('aria-expanded', 'false');
+      }
+      cbTrigger.addEventListener('click', function () {
+        if (cbPopover.hidden) openCombobox(); else closeCombobox();
+      });
+      cbSearch.addEventListener('input', renderScopeOptions);
+      cbSearch.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') { ev.preventDefault(); closeCombobox(); cbTrigger.focus(); }
+      });
+
+      /* --- 5. Calendar Helper (Monday-first T2-CN) --- */
+      function buildCalendar(container, state, onSelect) {
+        container.textContent = '';
+        const head = document.createElement('div');
+        head.className = 'mni-calendar-head';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.setAttribute('aria-label', 'Tháng trước');
+        prevBtn.textContent = '‹';
+        prevBtn.addEventListener('click', function () {
+          state.month -= 1;
+          if (state.month < 1) { state.month = 12; state.year -= 1; }
+          buildCalendar(container, state, onSelect);
+        });
+
+        const title = document.createElement('strong');
+        title.textContent = 'Tháng ' + state.month + ', ' + state.year;
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.setAttribute('aria-label', 'Tháng sau');
+        nextBtn.textContent = '›';
+        nextBtn.addEventListener('click', function () {
+          state.month += 1;
+          if (state.month > 12) { state.month = 1; state.year += 1; }
+          buildCalendar(container, state, onSelect);
+        });
+
+        head.append(prevBtn, title, nextBtn);
+        container.appendChild(head);
+
+        const wk = document.createElement('div');
+        wk.className = 'mni-calendar-weekdays';
+        ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(function (d) {
+          const sp = document.createElement('span');
+          sp.textContent = d;
+          wk.appendChild(sp);
+        });
+        container.appendChild(wk);
+
+        const grid = document.createElement('div');
+        grid.className = 'mni-calendar-grid';
+        const first = new Date(Date.UTC(state.year, state.month - 1, 1));
+        const offset = (first.getUTCDay() + 6) % 7;
+        const daysInMonth = new Date(Date.UTC(state.year, state.month, 0)).getUTCDate();
+        const prevDays = new Date(Date.UTC(state.year, state.month - 1, 0)).getUTCDate();
+
+        for (let i = offset - 1; i >= 0; i--) {
+          const sp = document.createElement('span');
+          sp.className = 'is-outside';
+          sp.textContent = String(prevDays - i);
+          grid.appendChild(sp);
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = state.year + '-' + String(state.month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(day);
+          if (iso === '2026-10-20') btn.classList.add('is-today');
+          if (iso === state.from || iso === state.to) btn.classList.add('is-endpoint');
+          else if (state.from && state.to && iso > state.from && iso < state.to) btn.classList.add('is-in-range');
+          btn.addEventListener('click', function () { onSelect(iso); });
+          grid.appendChild(btn);
+        }
+        container.appendChild(grid);
+      }
+
+      function fmtVn(iso) {
+        const p = iso.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      /* Side Range Calendar */
+      const sideCalState = { year: 2026, month: 10, from: '2026-10-19', to: '2026-10-23' };
+      const sideCalEl = document.getElementById('side-calendar');
+      const rangeNoteEl = document.getElementById('range-note');
+      function renderSideCal() {
+        buildCalendar(sideCalEl, sideCalState, function (iso) {
+          if (!sideCalState.from || (sideCalState.from && sideCalState.to)) {
+            sideCalState.from = iso;
+            sideCalState.to = '';
+          } else if (iso < sideCalState.from) {
+            sideCalState.to = sideCalState.from;
+            sideCalState.from = iso;
+          } else {
+            sideCalState.to = iso;
+          }
+          renderSideCal();
+          rangeNoteEl.textContent = sideCalState.to
+            ? 'Đang chọn khoảng: ' + fmtVn(sideCalState.from) + ' – ' + fmtVn(sideCalState.to)
+            : 'Đã chọn từ ngày ' + fmtVn(sideCalState.from) + ' (chọn thêm ngày kết thúc)';
+        });
+      }
+      renderSideCal();
+
+      /* DatePicker Popover */
+      const dpRoot = document.getElementById('filter-datepicker');
+      const dpTrigger = document.getElementById('dp-trigger');
+      const dpPopover = document.getElementById('dp-popover');
+      const dpDisplay = document.getElementById('dp-display');
+      const dpState = { year: 2026, month: 10, from: '2026-10-20', to: '' };
+      function renderDpCal() {
+        buildCalendar(document.getElementById('dp-calendar'), dpState, function (iso) {
+          dpState.from = iso;
+          dpDisplay.textContent = fmtVn(iso);
+          dpPopover.hidden = true;
+          dpTrigger.setAttribute('aria-expanded', 'false');
+          dpTrigger.focus();
+        });
+      }
+      dpTrigger.addEventListener('click', function () {
+        const opening = dpPopover.hidden;
+        dpPopover.hidden = !opening;
+        dpTrigger.setAttribute('aria-expanded', String(opening));
+        if (opening) renderDpCal();
+      });
+
+      /* --- 6. ListRows + RowMenu + BulkBar + PreviewModal --- */
+      const rowsContainer = document.getElementById('list-rows-container');
+      const selectAllCb = document.getElementById('select-all-rows');
+      const bulkBar = document.getElementById('bulk-bar');
+      const bulkCountEl = document.getElementById('bulk-count');
+      const previewDialog = document.getElementById('preview-modal');
+
+      function makeSvgIcon(symbolId, extraClass) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'mni-icon' + (extraClass ? ' ' + extraClass : ''));
+        svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#' + symbolId);
+        svg.appendChild(use);
+        return svg;
+      }
+
+      function openPreview(doc) {
+        document.getElementById('preview-modal-title').textContent = 'Xem trước hồ sơ';
+        document.getElementById('preview-badge').textContent = doc.ext + ' · Khổ A4';
+        document.getElementById('preview-date').textContent = doc.date;
+        document.getElementById('preview-doc-heading').textContent = doc.title;
+        document.getElementById('preview-scope').textContent = doc.scope;
+        document.getElementById('preview-author').textContent = doc.author;
+        document.getElementById('preview-status').textContent = doc.status;
+        previewDialog.showModal();
+      }
+
+      function filteredDocs() {
+        const q = normalizeVi(searchText);
+        return DOCUMENTS.filter(function (doc) {
+          const matchScope = !activeScope || doc.scope === activeScope;
+          const matchText = !q || normalizeVi(doc.title + ' ' + doc.scope + ' ' + doc.author).includes(q);
+          return matchScope && matchText;
+        });
+      }
+
+      function syncBulkBar(visible) {
+        const selectedVisible = visible.filter(function (d) { return selectedIds.has(d.id); }).length;
+        selectAllCb.checked = visible.length > 0 && selectedVisible === visible.length;
+        selectAllCb.indeterminate = selectedVisible > 0 && selectedVisible < visible.length;
+        bulkCountEl.textContent = String(selectedIds.size);
+        bulkBar.hidden = selectedIds.size === 0;
+      }
+
+      function renderRows() {
+        const visible = filteredDocs();
+        document.getElementById('visible-count').textContent = String(visible.length);
+        rowsContainer.textContent = '';
+
+        if (!visible.length) {
+          const empty = document.createElement('p');
+          empty.className = 'mni-muted';
+          empty.style.padding = '24px 0';
+          empty.style.textAlign = 'center';
+          empty.textContent = 'Không có hồ sơ phù hợp với bộ lọc hiện tại.';
+          rowsContainer.appendChild(empty);
+          syncBulkBar(visible);
+          return;
+        }
+
+        visible.forEach(function (doc) {
+          const isChecked = selectedIds.has(doc.id);
+          const row = document.createElement('article');
+          row.className = 'mni-list-row has-select' + (isChecked ? ' is-selected' : '');
+
+          /* Select */
+          const selWrap = document.createElement('div');
+          selWrap.className = 'mni-list-row-select';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'mni-checkbox';
+          cb.checked = isChecked;
+          cb.setAttribute('aria-label', 'Chọn ' + doc.title);
+          cb.addEventListener('change', function () {
+            if (cb.checked) selectedIds.add(doc.id);
+            else selectedIds.delete(doc.id);
+            renderRows();
+          });
+          selWrap.appendChild(cb);
+
+          /* Lead */
+          const lead = document.createElement('div');
+          lead.className = 'mni-list-row-lead';
+          const ficon = document.createElement('span');
+          ficon.className = 'mni-file-icon mni-tone-' + doc.tone;
+          ficon.textContent = doc.ext;
+          lead.appendChild(ficon);
+
+          /* Title */
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'mni-list-row-title';
+          const titleBtn = document.createElement('button');
+          titleBtn.type = 'button';
+          titleBtn.className = 'pv-row-link';
+          titleBtn.textContent = doc.title;
+          titleBtn.addEventListener('click', function () { openPreview(doc); });
+          const badge = document.createElement('span');
+          badge.className = 'mni-badge mni-tone-' + doc.statusTone;
+          badge.textContent = doc.status;
+          titleWrap.append(titleBtn, badge);
+
+          /* Tags */
+          const tags = document.createElement('ul');
+          tags.className = 'mni-list-row-tags';
+          tags.setAttribute('aria-label', 'Thông tin hồ sơ');
+          [
+            { text: doc.scope, cls: '' },
+            { text: doc.author, cls: doc.leader ? 'is-leader' : '' },
+            { text: doc.date, cls: 'mni-tabular' }
+          ].forEach(function (t) {
+            const li = document.createElement('li');
+            if (t.cls) li.className = t.cls;
+            li.textContent = t.text;
+            tags.appendChild(li);
+          });
+
+          /* Actions (Preview + RowMenu) */
+          const actions = document.createElement('div');
+          actions.className = 'mni-list-row-actions';
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'mni-icon-btn mni-icon-btn--quiet';
+          viewBtn.title = 'Xem nhanh';
+          viewBtn.setAttribute('aria-label', 'Xem nhanh: ' + doc.title);
+          viewBtn.appendChild(makeSvgIcon('ic-eye'));
+          viewBtn.addEventListener('click', function () { openPreview(doc); });
+
+          const menuWrap = document.createElement('div');
+          menuWrap.className = 'mni-row-menu';
+          const menuBtn = document.createElement('button');
+          menuBtn.type = 'button';
+          menuBtn.className = 'mni-icon-btn mni-icon-btn--quiet';
+          menuBtn.setAttribute('aria-label', 'Thao tác khác cho ' + doc.title);
+          menuBtn.setAttribute('aria-haspopup', 'menu');
+          menuBtn.setAttribute('aria-expanded', String(openMenuId === doc.id));
+          menuBtn.appendChild(makeSvgIcon('ic-more-v'));
+
+          const menuList = document.createElement('div');
+          menuList.className = 'mni-row-menu-list';
+          menuList.setAttribute('role', 'menu');
+          menuList.setAttribute('aria-label', 'Thao tác dòng');
+          menuList.hidden = openMenuId !== doc.id;
+
+          const menuItems = [
+            { label: 'Xem trước A4', icon: 'ic-eye', danger: false, run: function () { openPreview(doc); } },
+            { label: 'Đánh dấu đã duyệt', icon: 'ic-check', danger: false, run: function () { doc.status = 'Đã duyệt'; doc.statusTone = 'green'; showToast('Đã duyệt: ' + doc.title); } },
+            { label: 'Chuyển vào thùng rác', icon: 'ic-trash', danger: true, run: function () { DOCUMENTS = DOCUMENTS.filter(function (d) { return d.id !== doc.id; }); selectedIds.delete(doc.id); showToast('Đã chuyển vào thùng rác.'); } }
+          ];
+          menuItems.forEach(function (mi) {
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.setAttribute('role', 'menuitem');
+            if (mi.danger) itemBtn.className = 'is-danger';
+            itemBtn.appendChild(makeSvgIcon(mi.icon, 'mni-icon-sm'));
+            itemBtn.appendChild(document.createTextNode(mi.label));
+            itemBtn.addEventListener('click', function () {
+              openMenuId = null;
+              mi.run();
+              renderRows();
+            });
+            menuList.appendChild(itemBtn);
+          });
+
+          menuBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            const opening = openMenuId !== doc.id;
+            openMenuId = opening ? doc.id : null;
+            renderRows();
+            if (opening) {
+              const firstItem = rowsContainer.querySelector('.mni-row-menu-list:not([hidden]) [role="menuitem"]');
+              if (firstItem) firstItem.focus();
+            }
+          });
+          menuWrap.addEventListener('keydown', function (ev) {
+            if (openMenuId !== doc.id) return;
+            if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+              ev.preventDefault();
+              const items = Array.from(menuList.querySelectorAll('[role="menuitem"]'));
+              const cur = items.indexOf(document.activeElement);
+              const next = (cur + (ev.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length;
+              if (items[next]) items[next].focus();
+            }
+          });
+
+          menuWrap.append(menuBtn, menuList);
+          actions.append(viewBtn, menuWrap);
+          row.append(selWrap, lead, titleWrap, tags, actions);
+          rowsContainer.appendChild(row);
+        });
+
+        syncBulkBar(visible);
+      }
+
+      selectAllCb.addEventListener('change', function () {
+        const visible = filteredDocs();
+        if (selectAllCb.checked) visible.forEach(function (d) { selectedIds.add(d.id); });
+        else visible.forEach(function (d) { selectedIds.delete(d.id); });
+        renderRows();
+      });
+
+      document.getElementById('doc-search').addEventListener('input', function (ev) {
+        searchText = ev.target.value;
+        renderRows();
+      });
+
+      document.getElementById('bulk-clear-btn').addEventListener('click', function () {
+        selectedIds.clear();
+        renderRows();
+      });
+      document.getElementById('bulk-approve-btn').addEventListener('click', function () {
+        DOCUMENTS.forEach(function (d) {
+          if (selectedIds.has(d.id)) { d.status = 'Đã duyệt'; d.statusTone = 'green'; }
+        });
+        const count = selectedIds.size;
+        selectedIds.clear();
+        renderRows();
+        showToast('Đã phê duyệt ' + count + ' hồ sơ đã chọn.');
+      });
+      document.getElementById('bulk-delete-btn').addEventListener('click', function () {
+        const count = selectedIds.size;
+        DOCUMENTS = DOCUMENTS.filter(function (d) { return !selectedIds.has(d.id); });
+        selectedIds.clear();
+        renderRows();
+        showToast('Đã xóa ' + count + ' mục đã chọn.');
+      });
+
+      /* --- 7. PreviewModal & Mobile More Sheet --- */
+      document.getElementById('open-sample-preview').addEventListener('click', function () {
+        if (DOCUMENTS[0]) openPreview(DOCUMENTS[0]);
+      });
+      document.getElementById('close-preview-btn').addEventListener('click', function () { previewDialog.close(); });
+      document.getElementById('preview-ok-btn').addEventListener('click', function () { previewDialog.close(); showToast('Đã xác nhận xem hồ sơ.'); });
+      document.getElementById('preview-download-btn').addEventListener('click', function () { showToast('Đang chuẩn bị bản sao PDF khổ A4...'); });
+      previewDialog.addEventListener('click', function (ev) { if (ev.target === previewDialog) previewDialog.close(); });
+
+      const moreSheet = document.getElementById('more-sheet');
+      document.getElementById('mobile-more-btn').addEventListener('click', function () { moreSheet.showModal(); });
+      document.getElementById('close-more-btn').addEventListener('click', function () { moreSheet.close(); });
+      moreSheet.addEventListener('click', function (ev) { if (ev.target === moreSheet) moreSheet.close(); });
+      moreSheet.querySelectorAll('[data-more-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          moreSheet.close();
+          showToast('Đã mở: ' + btn.getAttribute('data-more-action'));
+        });
+      });
+
+      /* --- 8. Roster Quick Edit & UnsavedToast --- */
+      const rosterEl = document.getElementById('roster-list');
+      const unsavedToast = document.getElementById('unsaved-toast');
+      const kpiMealsEl = document.getElementById('kpi-meals');
+
+      function isRosterDirty() {
+        return roster.some(function (r, idx) { return r.present !== savedRoster[idx].present; });
+      }
+      function renderRoster() {
+        rosterEl.textContent = '';
+        let presentDelta = 0;
+        roster.forEach(function (child, idx) {
+          if (child.present !== INITIAL_ROSTER[idx].present) presentDelta += child.present ? 1 : -1;
+          const row = document.createElement('div');
+          row.className = 'pv-roster-item';
+
+          const person = document.createElement('div');
+          person.className = 'pv-roster-person';
+          const av = document.createElement('span');
+          av.className = 'mni-avatar';
+          av.setAttribute('aria-hidden', 'true');
+          av.textContent = child.initials;
+          const info = document.createElement('span');
+          const name = document.createElement('b');
+          name.textContent = child.name;
+          const note = document.createElement('small');
+          note.textContent = child.note;
+          info.append(name, note);
+          person.append(av, info);
+
+          const group = document.createElement('div');
+          group.className = 'pv-meal-toggle';
+          group.setAttribute('role', 'group');
+          group.setAttribute('aria-label', 'Trạng thái chấm cơm của ' + child.name);
+
+          const btnEat = document.createElement('button');
+          btnEat.type = 'button';
+          btnEat.className = 'pv-pill-btn is-present';
+          btnEat.setAttribute('aria-pressed', String(child.present));
+          btnEat.textContent = 'Ăn bán trú';
+          btnEat.addEventListener('click', function () { child.present = true; renderRoster(); });
+
+          const btnOff = document.createElement('button');
+          btnOff.type = 'button';
+          btnOff.className = 'pv-pill-btn is-absent';
+          btnOff.setAttribute('aria-pressed', String(!child.present));
+          btnOff.textContent = 'Nghỉ';
+          btnOff.addEventListener('click', function () { child.present = false; renderRoster(); });
+
+          group.append(btnEat, btnOff);
+          row.append(person, group);
+          rosterEl.appendChild(row);
+        });
+
+        kpiMealsEl.textContent = (28 + presentDelta) + '/30';
+        unsavedToast.hidden = !isRosterDirty();
+      }
+
+      document.getElementById('unsaved-cancel-btn').addEventListener('click', function () {
+        roster = savedRoster.map(function (item) { return Object.assign({}, item); });
+        renderRoster();
+        showToast('Đã hủy thay đổi chấm cơm.');
+      });
+      document.getElementById('unsaved-save-btn').addEventListener('click', function () {
+        savedRoster = roster.map(function (item) { return Object.assign({}, item); });
+        renderRoster();
+        showToast('Đã lưu danh sách chấm cơm Lớp Mầm 1.');
+      });
+      document.getElementById('demo-unsaved-btn').addEventListener('click', function () {
+        showToast('2 thông báo mới: Thực đơn tuần 07 & Họp giao ban.');
+      });
+
+      /* Dismiss popovers on outside pointerdown or Escape */
+      document.addEventListener('pointerdown', function (ev) {
+        if (!cbRoot.contains(ev.target)) closeCombobox();
+        if (!dpRoot.contains(ev.target)) {
+          dpPopover.hidden = true;
+          dpTrigger.setAttribute('aria-expanded', 'false');
+        }
+        if (openMenuId !== null && !ev.target.closest('.mni-row-menu')) {
+          openMenuId = null;
+          renderRows();
+        }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          setMobileDrawer(false);
+          pageInfo.classList.remove('is-open');
+          pageInfoBtn.setAttribute('aria-expanded', 'false');
+          closeCombobox();
+          dpPopover.hidden = true;
+          dpTrigger.setAttribute('aria-expanded', 'false');
+          if (openMenuId !== null) { openMenuId = null; renderRows(); }
+        }
+      });
+
+      /* Initial Render */
+      renderRows();
+      renderRoster();
+    })();
+  </script>
+</body>
+</html>

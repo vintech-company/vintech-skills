@@ -1,0 +1,21 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:8d6a3515715f8f13d6b60a5505ace94ec7f5d6682655ef67fa7615607f8613ca
+  rule_id: RA1
+  file: SKILL.md
+  reason: 'Audited official NVIDIA skill-inspector (c41a67a6): RA1 matches prose warning
+    about self-updaters; AE1 matches PowerShell example snippet'
+- hash: sha256:fc736a7b9d1283bfdb5de366f10465f48b53ceaee41d5b8bf46be63315426bff
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official NVIDIA skill-inspector (c41a67a6): RA1 matches prose warning
+    about self-updaters; AE1 matches PowerShell example snippet'
+- hash: sha256:aa37f83e283bd0a20836f3106ec224c72a53034896a9cf2aaf6a6814a60b7162
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official NVIDIA skill-inspector (c41a67a6): RA1 matches prose warning
+    about self-updaters; AE1 matches PowerShell example snippet'

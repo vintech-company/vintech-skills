@@ -27,7 +27,7 @@
   - Optional dashed legend box: `margin-top: 12px; padding: 8px 11px; border: 1px dashed #64748B; background: #F8FAFC; font-size: 9.2pt; line-height: 1.45`.
   - 3-column signature block (`display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 20px; break-inside: avoid`): `NGƯỜI LẬP BIỂU` / `KẾ TOÁN TRƯỞNG` / `HIỆU TRƯỞNG`, bold role title + italic `(Ký, ghi rõ họ tên)` + **`65px` vertical signature gap** + printed full name.
 
-### 1.3 Actual `@media print` & Iframe Print Rules
+### 1.3 Actual `@media print` & Iframe A4 Stylesheet
 ```css
 @media print {
   @page { size: A4 portrait; margin: 10mm; } /* or A4 landscape */

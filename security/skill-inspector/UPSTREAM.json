@@ -1,0 +1,10 @@
+{
+  "name": "skill-inspector",
+  "repo": "https://github.com/NVIDIA/skillspector.git",
+  "branch": "main",
+  "sourcePath": "skills/skill-inspector",
+  "commit": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+  "commitDate": "2026-12-18T11:03:53-08:00",
+  "commitMessage": "Merge pull request #1480 from NVIDIA/codex/readme-badges",
+  "syncedAt": "2026-12-23T17:48:00Z"
+}

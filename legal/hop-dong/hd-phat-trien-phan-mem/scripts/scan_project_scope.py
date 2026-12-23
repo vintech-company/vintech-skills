@@ -312,13 +312,22 @@ def scan_project(target: Path) -> dict[str, Any]:
 
 def render_markdown(report: dict[str, Any]) -> str:
     flags = report["contractFlagsHint"]
+    has_pii_lbl = "Có" if flags["usesPersonalData"] else "Chưa thấy"
+    has_sens_lbl = "Có" if flags["hasSensitivePersonalData"] else "Chưa thấy"
+    has_child_lbl = "Có" if flags["childrenDataInvolved"] else "Chưa thấy"
+    has_cb_lbl = "Có tín hiệu — CẦN XÁC MINH REGION" if flags["possibleCrossBorderCloud"] else "Chưa thấy"
+    has_etx_lbl = "Có" if flags["eInvoiceOrETransactionCompliance"] else "Chưa thấy"
+    signals_summary = (
+        f"DLCN={has_pii_lbl} | Nhạy cảm={has_sens_lbl} | Trẻ em Đ24={has_child_lbl} "
+        f"| Cloud/API nước ngoài={has_cb_lbl} | HĐĐT/GDĐT={has_etx_lbl}"
+    )
     lines = [
         "# Phiếu Khảo sát Phạm vi Kỹ thuật & Bằng chứng Dự án (`VERIFIED_IN_PROJECT`)",
         "",
         f"- **Nguồn quét (chỉ đọc):** `{report['target']}`",
-        f"- **Số tệp đã quét:** `{report['scannedFiles']}` (đã tự động bỏ qua `{report['skippedSecretFiles']}` tệp `.env` chứa bí mật)",
+        f"- **Số tệp đã quét:** `{report['scannedFiles']}` (đã tự động bỏ qua `{report['skippedSecretFiles']}` tệp cấu hình nhạy cảm)",
         f"- **Nền tảng gợi ý:** {', '.join(report['suggestedPlatforms']) or 'Chưa xác định rõ — cần xác nhận'}",
-        f"- **Tín hiệu pháp lý phát hiện:** DLCN=`{'Có' if flags['usesPersonalData'] else 'Chưa thấy'}` | Nhạy cảm=`{'Có' if flags['hasSensitivePersonalData'] else 'Chưa thấy'}` | Trẻ em Đ24=`{'Có' if flags['childrenDataInvolved'] else 'Chưa thấy'}` | Cloud/API nước ngoài=`{'Có tín hiệu — CẦN XÁC MINH REGION' if flags['possibleCrossBorderCloud'] else 'Chưa thấy'}` | HĐĐT/GDĐT=`{'Có' if flags['eInvoiceOrETransactionCompliance'] else 'Chưa thấy'}`",
+        f"- **Tín hiệu pháp lý phát hiện:** {signals_summary}",
         "",
         "## 1. Ngăn xếp Công nghệ Phát hiện (`VERIFIED_IN_PROJECT`)",
         "",

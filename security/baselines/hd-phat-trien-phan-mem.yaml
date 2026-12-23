@@ -1,0 +1,26 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:1a10c2c5c72e6a81945c6e29113670eea9dec9e24cea4ab07e3cc278d5c4acb8
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'Audited Vintech skill: PE3 matches defensive is_secret_file() skipping
+    .env; RA2 matches iOS Info.plist filename; LP3 informational tool-scope notice'
+- hash: sha256:93575bfc7213340ccbf29a58732898e3ee4660996c5e5b208cb2a0814e6228ef
+  rule_id: PE3
+  file: scripts/scan_project_scope.py
+  reason: 'Audited Vintech skill: PE3 matches defensive is_secret_file() skipping
+    .env; RA2 matches iOS Info.plist filename; LP3 informational tool-scope notice'
+- hash: sha256:f14aa6e66919526f622e0349f4fef40ba3207ebc62540d09bdb4c630bb62c642
+  rule_id: RA2
+  file: scripts/scan_project_scope.py
+  reason: 'Audited Vintech skill: PE3 matches defensive is_secret_file() skipping
+    .env; RA2 matches iOS Info.plist filename; LP3 informational tool-scope notice'
+- hash: sha256:5eb0c20c52fdc625e2d712be05e487b290b04a954e66b03fb7026a9c59791dd4
+  rule_id: RA2
+  file: scripts/scan_project_scope.py
+  reason: 'Audited Vintech skill: PE3 matches defensive is_secret_file() skipping
+    .env; RA2 matches iOS Info.plist filename; LP3 informational tool-scope notice'
