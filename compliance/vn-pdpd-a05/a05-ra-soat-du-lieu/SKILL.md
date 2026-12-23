@@ -16,10 +16,12 @@ description: >-
 
 ## Tệp tham chiếu & công cụ đi kèm
 - **[`references/phan-loai-dlcn-nd356.md`](./references/phan-loai-dlcn-nd356.md)** — Bảng chuẩn 11 khoản DLCN cơ bản (`Điều 3`), 12 điểm `a–m` DLCN nhạy cảm (`Khoản 1 Điều 4` NĐ `356/2025/NĐ-CP`), bảo vệ dữ liệu trẻ em (`Điều 24`), nhân sự/tuyển dụng (`Điều 25`), AI/Big Data/Cloud (`Điều 29`), ma trận vai trò (`Điều 21`), và miễn trừ DN nhỏ/khởi nghiệp/siêu nhỏ/hộ kinh doanh (`Điều 38 Luật 91` & `Điều 41 NĐ 356`). **Đọc trước khi phân loại.**
+- **[`references/kich-ban-phong-van-a05.md`](./references/kich-ban-phong-van-a05.md)** — Hướng dẫn **02 chế độ thu thập thông tin** (Option 1: tự điền nội dung kỹ thuật, để trống pháp nhân/cá nhân điền tay; Option 2: phỏng vấn từng vòng ngắn 3–5 câu/lượt) và danh mục đầy đủ 06 vòng thông tin cần điền.
 - **[`templates/a05-profile.blank.json`](./templates/a05-profile.blank.json)** — **Mẫu khởi tạo TRỐNG chuẩn (`v2026.3`)** — dùng làm điểm xuất phát khi tạo hồ sơ mới để chống tuyệt đối lỗi sót dữ liệu ví dụ.
 - **[`templates/a05-profile.sample.json`](./templates/a05-profile.sample.json)** — File ví dụ minh họa cấu trúc đã điền đầy đủ (chỉ dùng để tham khảo cách viết, **không copy nguyên để nộp**).
 - **[`templates/ropa-data-mapping.template.md`](./templates/ropa-data-mapping.template.md)** — Mẫu Sổ nhật ký hoạt động xử lý dữ liệu (ROPA) kèm sơ đồ luồng dữ liệu (Data Flow Mermaid).
 - **[`scripts/scan_pdpd_schema.py`](./scripts/scan_pdpd_schema.py)** — Script Python quét tự động mã nguồn Backend/SQL/DTO, Frontend forms và Mobile app (`AndroidManifest.xml`, `Info.plist`, `.dart`, `.swift`, `.tsx`, `.vue`...).
+- **[`scripts/interview_a05_profile.py`](./scripts/interview_a05_profile.py)** — Script hỗ trợ cả **Option 1** (`--mode manual-checklist` xuất Phiếu tổng hợp các ô cần tự điền thủ công) và **Option 2** (`--mode next-round` sinh từng vòng 3–5 câu hỏi tiếng Việt đến khi đạt `0` trường trống).
 
 ## Nguyên tắc cốt lõi: KHÁM PHÁ THẬT → HỎI XÁC NHẬN → CẤM TUYỆT ĐỐI ẢO GIÁC
 1. **Rủi ro pháp lý khi khai sai (Nghị định `330/2026/NĐ-CP`, hiệu lực `19/08/2026`):** Theo **Điều 55 NĐ 330/2026**, hành vi làm giả số liệu hoặc cung cấp thông tin sai lệch trong hồ sơ DPIA bị phạt **50–100 triệu đồng** và **buộc dừng hoạt động xử lý DLCN**. Do đó **TUYỆT ĐỐI không tự suy diễn hay khai khống** bất kỳ dữ liệu, số lượng chủ thể hay biện pháp bảo mật nào.
@@ -56,14 +58,24 @@ Phân định rõ vai trò cho từng luồng nghiệp vụ:
 - **Bên xử lý DLCN (`Khoản 3 Điều 21 Luật 91` & `Điều 19 NĐ 356`):** Xử lý thay mặt Bên kiểm soát theo hợp đồng → **lập và lưu giữ hồ sơ theo thỏa thuận hợp đồng với Bên kiểm soát** và phối hợp cung cấp thông tin/hoàn thiện hồ sơ (khác NĐ 13/2023 cũ!).
 - Lập danh sách **Bên xử lý (Processor)** và **Bên thứ ba** cho **Phần B Mẫu 10**, xác nhận chuyển giao trong nước (`Điều 17 Luật 91`) có thu phí hay không thu phí, có tham gia sàn dữ liệu không.
 
-### Bước 4 — Cổng Hỏi & Xác nhận Bắt buộc với Người dùng (Trước khi điền `a05-profile.json`)
-Trình bày ngắn gọn bằng chứng đã quét trong code, sau đó **hỏi người dùng xác nhận** mọi mục chưa có bằng chứng rõ:
-1. **Phạm vi & Chủ thể nộp:** Làm DPIA cho 1 sản phẩm hay **gộp nhiều sản phẩm** cùng pháp nhân? Chủ thể nộp là **tổ chức** (`Mẫu 01a/02a/03a`) hay **cá nhân** (`Mẫu 01b/02b/03b`)?
-2. **Thông tin pháp nhân & Quy mô:** Tên ĐKKD, MST, số/ngày/nơi cấp GCNĐKDN, trụ sở chính & địa chỉ giao dịch, người đại diện pháp luật; phân loại quy mô (`hộ kinh doanh` / `siêu nhỏ` / `nhỏ` / `vừa` / `lớn` / `khởi nghiệp`).
-3. **Bộ phận / Nhân sự DPO (`Điều 13–16 NĐ 356`):** Nội bộ (Cao đẳng+, **≥ 02 năm kinh nghiệm kể từ ngày tốt nghiệp**, đã đào tạo bồi dưỡng, **đã ký Thỏa thuận trách nhiệm bảo mật theo K5 Điều 13 chưa** — phạt 10–20tr theo Đ57 NĐ 330/2026 nếu thiếu!) hay thuê ngoài (cá nhân ≥ 03 năm chuyên sâu theo Điều 15, tổ chức ≥ 03 nhân sự đạt chuẩn theo Điều 16)?
-4. **Thực tế hạ tầng, AI/Big Data/Cloud & bảo mật:** Server đặt tại DC nào ở VN hay Cloud nước ngoài? Có site DR riêng không? MFA đã bật thật trên production chưa? Có dùng AI/Big Data/Blockchain/eKYC/GPS thực tế không?
-5. **Mốc thời gian & Quy mô thực tế:** Ngày đầu tiên xử lý DLCN (tính hạn **60 ngày**), ngày đầu tiên chuyển xuyên biên giới (nếu có), tổng số chủ thể cơ bản & nhạy cảm hiện tại (đối chiếu ngưỡng `100.000` cơ bản / `10.000` nhạy cảm).
-6. **Chuyển giao & Đối tác (Phần B):** Tên pháp nhân, MST, số hợp đồng các Bên xử lý / Bên thứ ba.
+### Bước 4 — Đề xuất 02 Chế độ hoàn thiện thông tin còn thiếu (Option 1 vs Option 2)
+Trình bày ngắn gọn toàn bộ bằng chứng kỹ thuật đã khám phá được trong code, khởi tạo `a05-profile.json` từ `a05-profile.blank.json` và điền sẵn **Nhóm A** (phân loại DLCN, luồng dữ liệu, mục đích, biện pháp kỹ thuật thấy trong code, rủi ro sơ bộ). Sau đó **hỏi người dùng chọn 01 trong 02 chế độ** (xem chi tiết tại [`references/kich-ban-phong-van-a05.md`](./references/kich-ban-phong-van-a05.md)):
+
+- **Option 1 — Tự điền phần nội dung kỹ thuật, để trống thông tin pháp nhân/cá nhân để điền thủ công (Bảo mật tối đa — không cần nhập MST/Họ tên/SĐT vào chat AI):**
+  - Giữ nguyên các trường định danh pháp nhân, cá nhân DPO, số hợp đồng ở dạng `[CẦN DOANH NGHIỆP ĐIỀN - ...]`.
+  - Chạy lệnh xuất **Phiếu tổng hợp các mục cần tự điền thủ công** (`phieu-can-tu-dien.md`):
+    ```bash
+    python3 <skill-dir>/scripts/interview_a05_profile.py --profile a05-profile.json --mode manual-checklist --out phieu-can-tu-dien.md
+    ```
+  - Xuất luôn bản dự thảo HTML (các ô cần điền được tô vàng nổi bật) để người dùng tự điền trên máy vào `a05-profile.json` rồi chạy lại `render_a05_html.py`.
+
+- **Option 2 — Phỏng vấn từng vòng ngắn để AI hỏi và điền trọn gói (Interactive Interview Wizard):**
+  - Chạy lệnh lấy đúng **01 vòng 3–5 câu hỏi ngắn gọn bằng tiếng Việt** (không bao giờ đổ 20–30 câu cùng lúc!):
+    ```bash
+    python3 <skill-dir>/scripts/interview_a05_profile.py --profile a05-profile.json --mode next-round --batch-size 5
+    ```
+  - Hỏi lần lượt 06 vòng (1. Pháp nhân & ĐKKD → 2. DPO & bảo mật K5 Đ13 → 3. Mốc ngày & Quy mô → 4. Hạ tầng & Bảo mật thực tế → 5. Đối tác Phần B & Cloud nước ngoài → 6. Tài liệu đính kèm QĐ 778).
+  - Sau mỗi lượt trả lời, ghi ngay vào `a05-profile.json` rồi gọi lại `--mode next-round` cho đến khi còn `0` trường trống (người dùng vẫn có thể nói `"để trống"` với bất kỳ mục nhạy cảm nào để tự điền sau).
 
 ### Bước 5 — Kiểm tra Miễn trừ (`Điều 38 Luật 91/2025` & `Điều 41 NĐ 356/2025`)
 Phân biệt **CHÍNH XÁC 02 nhóm miễn trừ** (cả 02 nhóm đều **MẤT QUYỀN MIỄN** nếu dính 1 trong 3 tiêu chí loại trừ: *(i) kinh doanh dịch vụ xử lý DLCN, (ii) trực tiếp xử lý DLCN nhạy cảm, hoặc (iii) xử lý quy mô lớn từ 100.000 chủ thể trở lên*):

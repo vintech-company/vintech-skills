@@ -29,12 +29,14 @@ python3 <skill-dir>/scripts/scan_cross_border_services.py <path-to-repo> --out d
 ```
 Sau khi quét, đọc trực tiếp mã nguồn tích hợp để xác minh dịch vụ có chạy trên production thật không và **payload gửi đi có chứa DLCN thật không** (VD: FCM/APNs push có kèm tên/học phí không, Sentry có bật PII scrubbing chưa?).
 
-### Bước 2 — Cổng Hỏi & Xác nhận Bắt buộc với Người dùng (Chống Ảo Giác)
-Trình bày danh sách dịch vụ phát hiện từ code và **hỏi người dùng xác nhận**:
-1. Dịch vụ nào đang bật thật trên Production và đặt ở **region/quốc gia nào**?
-2. Ngoài code, doanh nghiệp có dùng thêm SaaS nước ngoài chứa dữ liệu khách hàng/học sinh/nhân sự không (Google Workspace, M365, HubSpot, Zendesk, CRM, Email Marketing, công cụ AI, sao lưu)?
-3. Có tổ chức/cá nhân ở nước ngoài (công ty mẹ, kỹ sư thuê ngoài) truy cập từ xa vào CSDL tại Việt Nam không?
-4. Doanh nghiệp đã có **Hợp đồng/Thỏa thuận chuyển giao (DPA)** đáp ứng đủ 07 điều khoản Điều 17 NĐ 356 chưa (lưu ý: thiếu thỏa thuận ràng buộc bị phạt tới 50–100 triệu theo **Điều 56 NĐ 330/2026/NĐ-CP**!), và **ngày đầu tiên chuyển DLCN ra nước ngoài** là ngày nào (tính hạn **60 ngày**)?
+### Bước 2 — Chọn Chế độ điền thông tin (Option 1 để trống điền tay vs Option 2 phỏng vấn từng vòng)
+Trình bày danh sách dịch vụ nước ngoài phát hiện từ code, sau đó hỗ trợ đúng chế độ người dùng chọn (`a05-ra-soat-du-lieu/references/kich-ban-phong-van-a05.md`):
+- **Option 1 (Điền trước phần kỹ thuật, để trống thông tin nhạy cảm điền tay):** AI tự lập danh sách dịch vụ, loại DLCN quét được & dự thảo rủi ro/DPA, để trống số hợp đồng, đại diện Bên B, ngày bắt đầu chuyển và xuất phiếu bổ sung bằng `interview_a05_profile.py --mode manual-checklist`.
+- **Option 2 (Phỏng vấn từng vòng ngắn 3–5 câu):** Hỏi lần lượt từng dịch vụ (chạy `interview_a05_profile.py --mode next-round --round 5`) để chốt 04 nội dung cốt lõi:
+  1. Dịch vụ nào đang bật thật trên Production và đặt ở **region/quốc gia nào**?
+  2. Ngoài code, có dùng thêm SaaS nước ngoài chứa dữ liệu khách hàng/học sinh/nhân sự không (Google Workspace, M365, HubSpot, Zendesk, CRM, Email Marketing, công cụ AI, sao lưu)?
+  3. Có tổ chức/cá nhân ở nước ngoài (công ty mẹ, kỹ sư thuê ngoài) truy cập từ xa vào CSDL tại Việt Nam không?
+  4. Doanh nghiệp đã có **Hợp đồng/Thỏa thuận chuyển giao (DPA)** đủ 07 điều khoản Điều 17 NĐ 356 chưa (thiếu bị phạt 50–100 triệu theo **Điều 56 NĐ 330/2026/NĐ-CP**), và **ngày đầu tiên chuyển DLCN ra nước ngoài** là ngày nào (tính hạn **60 ngày**)?
 - **Cảnh báo bắt buộc cho SME / Khởi nghiệp / Siêu nhỏ / HKD:** Điều 38 Luật 91 **KHÔNG miễn Điều 20 (DTIA)**! Ngay cả khi được miễn DPIA, nếu chuyển DLCN khách hàng ra nước ngoài không thuộc diện miễn trừ vẫn **bắt buộc nộp DTIA (`Mẫu 01a/01b + Mẫu 09`)**.
 
 ### Bước 3 — Lọc đủ 08 Trường hợp Miễn trừ (`K6 Điều 20 Luật 91` & `K3 Điều 17 NĐ 356/2025`)

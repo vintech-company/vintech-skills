@@ -25,9 +25,11 @@ description: >-
 
 ## Quy trình thực hiện 05 bước
 
-### Bước 1 — Nạp `a05-profile.json` & Cổng Xác nhận Chống Khai Khống
+### Bước 1 — Nạp `a05-profile.json` & Chọn Chế độ điền thông tin (Option 1 vs Option 2)
 - Nếu chưa có `a05-profile.json`, **bắt buộc khởi tạo từ `a05-ra-soat-du-lieu/templates/a05-profile.blank.json`** (tuyệt đối không copy dữ liệu mẫu từ `a05-profile.sample.json` để tránh sót số liệu giả!).
-- Khám phá thực tế codebase/hệ thống trước, sau đó **hỏi người dùng xác nhận mọi thông tin chưa rõ** (ĐKKD, DPO, Thỏa thuận bảo mật DPO K5 Đ13, giấy tờ chứng minh năng lực DPO, số lượng chủ thể, ngày bắt đầu xử lý, thực trạng MFA/DR/eKYC/AI, danh sách Bên xử lý Phần B).
+- Khám phá thực tế codebase/hệ thống trước, tự điền trước toàn bộ phần nội dung kỹ thuật, rồi **cho người dùng chọn 01 trong 02 chế độ** (xem `a05-ra-soat-du-lieu/references/kich-ban-phong-van-a05.md`):
+  - **Option 1 (Điền nội dung trước, để trống thông tin pháp nhân/cá nhân điền tay):** Giữ nguyên `[CẦN DOANH NGHIỆP ĐIỀN - ...]`, xuất phiếu `phieu-can-tu-dien.md` bằng `interview_a05_profile.py --mode manual-checklist` và xuất sẵn bản HTML dự thảo (tô vàng các ô cần điền tay trên máy).
+  - **Option 2 (Phỏng vấn từng vòng 3–5 câu/lượt):** Chạy `interview_a05_profile.py --mode next-round --batch-size 5` để hỏi từng vòng ngắn (Pháp nhân → DPO → Mốc ngày/Quy mô → Hạ tầng thực tế → Đối tác Phần B → Tài liệu đính kèm) và điền trực tiếp vào `a05-profile.json` đến khi sạch `0` chỗ trống.
 - **Cảnh báo chế tài (`Điều 55 NĐ 330/2026/NĐ-CP`, hiệu lực `19/08/2026`):** Khai sai / làm giả số liệu trong DPIA bị phạt **50–100 triệu đồng** và **buộc dừng xử lý DLCN**. Mọi biện pháp chưa có thật trên production (VD: MFA, DR, pentest) phải ghi rõ vào `processing.notImplementedYetOrPlanned`.
 - **Kiểm tra vai trò & miễn trừ:**
   - Nếu là **Bên xử lý DLCN thuần túy (`K3 Điều 21 Luật 91`)**: lập & lưu giữ hồ sơ theo thỏa thuận hợp đồng với Bên kiểm soát và phối hợp cung cấp thông tin (không bắt buộc tự nộp như Bên kiểm soát).

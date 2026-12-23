@@ -9,9 +9,11 @@ Bộ 4 kỹ năng chuyên sâu (`SKILL.md` + biểu mẫu HTML chuẩn A4 theo *
 - **Nghị định 330/2026/NĐ-CP** (ban hành & hiệu lực `19/08/2026` — xử phạt vi phạm hành chính lĩnh vực an ninh mạng & bảo vệ DLCN: Điều 54–57).
 - **Nghị định 30/2020/NĐ-CP** (thể thức văn bản hành chính A4 cho bản in & ký số).
 
-## Nguyên tắc vận hành bắt buộc (Khám phá thật · Hỏi xác nhận · Cấm ảo giác)
+## Nguyên tắc vận hành bắt buộc (Khám phá thật · 02 Chế độ điền thông tin · Cấm ảo giác)
 1. **Khám phá toàn bộ hệ thống trước:** Agent luôn đọc/quét toàn bộ repo (backend, frontend, mobile, infra, auth, logging, integrations) trước khi đề xuất phân loại hay nội dung hồ sơ.
-2. **Hỏi & Xác nhận mọi điểm chưa rõ:** Mọi thông tin không có trong code (ĐKKD, DPO, DC đặt máy chủ, quy mô chủ thể, ngày bắt đầu xử lý, thực trạng MFA/DR/eKYC, danh sách đối tác Phần B) đều **bắt buộc hỏi người dùng xác nhận** — tuyệt đối không tự bịa hay khai khống biện pháp chưa triển khai.
+2. **Hỗ trợ 02 chế độ linh hoạt cho các thông tin cần điền (`interview_a05_profile.py`):**
+   - **Option 1 (Điền trước phần nội dung kỹ thuật, để trống thông tin pháp nhân/cá nhân điền tay):** Bảo mật tuyệt đối (không cần dán MST/Họ tên/SĐT vào chat AI); AI tự điền phần kỹ thuật, xuất **Phiếu tổng hợp các mục cần tự điền (`phieu-can-tu-dien.md`)** và bản dự thảo HTML tô vàng các ô trống để bạn tự điền trên máy.
+   - **Option 2 (Phỏng vấn từng vòng ngắn 3–5 câu/lượt):** AI phỏng vấn lần lượt 06 vòng (Pháp nhân → DPO → Mốc ngày/Quy mô → Hạ tầng thực tế → Đối tác/Cloud → Đính kèm), tự ghi vào `a05-profile.json` đến khi sạch `0` chỗ trống.
 3. **Hỗ trợ cả DPIA đơn sản phẩm và DPIA gộp nhiều sản phẩm** cùng một pháp nhân.
 
 ## Quy trình 04 giai đoạn (4 Skill độc lập, liên kết qua `a05-profile.json`)
