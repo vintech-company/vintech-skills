@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phụ lục Thỏa thuận Xử lý và Chuyển giao Dữ liệu Cá nhân (DPA)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", "Liberation Serif", Times, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+      color: #000;
+      background: #eceff1;
+    }
+    .draft-banner {
+      background: #fff8e1;
+      border-bottom: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 20mm 15mm 20mm 30mm;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      body { background: #fff; }
+      .draft-banner { display: none !important; }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .motto-center { text-align: center; margin-bottom: 12pt; }
+    .motto-top { font-size: 12.5pt; font-weight: bold; text-transform: uppercase; }
+    .motto-sub { font-size: 13pt; font-weight: bold; }
+    .rule-short { border: 0; border-top: 1px solid #000; width: 32%; margin: 3pt auto 6pt auto; }
+    .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 12pt 0 4pt 0; }
+    .doc-subtitle { text-align: center; font-size: 12pt; font-style: italic; margin: 0 0 12pt 0; }
+    h3 { font-size: 13pt; font-weight: bold; margin: 10pt 0 5pt 0; }
+    p { margin: 0 0 6pt 0; text-align: justify; }
+    p.indent { text-indent: 12.7mm; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt 0; font-size: 11.5pt; }
+    table.data-table th, table.data-table td { border: 1px solid #000; padding: 4.5pt 6pt; vertical-align: top; text-align: left; }
+    table.data-table th { background: #f3f4f6; font-weight: bold; text-align: center; }
+    ol, ul { margin: 3pt 0 7pt 18pt; padding: 0; }
+    li { margin-bottom: 3pt; text-align: justify; }
+    .sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; page-break-inside: avoid; }
+    .sign-table td { width: 50%; vertical-align: top; text-align: center; padding: 0 6pt; }
+    .sign-role { font-weight: bold; text-transform: uppercase; }
+    .sign-note { font-style: italic; font-size: 11.5pt; margin-bottom: 56pt; }
+    .sign-name { font-weight: bold; }
+    .placeholder-warn { background: #fef08a; color: #991b1b; font-weight: bold; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — PHỤ LỤC THỎA THUẬN XỬ LÝ &amp; CHUYỂN GIAO DỮ LIỆU CÁ NHÂN (DPA) ĐÍNH KÈM HỒ SƠ A05.
+  </div>
+
+  <div class="page">
+    <div class="motto-center">
+      <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+      <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
+      <hr class="rule-short" />
+    </div>
+
+    <div class="doc-title">PHỤ LỤC THỎA THUẬN XỬ LÝ VÀ CHUYỂN GIAO DỮ LIỆU CÁ NHÂN (DPA)</div>
+    <div class="doc-subtitle">(Đính kèm Hợp đồng dịch vụ chính: {{computed.dtiaPrimaryContractRef}})</div>
+
+    <p class="indent">
+      Hôm nay, {{computed.documentDateVn}}, tại {{documentMeta.city}}, các Bên gồm:
+    </p>
+
+    <p><strong>BÊN A (BÊN CHUYỂN / BÊN KIỂM SOÁT DỮ LIỆU CÁ NHÂN): {{computed.orgNameUpper}}</strong></p>
+    <ul>
+      <li>Mã số doanh nghiệp / MST: {{organization.taxCode}}</li>
+      <li>Địa chỉ trụ sở chính: {{organization.headquartersAddress}}</li>
+      <li>Đại diện theo pháp luật: Ông/Bà <strong>{{organization.legalRepresentative.fullName}}</strong> — Chức vụ: {{organization.legalRepresentative.title}}</li>
+      <li>Đầu mối bảo vệ DLCN (DPO): {{dpo.fullName}} — Email: {{dpo.email}} | ĐT: {{dpo.phone}}</li>
+    </ul>
+
+    <p><strong>BÊN B (BÊN NHẬN / BÊN XỬ LÝ DỮ LIỆU CÁ NHÂN): {{computed.dtiaPrimaryRecipientName}}</strong></p>
+    <ul>
+      <li>Quốc gia / Vùng lãnh thổ: {{computed.dtiaPrimaryRecipientCountry}}</li>
+      <li>Địa chỉ trụ sở: {{computed.dtiaPrimaryRecipientAddress}}</li>
+      <li>Dịch vụ cung cấp: {{computed.dtiaPrimaryServiceUsed}}</li>
+      <li>Đại diện có thẩm quyền: {{computed.dtiaPrimaryRecipientRep}}</li>
+    </ul>
+
+    <p class="indent">
+      Hai Bên cùng thống nhất ký kết Phụ lục Thỏa thuận xử lý và chuyển giao dữ liệu cá nhân ("Phụ lục DPA") nhằm đảm bảo tuân thủ {{legalBasis.law}} và {{legalBasis.decree}} của nước Cộng hòa xã hội chủ nghĩa Việt Nam với các điều khoản sau:
+    </p>
+
+    <h3>Điều 1. Phạm vi, mục đích và danh mục dữ liệu cá nhân được ủy thác</h3>
+    <p class="indent">
+      Bên B chỉ được tiếp nhận, lưu trữ và xử lý dữ liệu cá nhân theo đúng chỉ thị bằng văn bản của Bên A, trong phạm vi dịch vụ và thời hạn quy định dưới đây; nghiêm cấm sử dụng dữ liệu cá nhân cho mục đích riêng, quảng cáo, bán dữ liệu hoặc huấn luyện mô hình AI bên ngoài khi chưa có sự chấp thuận bằng văn bản của Bên A:
+    </p>
+    {{{html.dpaScopeTable}}}
+
+    <h3>Điều 2. Nghĩa vụ bảo mật kỹ thuật và tổ chức của Bên B</h3>
+    <ol>
+      <li>Áp dụng đầy đủ các biện pháp kỹ thuật và quản lý phù hợp để bảo vệ dữ liệu cá nhân khỏi hành vi truy cập trái phép, mất mát, rò rỉ, phá hủy hoặc làm sai lệch (bao gồm mã hóa đường truyền TLS 1.2+, mã hóa lưu trữ AES-256, kiểm soát truy cập theo nguyên tắc đặc quyền tối thiểu và ghi nhận nhật ký truy cập).</li>
+      <li>Đảm bảo mọi nhân sự của Bên B có quyền tiếp cận dữ liệu cá nhân đều chịu ràng buộc nghĩa vụ bảo mật (NDA) và được đào tạo về bảo vệ dữ liệu.</li>
+      <li>Chỉ được sử dụng Bên xử lý phụ (Sub-processor) khi đã thông báo trước bằng văn bản cho Bên A và áp đặt nghĩa vụ bảo vệ dữ liệu tương đương lên Bên xử lý phụ.</li>
+    </ol>
+
+    <h3>Điều 3. Thông báo sự cố vi phạm dữ liệu cá nhân (Quy tắc 72 giờ)</h3>
+    <p class="indent">
+      Ngay khi phát hiện hoặc có cơ sở nghi ngờ xảy ra sự cố lộ lọt, tấn công hoặc vi phạm quy định bảo vệ dữ liệu cá nhân liên quan đến dữ liệu của Bên A, Bên B phải thông báo bằng văn bản cho đầu mối DPO của Bên A trong vòng tối đa <strong>24 giờ</strong> (để Bên A kịp tổng hợp và báo cáo Cục A05 — Bộ Công an trong thời hạn luật định <strong>72 giờ</strong>), kèm mô tả phạm vi ảnh hưởng và biện pháp khắc phục khẩn cấp.
+    </p>
+
+    <h3>Điều 4. Hỗ trợ quyền của chủ thể dữ liệu và yêu cầu từ cơ quan nhà nước</h3>
+    <p class="indent">
+      Bên B có trách nhiệm phối hợp kỹ thuật để Bên A đáp ứng kịp thời các yêu cầu hợp pháp của chủ thể dữ liệu (truy cập, chỉnh sửa, rút lại sự đồng ý, xóa dữ liệu) cũng như các yêu cầu kiểm tra, thanh tra hoặc yêu cầu ngừng chuyển dữ liệu từ Cục A05 (Bộ Công an) Việt Nam.
+    </p>
+
+    <h3>Điều 5. Xóa hoặc hoàn trả dữ liệu khi chấm dứt dịch vụ</h3>
+    <p class="indent">
+      Trong vòng <strong>30 ngày</strong> kể từ khi chấm dứt Hợp đồng chính hoặc theo yêu cầu bằng văn bản của Bên A, Bên B phải hoàn trả hoặc xóa vĩnh viễn, không thể khôi phục toàn bộ dữ liệu cá nhân và các bản sao lưu liên quan, đồng thời cung cấp xác nhận bằng văn bản cho Bên A (trừ trường hợp pháp luật bắt buộc lưu giữ).
+    </p>
+
+    <h3>Điều 6. Hiệu lực và Luật áp dụng</h3>
+    <p class="indent">
+      Phụ lục này là bộ phận không tách rời của Hợp đồng dịch vụ chính. Trường hợp có mâu thuẫn về nghĩa vụ bảo vệ dữ liệu cá nhân đối với chủ thể dữ liệu tại Việt Nam, các quy định bắt buộc của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP sẽ được ưu tiên áp dụng./.
+    </p>
+
+    <table class="sign-table">
+      <tr>
+        <td>
+          <div class="sign-role">ĐẠI DIỆN BÊN A</div>
+          <div class="sign-role">{{computed.legalRepTitleUpper}}</div>
+          <div class="sign-note">(Ký, ghi rõ họ tên và đóng dấu / Ký số)</div>
+          <div class="sign-name">{{organization.legalRepresentative.fullName}}</div>
+        </td>
+        <td>
+          <div class="sign-role">ĐẠI DIỆN BÊN B</div>
+          <div class="sign-role">BÊN NHẬN / BÊN XỬ LÝ DỮ LIỆU</div>
+          <div class="sign-note">(Ký, ghi rõ họ tên và đóng dấu / Xác nhận DPA)</div>
+          <div class="sign-name">{{computed.dtiaPrimaryRecipientName}}</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

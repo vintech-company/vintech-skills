@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bản đồng ý cho phép thu thập và xử lý dữ liệu cá nhân (Đính kèm Mẫu 10)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", "Liberation Serif", Times, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+      color: #000;
+      background: #eceff1;
+    }
+    .draft-banner {
+      background: #fff8e1;
+      border-bottom: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 20mm 15mm 20mm 30mm;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      body { background: #fff; }
+      .draft-banner { display: none !important; }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .motto-center { text-align: center; margin-bottom: 10pt; }
+    .motto-top { font-size: 12.5pt; font-weight: bold; text-transform: uppercase; }
+    .motto-sub { font-size: 13pt; font-weight: bold; }
+    .rule-short { border: 0; border-top: 1px solid #000; width: 32%; margin: 3pt auto 6pt auto; }
+    .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 12pt 0 4pt 0; }
+    .doc-subtitle { text-align: center; font-size: 12pt; font-style: italic; margin: 0 0 12pt 0; }
+    h3 { font-size: 13pt; font-weight: bold; margin: 10pt 0 4pt 0; }
+    p { margin: 0 0 6pt 0; text-align: justify; }
+    p.indent { text-indent: 12.7mm; }
+    ol, ul { margin: 3pt 0 7pt 18pt; padding: 0; }
+    li { margin-bottom: 3pt; text-align: justify; }
+    table.info-grid { width: 100%; border-collapse: collapse; margin: 5pt 0 9pt 0; font-size: 12pt; }
+    table.info-grid td { border: 1px solid #000; padding: 4.5pt 6pt; vertical-align: top; }
+    table.info-grid td.label { width: 34%; font-weight: bold; }
+    .checkbox-box {
+      border: 1px solid #000;
+      padding: 8pt 10pt;
+      margin: 6pt 0 10pt 0;
+    }
+    .checkbox-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .checkbox-list li {
+      margin-bottom: 5pt;
+      padding-left: 18pt;
+      text-indent: -18pt;
+    }
+    .btn-row {
+      text-align: center;
+      margin-top: 10pt;
+      font-weight: bold;
+      letter-spacing: 0.4pt;
+    }
+    .btn-mock {
+      display: inline-block;
+      border: 1px solid #000;
+      padding: 3pt 12pt;
+      margin: 0 8pt;
+      font-size: 11.5pt;
+    }
+    .tech-note {
+      font-size: 11.5pt;
+      font-style: italic;
+      margin-top: 8pt;
+    }
+    .placeholder-warn { background: #fef08a; color: #991b1b; font-weight: bold; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    BIỂU MẪU BẢN ĐỒNG Ý XỬ LÝ DỮ LIỆU CÁ NHÂN (ĐÍNH KÈM HỒ SƠ DPIA MẪU SỐ 10) — THEO ĐIỀU 9, 10, 14, 19 LUẬT 91/2025/QH15 &amp; NĐ 356/2025/NĐ-CP.
+  </div>
+
+  <div class="page">
+    <div class="motto-center">
+      <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+      <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
+      <hr class="rule-short" />
+    </div>
+
+    <div class="doc-title">BẢN ĐỒNG Ý CHO PHÉP THU THẬP VÀ XỬ LÝ DỮ LIỆU CÁ NHÂN</div>
+    <div class="doc-subtitle">(Theo Điều 9, 10, 14, 19 {{legalBasis.law}} và {{legalBasis.decree}} — Áp dụng cho {{processing.systemName}})</div>
+
+    <p class="indent">
+      Bằng việc chủ động tích chọn các ô xác nhận dưới đây (không tích sẵn) và bấm nút <strong>«Đồng ý và Tiếp tục»</strong> (hoặc ký xác nhận trực tiếp), Tôi (Chủ thể dữ liệu / Người đại diện hợp pháp của chủ thể dữ liệu) xác nhận đã được thông báo đầy đủ, rõ ràng và tự nguyện đồng ý cho phép <strong>{{organization.nameVi}}</strong> — MST: <strong>{{organization.taxCode}}</strong> (<em>{{processing.role}}</em>) thu thập, lưu trữ, sử dụng và xử lý dữ liệu cá nhân theo các nội dung sau:
+    </p>
+
+    <h3>1. Loại dữ liệu cá nhân được thu thập và xử lý</h3>
+    <p><strong>a) Dữ liệu cá nhân cơ bản (Điều 3 Nghị định 356/2025/NĐ-CP):</strong></p>
+    {{{html.basicDataList}}}
+    <p><strong>b) Dữ liệu cá nhân nhạy cảm (Điều 4 Nghị định 356/2025/NĐ-CP):</strong></p>
+    {{{html.sensitiveDataList}}}
+
+    <h3>2. Mục đích xử lý dữ liệu cá nhân</h3>
+    {{{html.purposesList}}}
+
+    <h3>3. Tổ chức, cá nhân được phép tiếp cận và xử lý dữ liệu cá nhân</h3>
+    {{{html.consentRecipientsList}}}
+
+    <h3>4. Thời hạn lưu trữ và nguyên tắc xóa, hủy dữ liệu</h3>
+    <p class="indent">
+      {{processing.retentionAndDeletionPolicy}}
+    </p>
+
+    <h3>5. Quyền và nghĩa vụ của Chủ thể dữ liệu (Điều 9, 10, 14 Luật 91/2025/QH15)</h3>
+    <p class="indent">
+      Tôi có đầy đủ quyền được biết, đồng ý, truy cập, chỉnh sửa, yêu cầu cung cấp, rút lại sự đồng ý, hạn chế xử lý hoặc yêu cầu xóa dữ liệu cá nhân thông qua hệ thống hoặc đầu mối DPO dưới đây. Tôi hiểu rằng việc rút lại sự đồng ý có thể khiến không thể tiếp tục sử dụng một số tính năng dịch vụ phụ thuộc vào dữ liệu đó và không ảnh hưởng tới nghĩa vụ lưu trữ bắt buộc theo pháp luật kế toán, thuế hoặc các trường hợp xử lý không cần sự đồng ý theo Điều 19 Luật 91/2025/QH15.
+    </p>
+
+    <h3>6. Thông tin Bên kiểm soát và đầu mối Bộ phận / Nhân sự bảo vệ DLCN (DPO)</h3>
+    <table class="info-grid">
+      <tr>
+        <td class="label">Bên kiểm soát / Xử lý DLCN</td>
+        <td><strong>{{organization.nameVi}}</strong> — MST: {{organization.taxCode}}</td>
+      </tr>
+      <tr>
+        <td class="label">Địa chỉ trụ sở chính</td>
+        <td>{{organization.headquartersAddress}}</td>
+      </tr>
+      <tr>
+        <td class="label">Bộ phận / Nhân sự DPO</td>
+        <td>{{dpo.departmentName}} — {{dpo.fullName}} ({{dpo.title}})</td>
+      </tr>
+      <tr>
+        <td class="label">Kênh tiếp nhận yêu cầu quyền chủ thể</td>
+        <td>Điện thoại: {{dpo.phone}} | Email: {{dpo.email}} | Website: {{organization.website}}</td>
+      </tr>
+    </table>
+
+    <h3>7. Xác nhận đồng ý trên giao diện (Bắt buộc tích thủ công — Không tích sẵn)</h3>
+    <div class="checkbox-box">
+      {{{html.consentCheckboxesHtml}}}
+      <div class="btn-row">
+        <span class="btn-mock">HỦY BỎ</span>
+        <span class="btn-mock">ĐỒNG Ý VÀ TIẾP TỤC</span>
+      </div>
+      <div class="tech-note">
+        <strong>Cơ chế ghi nhận kỹ thuật:</strong> Mặc định bỏ trống toàn bộ ô tích (opt-in); hệ thống ghi nhận tự động thời điểm xác nhận (timestamp), phiên bản điều khoản, địa chỉ IP/thiết bị (audit log) và cho phép chủ thể dữ liệu xem/tải lại bản đồng ý bất kỳ lúc nào. Đối với trẻ em dưới 16 tuổi: bắt buộc xác nhận đồng ý của cha/mẹ/người giám hộ hợp pháp (và trẻ từ đủ 7 tuổi trở lên).
+      </div>
+    </div>
+  </div>
+</body>
+</html>

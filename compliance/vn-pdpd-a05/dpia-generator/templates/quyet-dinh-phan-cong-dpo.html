@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quyết định phân công Bộ phận / Nhân sự Bảo vệ Dữ liệu Cá nhân (DPO)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", "Liberation Serif", Times, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+      color: #000;
+      background: #eceff1;
+    }
+    .draft-banner {
+      background: #fff8e1;
+      border-bottom: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 20mm 15mm 20mm 30mm;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      body { background: #fff; }
+      .draft-banner { display: none !important; }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14pt;
+    }
+    .header-table td {
+      vertical-align: top;
+      text-align: center;
+      padding: 0 4pt;
+    }
+    .org-name { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
+    .doc-no { margin-top: 6pt; font-size: 12.5pt; }
+    .motto-top { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
+    .motto-sub { font-size: 13pt; font-weight: bold; }
+    .rule-short { border: 0; border-top: 1px solid #000; width: 45%; margin: 3pt auto 6pt auto; }
+    .place-date { font-style: italic; font-size: 12.5pt; }
+    .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 14pt 0 4pt 0; }
+    .doc-subtitle { text-align: center; font-size: 13pt; font-weight: bold; margin: 0 0 10pt 0; }
+    .issuer-title { text-align: center; font-size: 13pt; font-weight: bold; text-transform: uppercase; margin: 10pt 0 8pt 0; }
+    .decision-word { text-align: center; font-size: 13.5pt; font-weight: bold; text-transform: uppercase; margin: 10pt 0 8pt 0; }
+    p { margin: 0 0 6pt 0; text-align: justify; }
+    p.indent { text-indent: 12.7mm; }
+    p.can-cu { font-style: italic; text-indent: 12.7mm; }
+    table.info-grid { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt 0; }
+    table.info-grid td { border: 1px solid #000; padding: 4.5pt 6pt; vertical-align: top; font-size: 12.5pt; }
+    table.info-grid td.label { width: 36%; font-weight: bold; }
+    ol, ul { margin: 3pt 0 8pt 18pt; padding: 0; }
+    li { margin-bottom: 3pt; text-align: justify; }
+    .sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; page-break-inside: avoid; }
+    .sign-table td { vertical-align: top; width: 50%; }
+    .noi-nhan { font-size: 11pt; line-height: 1.35; }
+    .sign-block { text-align: center; }
+    .sign-role { font-weight: bold; text-transform: uppercase; }
+    .sign-note { font-style: italic; font-size: 11.5pt; margin-bottom: 58pt; }
+    .sign-name { font-weight: bold; }
+    .placeholder-warn { background: #fef08a; color: #991b1b; font-weight: bold; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — QUYẾT ĐỊNH PHÂN CÔNG BỘ PHẬN / NHÂN SỰ BẢO VỆ DLCN (DPO) ĐÁP ỨNG TIÊU CHUẨN NGHỊ ĐỊNH 356/2025/NĐ-CP.
+  </div>
+
+  <div class="page">
+    <table class="header-table">
+      <tr>
+        <td style="width: 44%;">
+          <div class="org-name">{{computed.orgNameUpper}}</div>
+          <hr class="rule-short" style="width: 35%;" />
+          <div class="doc-no">Số: {{dpo.decisionNo}}</div>
+        </td>
+        <td style="width: 56%;">
+          <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
+          <hr class="rule-short" />
+          <div class="place-date">{{documentMeta.city}}, {{computed.dpoDecisionDateVn}}</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="doc-title">QUYẾT ĐỊNH</div>
+    <div class="doc-subtitle">Về việc phân công Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân (DPO)</div>
+
+    <div class="issuer-title">{{computed.legalRepTitleUpper}} {{computed.orgNameUpper}}</div>
+
+    <p class="can-cu">Căn cứ Luật Doanh nghiệp hiện hành và Điều lệ tổ chức, hoạt động của {{organization.nameVi}};</p>
+    <p class="can-cu">Căn cứ {{legalBasis.law}};</p>
+    <p class="can-cu">Căn cứ {{legalBasis.decree}} quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân;</p>
+    <p class="can-cu">Xét yêu cầu tổ chức công tác bảo vệ dữ liệu cá nhân và năng lực chuyên môn của nhân sự tại đơn vị;</p>
+
+    <div class="decision-word">QUYẾT ĐỊNH:</div>
+
+    <p class="indent">
+      <strong>Điều 1. Phân công Bộ phận và Nhân sự bảo vệ dữ liệu cá nhân</strong>
+    </p>
+    <p class="indent">
+      Phân công <strong>{{dpo.departmentName}}</strong> là Bộ phận chịu trách nhiệm bảo vệ dữ liệu cá nhân của {{organization.nameVi}}, đồng thời chỉ định Ông/Bà có thông tin dưới đây giữ vai trò Nhân sự phụ trách bảo vệ dữ liệu cá nhân (DPO):
+    </p>
+
+    <table class="info-grid">
+      <tr>
+        <td class="label">Họ và tên nhân sự phụ trách</td>
+        <td><strong>{{dpo.fullName}}</strong></td>
+      </tr>
+      <tr>
+        <td class="label">Chức danh / Vị trí công tác</td>
+        <td>{{dpo.title}}</td>
+      </tr>
+      <tr>
+        <td class="label">Điện thoại / Email công vụ</td>
+        <td>{{dpo.phone}} | {{dpo.email}}</td>
+      </tr>
+      <tr>
+        <td class="label">Trình độ đào tạo</td>
+        <td>{{dpo.educationLevel}} (đáp ứng yêu cầu từ Cao đẳng trở lên theo NĐ 356/2025/NĐ-CP)</td>
+      </tr>
+      <tr>
+        <td class="label">Kinh nghiệm công tác</td>
+        <td>{{dpo.yearsOfExperience}} năm trong lĩnh vực {{dpo.experienceDomain}} (đáp ứng yêu cầu tối thiểu 02 năm)</td>
+      </tr>
+      <tr>
+        <td class="label">Đào tạo chuyên môn BVDLCN</td>
+        <td>Đã hoàn thành đào tạo: <strong>{{computed.dpoTrainingVi}}</strong> — {{dpo.trainingCertificateNote}}</td>
+      </tr>
+    </table>
+
+    <p class="indent">
+      <strong>Điều 2. Nhiệm vụ và quyền hạn của Bộ phận / Nhân sự bảo vệ dữ liệu cá nhân</strong>
+    </p>
+    <ol>
+      <li>Tham mưu cho Lãnh đạo doanh nghiệp xây dựng, ban hành và giám sát việc thực thi Quy chế nội bộ, chính sách bảo mật và quy trình xử lý dữ liệu cá nhân tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</li>
+      <li>Chủ trì rà soát danh mục dữ liệu cá nhân (ROPA), lập và cập nhật định kỳ 06 tháng hoặc đột xuất trong 10 ngày đối với Hồ sơ Đánh giá tác động xử lý DLCN (Mẫu số 10) và Hồ sơ Đánh giá tác động chuyển DLCN xuyên biên giới (Mẫu số 09) gửi Cục A05 (Bộ Công an).</li>
+      <li>Làm đầu mối tiếp nhận, xử lý yêu cầu thực hiện quyền của chủ thể dữ liệu (quyền được biết, đồng ý, truy cập, chỉnh sửa, rút lại sự đồng ý, xóa dữ liệu) và đầu mối làm việc chính thức với Cục A05 (Bộ Công an).</li>
+      <li>Giám sát an toàn hệ thống thông tin, rà soát hợp đồng/phụ lục xử lý dữ liệu (DPA) với đối tác, nhà cung cấp dịch vụ trong nước và nước ngoài; tổ chức đào tạo nhận thức bảo vệ dữ liệu định kỳ cho nhân sự.</li>
+      <li>Điều phối ứng phó sự cố lộ lọt/vi phạm dữ liệu cá nhân và thực hiện nghĩa vụ thông báo tới Cục A05 (Bộ Công an) trong thời hạn <strong>72 giờ</strong> kể từ khi phát hiện vi phạm theo luật định.</li>
+    </ol>
+
+    <p class="indent">
+      <strong>Điều 3. Hiệu lực thi hành</strong>
+    </p>
+    <p class="indent">
+      Quyết định này có hiệu lực kể từ ngày ký. Các phòng, ban, bộ phận liên quan thuộc {{organization.nameVi}} và Ông/Bà <strong>{{dpo.fullName}}</strong> chịu trách nhiệm thi hành Quyết định này./.
+    </p>
+
+    <table class="sign-table">
+      <tr>
+        <td class="noi-nhan">
+          <strong><em>Nơi nhận:</em></strong><br />
+          - Như Điều 3;<br />
+          - Cục A05 — Bộ Công an (đính kèm hồ sơ DPIA/DTIA);<br />
+          - Lưu: VT, Nhân sự, BVDLCN.
+        </td>
+        <td class="sign-block">
+          <div class="sign-role">{{computed.legalRepTitleUpper}}</div>
+          <div class="sign-note">(Ký, ghi rõ họ tên và đóng dấu / Ký số)</div>
+          <div class="sign-name">{{organization.legalRepresentative.fullName}}</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

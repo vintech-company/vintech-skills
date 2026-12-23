@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "2026.2",
+  "legalBasis": {
+    "law": "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Điều 9, 10, 14, 17, 19, 20, 21, 22, 23, 25, 38)",
+    "decree": "Nghị định số 356/2025/NĐ-CP ngày 31/12/2025",
+    "decision": "Quyết định số 778/QĐ-BCA-A05 ngày 09/02/2026 của Bộ Công an"
+  },
+  "organization": {
+    "nameVi": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN ĐẦY ĐỦ THEO ĐKKD]",
+    "nameEn": "[TÊN TIẾNG ANH NẾU CÓ]",
+    "shortName": "[TÊN VIẾT TẮT]",
+    "enterpriseType": "Trong nước — Công ty cổ phần / Công ty TNHH",
+    "taxCode": "[MÃ SỐ DOANH NGHIỆP / MST]",
+    "businessLicenseNo": "[SỐ GCN ĐĂNG KÝ DOANH NGHIỆP]",
+    "businessLicenseDate": "2024-01-15",
+    "businessLicenseIssuer": "Sở Tài chính / Phòng Đăng ký kinh doanh thành phố Hà Nội",
+    "headquartersAddress": "[ĐỊA CHỈ TRỤ SỞ CHÍNH THEO ĐKKD]",
+    "contactAddress": "[ĐỊA CHỈ LIÊN HỆ / GIAO DỊCH]",
+    "phone": "[SỐ ĐIỆN THOẠI CƠ QUAN]",
+    "email": "privacy@example.vn",
+    "website": "https://example.vn",
+    "businessSectors": [
+      {
+        "code": "6201",
+        "name": "Lập trình máy vi tính"
+      },
+      {
+        "code": "6311",
+        "name": "Xử lý dữ liệu, cho thuê và các hoạt động liên quan"
+      }
+    ],
+    "branchCount": 0,
+    "enterpriseSize": "small",
+    "isStartup": false,
+    "legalRepresentative": {
+      "fullName": "[HỌ TÊN NGƯỜI ĐẠI DIỆN PHÁP LUẬT]",
+      "title": "Giám đốc"
+    }
+  },
+  "dpo": {
+    "mode": "internal",
+    "departmentName": "Bộ phận Bảo vệ dữ liệu cá nhân và An toàn thông tin",
+    "decisionNo": "01/2026/QĐ-BVDLCN",
+    "decisionDate": "2026-01-10",
+    "fullName": "[HỌ TÊN NHÂN SỰ PHỤ TRÁCH DPO]",
+    "title": "Trưởng bộ phận An toàn thông tin / DPO",
+    "phone": "[SĐT DPO]",
+    "email": "dpo@example.vn",
+    "educationLevel": "Đại học",
+    "yearsOfExperience": 3,
+    "experienceDomain": "Công nghệ thông tin, An ninh mạng và Pháp chế tuân thủ",
+    "hasSpecializedTraining": true,
+    "trainingCertificateNote": "Chứng chỉ/Xác nhận hoàn thành khóa đào tạo chuyên môn bảo vệ dữ liệu cá nhân theo NĐ 356/2025/NĐ-CP",
+    "externalVendor": null
+  },
+  "processing": {
+    "role": "Bên kiểm soát và xử lý dữ liệu cá nhân",
+    "rolesFlags": {
+      "isControllerOrBoth": true,
+      "isProcessor": true,
+      "isPureThirdParty": false,
+      "processorScopeNote": "Đóng vai trò Bên xử lý khi vận hành nền tảng SaaS theo hợp đồng dịch vụ với đơn vị khách hàng/nhà trường."
+    },
+    "systemName": "Hệ thống quản lý vận hành & cổng thông tin khách hàng",
+    "systems": [
+      {
+        "name": "Cổng quản trị & Ứng dụng khách hàng (Web/Mobile)",
+        "url": "https://example.vn",
+        "summary": "Quản lý tài khoản, hồ sơ nghiệp vụ, đối soát thanh toán và chăm sóc khách hàng trên hạ tầng đặt tại Việt Nam.",
+        "dataFlows": [
+          {
+            "stage": "Thu thập",
+            "subjects": "Khách hàng / Phụ huynh, Nhân sự",
+            "purpose": "Đăng ký tài khoản, xác thực, tiếp nhận yêu cầu dịch vụ",
+            "dataTypes": "DLCN cơ bản (Họ tên, SĐT, email, địa chỉ) & thông tin tài khoản",
+            "targetSystem": "Web/App HTTPS -> Máy chủ ứng dụng tại VN"
+          },
+          {
+            "stage": "Xử lý nghiệp vụ",
+            "subjects": "Khách hàng / Học sinh / Nhân sự",
+            "purpose": "Vận hành tính năng phần mềm, quản lý hồ sơ, lập biên lai/hóa đơn",
+            "dataTypes": "DLCN cơ bản & DLCN nhạy cảm (sức khỏe học đường, giao dịch thanh toán, dữ liệu trẻ em)",
+            "targetSystem": "Máy chủ ứng dụng & CSDL mã hóa tại Trung tâm dữ liệu VN"
+          },
+          {
+            "stage": "Lưu trữ & Sao lưu",
+            "subjects": "Toàn bộ chủ thể trong phạm vi hợp đồng",
+            "purpose": "Duy trì dịch vụ, tuân thủ thời hạn lưu trữ chứng từ kế toán/thuế",
+            "dataTypes": "Hồ sơ nghiệp vụ, chứng từ thanh toán, nhật ký hệ thống (audit log)",
+            "targetSystem": "CSDL & bản sao lưu mã hóa AES-256 tại Trung tâm dữ liệu VN"
+          },
+          {
+            "stage": "Xóa / Khử nhận dạng",
+            "subjects": "Chủ thể hết hợp đồng hoặc yêu cầu xóa hợp lệ",
+            "purpose": "Tuân thủ Điều 14 Luật 91/2025/QH15 và chính sách lưu trữ",
+            "dataTypes": "Toàn bộ DLCN không thuộc diện bắt buộc lưu giữ theo Luật Kế toán/Thuế",
+            "targetSystem": "Quy trình DPO phê duyệt -> xóa mềm/ẩn danh -> ghi nhật ký audit"
+          }
+        ]
+      }
+    ],
+    "firstProcessingDate": "2026-01-05",
+    "submissionDate": "2026-02-20",
+    "lastUpdatedDate": null,
+    "updateTriggerType": "initial",
+    "updateReason": "",
+    "totalEstimatedSubjects": 25000,
+    "totalEstimatedSensitiveSubjects": 12500,
+    "providesDataProcessingService": false,
+    "participatesDataExchange": false,
+    "processesChildrenData": true,
+    "dataSubjectGroups": [
+      {
+        "group": "Khách hàng / Phụ huynh",
+        "estimatedCount": 12000,
+        "description": "Người đăng ký tài khoản, thanh toán và tra cứu dịch vụ"
+      },
+      {
+        "group": "Học sinh (bao gồm trẻ em dưới 16 tuổi)",
+        "estimatedCount": 12500,
+        "description": "Chủ thể dữ liệu học tập, điểm danh và sức khỏe học đường (có sự đồng ý của phụ huynh/người giám hộ)"
+      },
+      {
+        "group": "Cán bộ, nhân viên, giáo viên",
+        "estimatedCount": 500,
+        "description": "Nhân sự nội bộ và cộng tác viên giảng dạy"
+      }
+    ],
+    "purposes": [
+      "Cung cấp, vận hành dịch vụ phần mềm quản lý và tài khoản người dùng",
+      "Quản lý hồ sơ nghiệp vụ, điểm danh và sức khỏe học đường theo phạm vi hợp đồng",
+      "Lập biên lai, đối soát thanh toán, phát hành hóa đơn điện tử và thực hiện nghĩa vụ thuế/kế toán",
+      "Hỗ trợ kỹ thuật, chăm sóc khách hàng, giải quyết khiếu nại và bảo đảm an ninh, an toàn hệ thống"
+    ],
+    "basicDataCategories": [
+      "Họ và tên khai sinh (Điều 3.1 NĐ 356/2025)",
+      "Ngày, tháng, năm sinh (Điều 3.2)",
+      "Giới tính (Điều 3.3)",
+      "Địa chỉ thường trú, tạm trú, địa chỉ liên hệ (Điều 3.4)",
+      "Hình ảnh đại diện cá nhân (Điều 3.6)",
+      "Số điện thoại, số định danh cá nhân CCCD khi nghiệp vụ yêu cầu (Điều 3.7)",
+      "Mối quan hệ gia đình cha/mẹ - học sinh (Điều 3.9)",
+      "Thông tin tài khoản số, email đăng nhập (Điều 3.10)"
+    ],
+    "sensitiveDataCategories": [
+      "Tình trạng sức khỏe học đường: chiều cao, cân nặng, BMI, tiền sử dị ứng (Điều 4.4 NĐ 356/2025)",
+      "Thông tin tài chính, lịch sử thanh toán học phí, hoàn tiền, đối soát giao dịch ngân hàng (Điều 4.10)",
+      "Nhật ký truy cập thiết bị, IP, hành vi sử dụng trên hệ thống/ứng dụng (Điều 4.11)",
+      "Dữ liệu cá nhân đặc thù của trẻ em dưới 16 tuổi (Điều 4.12)"
+    ],
+    "dataFlowDescription": "Thu thập qua biểu mẫu web/ứng dụng có HTTPS (TLS 1.2+) và xác nhận đồng ý chủ động -> Xác thực & phân quyền RBAC theo đơn vị/tenant tại máy chủ ứng dụng -> Lưu trữ tại cơ sở dữ liệu mã hóa đặt tại trung tâm dữ liệu Việt Nam -> Sao lưu định kỳ mã hóa AES-256 -> Xóa hoặc khử nhận dạng khi hết thời hạn lưu trữ hoặc theo yêu cầu hợp lệ của chủ thể dữ liệu theo Điều 14 Luật 91/2025/QH15.",
+    "consentMechanism": "Hiển thị đầy đủ chính sách bảo vệ DLCN và Bản đồng ý trước khi thu thập theo Điều 9 Luật 91/2025/QH15; sử dụng các ô checkbox đồng ý chủ động (mặc định KHÔNG tích sẵn), lưu vết thời điểm đồng ý (timestamp, phiên bản điều khoản, IP/user-agent); chủ thể có quyền rút lại sự đồng ý theo Điều 10 Luật 91/2025/QH15 (trừ trường hợp pháp luật yêu cầu xử lý/lưu giữ theo Điều 19 và Luật Kế toán/Thuế); đối với trẻ em dưới 16 tuổi bắt buộc xác nhận đồng ý của cha/mẹ/người giám hộ hợp pháp.",
+    "consentCheckboxes": [
+      "Tôi đồng ý cho phép thu thập và xử lý Dữ liệu cá nhân cơ bản phục vụ vận hành tài khoản và cung cấp dịch vụ theo hợp đồng.",
+      "Tôi đồng ý cho phép xử lý Dữ liệu cá nhân nhạy cảm (sức khỏe học đường, lịch sử thanh toán, nhật ký thiết bị/IP) đúng mục đích đã công bố.",
+      "Tôi xác nhận đã có sự đồng ý hợp pháp của cha/mẹ/người giám hộ đối với dữ liệu trẻ em dưới 16 tuổi (nếu áp dụng).",
+      "Tôi đã đọc, hiểu rõ quyền và nghĩa vụ của chủ thể dữ liệu theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15."
+    ],
+    "retentionAndDeletionPolicy": "Lưu trữ trong suốt thời gian cung cấp dịch vụ và tối thiểu 10 năm đối với chứng từ kế toán/hóa đơn điện tử theo Luật Kế toán 88/2015/QH13 và pháp luật thuế; đối với hồ sơ nhân sự/ứng viên áp dụng Điều 25 Luật 91/2025/QH15. Thực hiện xóa, hủy hoặc khử nhận dạng không thể khôi phục trong vòng 30 ngày kể từ khi hết mục đích xử lý hoặc nhận yêu cầu hợp lệ theo Điều 14 Luật 91/2025/QH15 (trừ trường hợp pháp luật bắt buộc lưu giữ).",
+    "dataTransferDomestic": {
+      "hasDomesticTransfer": true,
+      "isPaidTransfer": false,
+      "recipients": [
+        "Nhà cung cấp trung tâm dữ liệu (DC) tại Việt Nam — lưu trữ máy chủ & sao lưu theo hợp đồng dịch vụ và NDA",
+        "Ngân hàng / Cổng thanh toán / Nhà cung cấp hóa đơn điện tử tại Việt Nam — đối soát thanh toán và phát hành hóa đơn theo nghĩa vụ pháp lý"
+      ]
+    },
+    "technicalMeasures": [
+      "Mã hóa đường truyền bằng HTTPS/TLS 1.2+ cho toàn bộ API và cổng web",
+      "Mã hóa mật khẩu một chiều (bcrypt/Argon2) và mã hóa dữ liệu nhạy cảm/bản sao lưu AES-256",
+      "Phân quyền truy cập theo vai trò tối thiểu (RBAC) và tách biệt dữ liệu từng đơn vị/tenant",
+      "Ghi nhật ký truy cập (audit log), tường lửa WAF, giới hạn tốc độ truy vấn (rate-limit) và sao lưu định kỳ",
+      "Quy trình phát hiện, xử lý và thông báo sự cố vi phạm DLCN tới Cục A05 trong vòng 72 giờ theo Điều 23 Luật 91/2025/QH15"
+    ],
+    "organizationalMeasures": [
+      "Ban hành Quyết định phân công Bộ phận/Nhân sự phụ trách bảo vệ DLCN (DPO) đáp ứng tiêu chuẩn NĐ 356/2025/NĐ-CP",
+      "Ban hành Quy chế nội bộ bảo vệ DLCN và ký Cam kết bảo mật (NDA) với 100% nhân sự có quyền truy cập dữ liệu",
+      "Đào tạo nhận thức định kỳ hằng năm về bảo vệ DLCN và diễn tập ứng phó sự cố 72 giờ",
+      "Ký Hợp đồng/Phụ lục xử lý dữ liệu cá nhân (DPA) với toàn bộ đối tác, nhà cung cấp hạ tầng/thanh toán/hóa đơn"
+    ],
+    "infrastructureMeasures": "Máy chủ sản xuất và cơ sở dữ liệu chính đặt tại Trung tâm dữ liệu đạt chuẩn tại lãnh thổ Việt Nam (theo hợp đồng thuê hạ tầng và cam kết bảo mật NDA).",
+    "notImplementedYetOrPlanned": [
+      "Kế hoạch tăng cường: Mở rộng xác thực đa yếu tố (MFA) cho toàn bộ tài khoản quản trị và người dùng có quyền xuất dữ liệu hàng loạt (không kê khai như đã áp dụng nếu chưa bật thực tế trên production).",
+      "Kế hoạch tăng cường: Diễn tập khôi phục sao lưu (restore test) định kỳ 6 tháng/lần và đánh giá phương án dự phòng thảm họa (DR) khi quy mô tăng."
+    ],
+    "securityTestingAndAudit": "Kiểm tra lỗ hổng bảo mật/pentest định kỳ theo kế hoạch ATTT nội bộ và trước mỗi đợt nâng cấp lớn; rà soát nhật ký truy cập liên tục; tự đánh giá tuân thủ BVDLCN và rà soát DPIA định kỳ 06 tháng/lần.",
+    "complianceSelfAssessment": "Đã rà soát toàn bộ danh mục DLCN theo Điều 3–4 NĐ 356/2025/NĐ-CP, thiết lập quy trình xin đồng ý opt-in, phân quyền kỹ thuật, lưu trữ nhật ký và phân công nhân sự DPO đủ chuẩn; tiếp tục rà soát định kỳ 06 tháng/lần theo Điều 22 Luật 91/2025/QH15 và Điều 20 NĐ 356/2025/NĐ-CP.",
+    "impactOverview": "Hoạt động xử lý DLCN là cần thiết để vận hành dịch vụ phần mềm và thực hiện nghĩa vụ thanh toán/kế toán. Thuận lợi gồm số hóa quy trình, kiểm soát truy vết tập trung. Rủi ro chính gồm truy cập trái phép giữa các đơn vị (tenant), lộ lọt thông tin nhạy cảm (sức khỏe, tài chính, trẻ em) và rủi ro sự cố hạ tầng; các biện pháp kiểm soát kỹ thuật và tổ chức được triển khai tương ứng tại Mục II.11.",
+    "riskAssessments": [
+      {
+        "code": "R1",
+        "aspect": "Tác động đến chủ thể dữ liệu (2.1)",
+        "risk": "Nguy cơ lộ thông tin liên hệ phụ huynh, dữ liệu sức khỏe/học tập của trẻ em hoặc lịch sử đóng học phí gây xâm phạm quyền riêng tư, lừa đảo mạo danh.",
+        "objective": "Ngăn chặn truy cập trái phép, bảo đảm chủ thể dữ liệu thực hiện đầy đủ quyền biết, đồng ý, truy cập, chỉnh sửa và yêu cầu xóa dữ liệu.",
+        "measures": "Phân quyền chặt theo đơn vị/lớp (multi-tenant isolation), ẩn bớt CCCD/SĐT trên giao diện không cần thiết, xác nhận đồng ý của phụ huynh, đào tạo nhân sự vận hành.",
+        "impact": "Cao",
+        "likelihood": "Trung bình",
+        "residualLevel": "Thấp",
+        "effectiveness": "Giảm thiểu rõ rệt nguy cơ lộ lọt diện rộng; cần duy trì kiểm soát định kỳ quyền truy cập.",
+        "recommendations": "Hoàn thiện nhật ký xuất Excel/PDF và rà soát giao diện đồng ý opt-in định kỳ 6 tháng/lần."
+      },
+      {
+        "code": "R2",
+        "aspect": "Tác động đến an ninh, an toàn thông tin hệ thống (2.2)",
+        "risk": "Tấn công chiếm quyền tài khoản, khai thác lỗ hổng API/IDOR, mã độc ransomware, rò rỉ bản sao lưu cơ sở dữ liệu hoặc gián đoạn dịch vụ.",
+        "objective": "Đảm bảo tính bí mật, toàn vẹn và sẵn sàng (CIA) của hệ thống xử lý DLCN.",
+        "measures": "WAF, TLS 1.2+, phân quyền tối thiểu, mã hóa dữ liệu/bản sao lưu AES-256, tách mạng CSDL nội bộ, kiểm tra lỗ hổng định kỳ và kế hoạch ứng phó sự cố 72 giờ.",
+        "impact": "Cao",
+        "likelihood": "Thấp–TB",
+        "residualLevel": "Thấp",
+        "effectiveness": "Kiểm soát tốt bề mặt tấn công; các hạng mục kế hoạch (MFA toàn diện, diễn tập restore) tiếp tục được ưu tiên.",
+        "recommendations": "Bật MFA bắt buộc cho 100% tài khoản quản trị và kiểm thử khôi phục bản sao lưu định kỳ."
+      },
+      {
+        "code": "R3",
+        "aspect": "Tác động đến an ninh quốc gia, trật tự an toàn xã hội (2.3)",
+        "risk": "Rủi ro tập trung dữ liệu quy mô nhiều đơn vị/trẻ em nếu bị khai thác hàng loạt có thể gây hoang mang xã hội hoặc phát tán tin nhắn lừa đảo diện rộng.",
+        "objective": "Kiểm soát xuất dữ liệu hàng loạt, giám sát bất thường và phối hợp kịp thời với Cục A05 khi có dấu hiệu tấn công.",
+        "measures": "Giới hạn và ghi vết toàn bộ thao tác xuất dữ liệu hàng loạt, cảnh báo tải bất thường, lưu nhật ký truy xuất tối thiểu 12 tháng, trực ứng phó sự cố 72 giờ.",
+        "impact": "Cao",
+        "likelihood": "Thấp",
+        "residualLevel": "Thấp",
+        "effectiveness": "Ngăn chặn trích xuất dữ liệu hàng loạt không kiểm soát; cập nhật đánh giá sâu khi vượt ngưỡng 100.000 chủ thể cơ bản hoặc 10.000 nhạy cảm.",
+        "recommendations": "Thiết lập cảnh báo tự động theo ngưỡng tải dữ liệu bất thường và rà soát định kỳ."
+      }
+    ],
+    "relatedParties": {
+      "controllers": [
+        {
+          "name": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN ĐẦY ĐỦ THEO ĐKKD]",
+          "taxCode": "[MÃ SỐ DOANH NGHIỆP / MST]",
+          "contactOrDpo": "[HỌ TÊN NHÂN SỰ PHỤ TRÁCH DPO] — dpo@example.vn",
+          "contractRef": "Tự kiểm soát nền tảng / Theo hợp đồng cung cấp dịch vụ",
+          "service": "Vận hành hệ thống phần mềm và quản lý tài khoản người dùng",
+          "note": "Bên kê khai chính"
+        }
+      ],
+      "processors": [
+        {
+          "name": "[CẦN DOANH NGHIỆP ĐIỀN - TÊN NHÀ CUNG CẤP HẠ TẦNG DC TẠI VN]",
+          "taxCode": "[MÃ SỐ THUẾ ĐỐI TÁC HẠ TẦNG]",
+          "contactOrDpo": "Đầu mối kỹ thuật theo Hợp đồng thuê máy chủ / Colocation",
+          "contractRef": "[SỐ HỢP ĐỒNG THUÊ HẠ TẦNG & NDA]",
+          "service": "Lưu trữ máy chủ vật lý / Cloud tại lãnh thổ Việt Nam",
+          "note": "Bên xử lý hạ tầng trong nước"
+        }
+      ],
+      "thirdParties": [
+        {
+          "name": "Cơ quan quản lý nhà nước có thẩm quyền (Cục A05, Cơ quan thuế...) khi có yêu cầu theo pháp luật",
+          "taxCode": "CQNN",
+          "contactOrDpo": "Theo quy định pháp luật hiện hành",
+          "contractRef": "Nghĩa vụ pháp lý (Điều 17 & Điều 19 Luật 91/2025/QH15)",
+          "service": "Tiếp nhận báo cáo, hóa đơn điện tử hoặc yêu cầu thanh tra hợp pháp",
+          "note": "Chuyển giao không thu phí theo luật định"
+        }
+      ]
+    },
+    "abbreviations": [
+      { "term": "A05", "meaning": "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao — Bộ Công an" },
+      { "term": "ATTT", "meaning": "An toàn thông tin" },
+      { "term": "BVDLCN", "meaning": "Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15)" },
+      { "term": "CCCD", "meaning": "Căn cước công dân / Số định danh cá nhân" },
+      { "term": "DLCN", "meaning": "Dữ liệu cá nhân" },
+      { "term": "DPA", "meaning": "Data Processing Addendum — Thỏa thuận / Phụ lục xử lý dữ liệu cá nhân" },
+      { "term": "DPIA", "meaning": "Data Protection Impact Assessment — Đánh giá tác động xử lý dữ liệu cá nhân" },
+      { "term": "DPO", "meaning": "Data Protection Officer — Bộ phận / Nhân sự phụ trách bảo vệ dữ liệu cá nhân" },
+      { "term": "DTIA", "meaning": "Data Transfer Impact Assessment — Đánh giá tác động chuyển DLCN xuyên biên giới" },
+      { "term": "GCNĐKDN", "meaning": "Giấy chứng nhận đăng ký doanh nghiệp" },
+      { "term": "NĐ 356", "meaning": "Nghị định số 356/2025/NĐ-CP quy định chi tiết Luật Bảo vệ dữ liệu cá nhân" },
+      { "term": "RBAC", "meaning": "Role-Based Access Control — Kiểm soát truy cập dựa trên vai trò" }
+    ]
+  },
+  "crossBorder": {
+    "hasCrossBorderTransfer": true,
+    "firstTransferDate": "2026-01-10",
+    "submissionDate": "2026-02-20",
+    "transfers": [
+      {
+        "recipientName": "Amazon Web Services, Inc. (AWS Singapore Region)",
+        "recipientCountry": "Singapore",
+        "recipientAddress": "23 Church Street, #10-01 Capital Square, Singapore 049481",
+        "recipientRepresentative": "Đại diện có thẩm quyền theo AWS Customer Agreement & AWS DPA điện tử",
+        "relationship": "Nhà cung cấp hạ tầng điện toán đám mây / lưu trữ tệp (Bên xử lý dữ liệu)",
+        "serviceUsed": "AWS S3 / CloudFront / SES (ap-southeast-1)",
+        "isEmployeeCloudOnlyExemption": false,
+        "purpose": "Lưu trữ tệp đính kèm sao lưu mã hóa và gửi email thông báo giao dịch",
+        "dataCategoriesTransferred": [
+          "Email liên hệ phụ huynh (DLCN cơ bản - Điều 3.10)",
+          "Nội dung thông báo biên lai (DLCN nhạy cảm tài chính - Điều 4.10)"
+        ],
+        "estimatedSubjectCount": 12000,
+        "transferMethod": "Truyền tải API mã hóa TLS 1.3 từ máy chủ ứng dụng tại Việt Nam",
+        "retentionAtRecipient": "Lưu trữ tạm/sao lưu tối đa 90 ngày, tự động xóa theo chính sách lifecycle",
+        "contractReference": "AWS Customer Agreement & AWS Data Processing Addendum (DPA)",
+        "recipientSafeguards": "Chứng nhận ISO/IEC 27001, SOC 2 Type II, mã hóa SSE-KMS AES-256, cam kết DPA tiêu chuẩn quốc tế",
+        "riskAssessment": "Rủi ro phát sinh từ khác biệt tài phán nước ngoài và rủi ro lộ khóa truy cập API; được kiểm soát bằng IAM least-privilege, mã hóa phía máy chủ/client trước khi tải lên và rà soát log truy cập.",
+        "dpoOpinion": "Đồng ý cho phép chuyển dữ liệu với điều kiện duy trì mã hóa đầu cuối, tắt quyền public bucket và rà soát định kỳ 6 tháng/lần."
+      }
+    ]
+  },
+  "attachments": {
+    "hasBusinessLicenseCopy": true,
+    "hasDpoDecision": true,
+    "hasDpaContracts": true,
+    "hasConsentProof": true,
+    "otherDocuments": [
+      "Biểu mẫu Bản đồng ý xử lý dữ liệu cá nhân (Consent Form tích hợp giao diện)",
+      "Quy chế nội bộ về bảo vệ dữ liệu cá nhân và An toàn thông tin"
+    ]
+  },
+  "documentMeta": {
+    "city": "Hà Nội",
+    "documentDate": "2026-02-20",
+    "noticeNoDpia": "01/2026/TB-DPIA",
+    "noticeNoDtia": "01/2026/TB-DTIA",
+    "noticeNoUpdate": "01/2026/TB-CNHS"
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mẫu số 03a — Thông báo cập nhật Hồ sơ Đánh giá tác động DLCN</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", "Liberation Serif", Times, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+      color: #000;
+      background: #eceff1;
+    }
+    .draft-banner {
+      background: #fff8e1;
+      border-bottom: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 20mm 15mm 20mm 30mm;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      body { background: #fff; }
+      .draft-banner { display: none !important; }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .form-code {
+      text-align: right;
+      font-size: 11.5pt;
+      font-weight: bold;
+      margin-bottom: 4pt;
+    }
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14pt;
+    }
+    .header-table td {
+      vertical-align: top;
+      text-align: center;
+      padding: 0 4pt;
+    }
+    .org-name { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
+    .doc-no { margin-top: 6pt; font-size: 12.5pt; }
+    .motto-top { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
+    .motto-sub { font-size: 13pt; font-weight: bold; }
+    .rule-short { border: 0; border-top: 1px solid #000; width: 45%; margin: 3pt auto 6pt auto; }
+    .place-date { font-style: italic; font-size: 12.5pt; }
+    .doc-title { text-align: center; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 14pt 0 4pt 0; }
+    .doc-subtitle { text-align: center; font-size: 13pt; font-weight: bold; margin: 0 0 12pt 0; }
+    .recipient { text-align: center; font-size: 13pt; margin: 0 0 14pt 0; }
+    p { margin: 0 0 7pt 0; text-align: justify; }
+    p.indent { text-indent: 12.7mm; }
+    h3 { font-size: 13pt; font-weight: bold; margin: 10pt 0 5pt 0; }
+    table.info-grid { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt 0; }
+    table.info-grid td { border: 1px solid #000; padding: 4.5pt 6pt; vertical-align: top; font-size: 12.5pt; }
+    table.info-grid td.label { width: 36%; font-weight: bold; }
+    ol, ul { margin: 4pt 0 8pt 18pt; padding: 0; }
+    li { margin-bottom: 3pt; text-align: justify; }
+    .sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; page-break-inside: avoid; }
+    .sign-table td { vertical-align: top; width: 50%; }
+    .noi-nhan { font-size: 11pt; line-height: 1.35; }
+    .sign-block { text-align: center; }
+    .sign-role { font-weight: bold; text-transform: uppercase; }
+    .sign-note { font-style: italic; font-size: 11.5pt; margin-bottom: 58pt; }
+    .sign-name { font-weight: bold; }
+    .placeholder-warn { background: #fef08a; color: #991b1b; font-weight: bold; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    DỰ THẢO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) — MẪU SỐ 03a (CẬP NHẬT HỒ SƠ ĐỊNH KỲ 06 THÁNG / ĐỘT XUẤT 10 NGÀY THEO ĐIỀU 20 NĐ 356/2025/NĐ-CP).
+  </div>
+
+  <div class="page">
+    <div class="form-code">Mẫu số 03a</div>
+
+    <table class="header-table">
+      <tr>
+        <td style="width: 44%;">
+          <div class="org-name">{{computed.orgNameUpper}}</div>
+          <hr class="rule-short" style="width: 35%;" />
+          <div class="doc-no">Số: {{documentMeta.noticeNoUpdate}}</div>
+        </td>
+        <td style="width: 56%;">
+          <div class="motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div class="motto-sub">Độc lập - Tự do - Hạnh phúc</div>
+          <hr class="rule-short" />
+          <div class="place-date">{{documentMeta.city}}, {{computed.documentDateVn}}</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="doc-title">THÔNG BÁO</div>
+    <div class="doc-subtitle">Về việc cập nhật Hồ sơ đánh giá tác động xử lý / chuyển dữ liệu cá nhân xuyên biên giới</div>
+
+    <div class="recipient">
+      <strong>Kính gửi:</strong> Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05) — Bộ Công an
+    </div>
+
+    <p class="indent">
+      Căn cứ {{legalBasis.law}} và Điều 20 {{legalBasis.decree}};
+    </p>
+    <p class="indent">
+      Căn cứ {{legalBasis.decision}} của Bộ Công an;
+    </p>
+    <p class="indent">
+      <strong>{{organization.nameVi}}</strong> trân trọng thông báo việc cập nhật nội dung Hồ sơ đánh giá tác động đã nộp tới Quý Cơ quan như sau:
+    </p>
+
+    <h3>1. Thông tin tổ chức thực hiện cập nhật</h3>
+    <table class="info-grid">
+      <tr>
+        <td class="label">Tên tổ chức</td>
+        <td>{{organization.nameVi}}</td>
+      </tr>
+      <tr>
+        <td class="label">Mã số doanh nghiệp / MST</td>
+        <td>{{organization.taxCode}} (GCN ĐKDN số {{organization.businessLicenseNo}}, ngày {{computed.businessLicenseDateShort}})</td>
+      </tr>
+      <tr>
+        <td class="label">Địa chỉ trụ sở chính</td>
+        <td>{{organization.headquartersAddress}}</td>
+      </tr>
+      <tr>
+        <td class="label">Liên hệ &amp; Nhân sự DPO</td>
+        <td>{{dpo.fullName}} ({{dpo.title}}) — ĐT: {{dpo.phone}} | Email: {{dpo.email}}</td>
+      </tr>
+    </table>
+
+    <h3>2. Căn cứ và nội dung cập nhật</h3>
+    <table class="info-grid">
+      <tr>
+        <td class="label">Loại hình cập nhật</td>
+        <td><strong>{{computed.updateTriggerVi}}</strong></td>
+      </tr>
+      <tr>
+        <td class="label">Hệ thống / Hồ sơ cập nhật</td>
+        <td>{{processing.systemName}} (Vai trò: {{processing.role}})</td>
+      </tr>
+      <tr>
+        <td class="label">Ngày nộp hồ sơ lần gần nhất</td>
+        <td>{{computed.lastUpdatedDateShort}}</td>
+      </tr>
+      <tr>
+        <td class="label">Lý do &amp; Tóm tắt nội dung thay đổi</td>
+        <td>{{computed.updateReasonResolved}}</td>
+      </tr>
+    </table>
+
+    <h3>3. Tài liệu gửi kèm Thông báo cập nhật</h3>
+    {{{html.updateAttachmentsList}}}
+
+    <p class="indent">
+      {{organization.nameVi}} cam kết toàn bộ nội dung cập nhật nêu trên là trung thực, chính xác và chịu hoàn toàn trách nhiệm trước pháp luật. Kính đề nghị Quý Cơ quan ghi nhận cập nhật hồ sơ./.
+    </p>
+
+    <table class="sign-table">
+      <tr>
+        <td class="noi-nhan">
+          <strong><em>Nơi nhận:</em></strong><br />
+          - Như trên (Cục A05 — Bộ Công an);<br />
+          - Bộ phận Bảo vệ DLCN (DPO);<br />
+          - Lưu: VT, Pháp chế/BVDLCN.
+        </td>
+        <td class="sign-block">
+          <div class="sign-role">ĐẠI DIỆN THEO PHÁP LUẬT</div>
+          <div class="sign-role">{{computed.legalRepTitleUpper}}</div>
+          <div class="sign-note">(Ký, ghi rõ họ tên và đóng dấu / Ký số)</div>
+          <div class="sign-name">{{organization.legalRepresentative.fullName}}</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
