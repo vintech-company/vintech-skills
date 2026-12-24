@@ -1,0 +1,10 @@
+{
+  "name": "playwright-cli",
+  "repo": "https://github.com/microsoft/playwright-cli.git",
+  "branch": "main",
+  "sourcePath": "skills/playwright-cli",
+  "commit": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+  "commitDate": "2026-12-21T14:50:24+00:00",
+  "commitMessage": "chore: roll Playwright to 1.67.0-alpha-2026-12-21 (#571)",
+  "syncedAt": "2026-12-24T00:11:30Z"
+}

@@ -19,6 +19,60 @@
       "includeFiles": [
         "LICENSE"
       ]
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "repo": "https://github.com/supabase/agent-skills.git",
+      "branch": "main",
+      "sourcePath": "skills/supabase-postgres-best-practices",
+      "targetPath": "engineering/supabase-postgres-best-practices",
+      "includeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "repo": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "sourcePath": "skills/verification-before-completion",
+      "targetPath": "engineering/verification-before-completion",
+      "includeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "sourcePath": "skills/systematic-debugging",
+      "targetPath": "engineering/systematic-debugging",
+      "includeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "repo": "https://github.com/vercel-labs/agent-skills.git",
+      "branch": "main",
+      "sourcePath": "skills/composition-patterns",
+      "targetPath": "engineering/vercel-composition-patterns"
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "repo": "https://github.com/vercel-labs/agent-skills.git",
+      "branch": "main",
+      "sourcePath": "skills/react-best-practices",
+      "targetPath": "engineering/vercel-react-best-practices"
+    },
+    {
+      "name": "playwright-cli",
+      "repo": "https://github.com/microsoft/playwright-cli.git",
+      "branch": "main",
+      "sourcePath": "skills/playwright-cli",
+      "targetPath": "qa/playwright-cli",
+      "includeFiles": [
+        "LICENSE"
+      ]
     }
   ]
 }

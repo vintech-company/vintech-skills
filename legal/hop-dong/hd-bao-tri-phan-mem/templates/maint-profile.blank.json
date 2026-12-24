@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "[CẦN ĐIỀN - SỐ HỢP ĐỒNG, VD: 01/2026/HĐBTPM-AB]",
+    "contractTitle": "HỢP ĐỒNG BẢO TRÌ, VẬN HÀNH VÀ HỖ TRỢ KỸ THUẬT PHẦN MỀM",
+    "systemName": "[CẦN ĐIỀN - TÊN HỆ THỐNG PHẦN MỀM ĐƯỢC BẢO TRÌ]",
+    "originalContractRef": "[CẦN ĐIỀN - CĂN CỨ HỢP ĐỒNG PHÁT TRIỂN / BIÊN BẢN NGHIỆM THU GỐC HOẶC BÁO GIÁ BẢO TRÌ SỐ ... NGÀY ...]",
+    "signingDate": "",
+    "signingCity": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ KÝ HỢP ĐỒNG]",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN A THEO GCNĐKDN / QĐ THÀNH LẬP / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP / MÃ ĐVQHNS BÊN A]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN A (CHUẨN 2 CẤP TỈNH/XÃ-PHƯỜNG)]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN A]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN A]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN A]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN A]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG / KHO BẠC BÊN A]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN A]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN B THEO GCNĐKDN / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP BÊN B]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN B (CHUẨN 2 CẤP TỈNH/XÃ-PHƯỜNG)]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN B]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN B]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN B]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN B]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG BÊN B]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN B]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "systemInventory": {
+    "description": "[CẦN ĐIỀN - MÔ TẢ TỔNG QUÁT HỆ THỐNG ĐƯỢC BẢO TRÌ, QUY MÔ NGƯỜI DÙNG VÀ MÔI TRƯỜNG VẬN HÀNH]",
+    "productionUrls": [],
+    "platformTypes": [],
+    "techStack": [],
+    "modulesInScope": [],
+    "hostingLocation": "[CẦN ĐIỀN - VỊ TRÍ ĐẶT MÁY CHỦ/DATACENTER, VD: Datacenter trong lãnh thổ Việt Nam]",
+    "environments": [
+      "Môi trường vận hành chính thức (Production)",
+      "Môi trường kiểm thử / chạy thử (Staging / UAT)"
+    ],
+    "thirdPartyDependencies": []
+  },
+  "maintenanceScope": {
+    "correctiveServices": [
+      "Tiếp nhận, chẩn đoán, khoanh vùng nguyên nhân gốc (Root Cause Analysis) và khắc phục lỗi mã nguồn (bug), lỗi xử lý nghiệp vụ hoặc lỗi cấu hình ứng dụng phát sinh trong quá trình vận hành.",
+      "Khắc phục sự cố gián đoạn ứng dụng, treo dịch vụ, suy giảm hiệu năng đột biến, nghẽn truy vấn cơ sở dữ liệu và hỗ trợ khôi phục dữ liệu từ bản sao lưu khi xảy ra sự cố kỹ thuật."
+    ],
+    "preventiveServices": [
+      "Giám sát trạng thái sẵn sàng (Uptime), tài nguyên CPU/RAM/ổ đĩa, dung lượng cơ sở dữ liệu và cảnh báo sớm khi vượt ngưỡng an toàn.",
+      "Kiểm tra nhật ký hệ thống (Application/Error Logs), tối ưu hóa hiệu năng truy vấn định kỳ và rà soát tính toàn vẹn lịch sao lưu tự động (Backup Verification).",
+      "Cập nhật bản vá bảo mật (Security Patching) định kỳ cho hệ điều hành máy chủ, thư viện phụ thuộc (dependencies), runtime và theo dõi hạn chứng chỉ bảo mật SSL/HTTPS."
+    ],
+    "adaptiveServices": [
+      "Điều chỉnh tương thích nhẹ khi trình duyệt phổ biến hoặc hệ điều hành máy chủ cập nhật phiên bản nhỏ không làm thay đổi kiến trúc tổng thể hệ thống.",
+      "Hỗ trợ người dùng đầu mối (Key Users / Admin) của Bên A giải đáp vướng mắc kỹ thuật, hướng dẫn thao tác vận hành và hỗ trợ tra soát nhật ký nghiệp vụ."
+    ],
+    "routineChecklist": [
+      {
+        "code": "BT1",
+        "category": "Giám sát Uptime & Tài nguyên",
+        "task": "Theo dõi trạng thái hoạt động hệ thống, chỉ số CPU/RAM/ổ đĩa, thời gian phản hồi và cảnh báo sớm vượt ngưỡng",
+        "frequency": "Liên tục tự động / Rà soát hằng tuần"
+      },
+      {
+        "code": "BT2",
+        "category": "Sao lưu & Kiểm thử khôi phục",
+        "task": "Kiểm tra nhật ký sao lưu tự động hằng ngày (Full/Incremental Backup) và diễn tập khôi phục mẫu trên Staging",
+        "frequency": "Kiểm tra hằng tuần / Diễn tập hằng quý"
+      },
+      {
+        "code": "BT3",
+        "category": "Vá lỗi bảo mật & Thư viện",
+        "task": "Rà soát lỗ hổng bảo mật CVE nghiêm trọng đối với OS, container, thư viện phụ thuộc và kiểm tra thời hạn chứng chỉ SSL",
+        "frequency": "Hằng tháng / Khẩn cấp khi có CVE nghiêm trọng"
+      },
+      {
+        "code": "BT4",
+        "category": "Tối ưu CSDL & Dọn dẹp nhật ký",
+        "task": "Rà soát truy vấn chậm (Slow Query), chỉ mục cơ sở dữ liệu, xoay vòng nhật ký (Log Rotation) và giải phóng tệp tạm",
+        "frequency": "Hằng tháng"
+      },
+      {
+        "code": "BT5",
+        "category": "Báo cáo bảo trì định kỳ",
+        "task": "Tổng hợp danh sách sự cố đã xử lý, chỉ số Uptime/SLA, bảng đối soát giờ công CR và đề xuất tối ưu kỹ thuật",
+        "frequency": "Định kỳ cuối mỗi kỳ nghiệm thu"
+      }
+    ],
+    "exclusions": [
+      "[CẦN ĐIỀN - LIỆT KÊ HẠNG MỤC LOẠI TRỪ KHỎI PHÍ BẢO TRÌ TRỌN GÓI, VD: PHÁT TRIỂN PHÂN HỆ/TÍNH NĂNG MỚI, THIẾT KẾ LẠI GIAO DIỆN/KIẾN TRÚC, TÍCH HỢP API BÊN THỨ BA MỚI, NHẬP LIỆU HỘ]"
+    ],
+    "subcontractingPolicy": "prior_written_consent",
+    "controlledAccessRule": "Bên A giữ toàn quyền quản trị cao nhất (Root/Super Admin). Khi phát sinh sự cố hoặc đến lịch bảo trì định kỳ, Bên A cấp quyền truy cập tạm thời có kiểm soát theo nguyên tắc đặc quyền tối thiểu (Least Privilege / Just-in-Time) gắn với mã phiếu yêu cầu (Ticket) cụ thể và thu hồi quyền ngay khi hoàn tất xử lý."
+  },
+  "crHourBank": {
+    "enabled": true,
+    "includedHoursPerCycle": 0,
+    "cycleUnit": "quý",
+    "rolloverPolicy": "no_rollover",
+    "rolloverCapPercent": 0,
+    "overageHourlyRateVnd": 0,
+    "overageVatExempt": true,
+    "overageVatRatePercent": 0,
+    "minBillingIncrementMinutes": 30,
+    "estimationResponseWorkDays": 3,
+    "eligibleMinorTasks": [
+      "Điều chỉnh biểu mẫu báo cáo, bổ sung cột lọc, bộ tiêu chí thống kê hoặc định dạng xuất Excel/PDF trên các phân hệ hiện hữu.",
+      "Cập nhật quy tắc kiểm tra dữ liệu (validation), bổ sung trường thông tin nhỏ hoặc tinh chỉnh tham số cấu hình nghiệp vụ.",
+      "Hỗ trợ trích xuất dữ liệu đột xuất, chuẩn hóa hoặc đối soát dữ liệu hàng loạt theo yêu cầu bằng văn bản của Bên A."
+    ],
+    "majorChangeThresholdHours": 16
+  },
+  "termAndRenewal": {
+    "termMonths": 12,
+    "startDate": "",
+    "endDate": "",
+    "acceptanceCycle": "quarterly",
+    "reportDueWorkDaysAfterCycle": 5,
+    "acceptanceReviewWorkDays": 5,
+    "deemedAcceptanceEnabled": true,
+    "renewalMechanism": "written_agreement",
+    "renewalNoticeDays": 30,
+    "priceAdjustmentCapPercent": 10
+  },
+  "pricingAndPayment": {
+    "currency": "VND",
+    "billingCycle": "quarterly",
+    "billingPeriodsCount": 4,
+    "infraBillingMode": "upfront_once",
+    "maintenanceItems": [],
+    "infrastructureRenewalItems": [],
+    "softwareMaintenanceVatExempt": true,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, dịch vụ bảo trì, vận hành ứng dụng, sửa lỗi và nâng cấp phần mềm thuộc nhóm dịch vụ phần mềm — đối tượng KHÔNG CHỊU THUẾ GTGT (trên hóa đơn điện tử ghi KCT). Đối với các hạng mục quản trị gia hạn hạ tầng tách riêng (nếu có): (i) dịch vụ cài đặt, cấu hình CNTT, tối ưu bảo mật máy chủ không thuộc nhóm viễn thông và phí dịch vụ quản trị tên miền áp dụng thuế suất giảm 8% đến hết ngày 31/12/2026 theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP (trở lại 10% từ ngày 01/01/2027 nếu không gia hạn); (ii) dịch vụ thuê Cloud Server/VPS/Trung tâm dữ liệu (DC) thuộc nhóm dịch vụ viễn thông theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10%; (iii) phí, lệ phí nhà nước đối với tên miền quốc gia .vn thuộc diện KCT theo quy định. Bên B có trách nhiệm bóc tách chính xác từng dòng thuế suất trên hóa đơn điện tử theo Nghị định 123/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC.",
+    "paymentTiming": "postpaid",
+    "paymentDueWorkDays": 7,
+    "paymentScheduleNote": "",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "",
+    "suspensionAfterLateWorkDays": 15
+  },
+  "slaAndSupport": {
+    "supportWindowType": "8x5_plus_p1_24x7",
+    "businessHoursText": "08h00 – 17h00, Thứ Hai đến Thứ Sáu (không bao gồm ngày nghỉ lễ, tết theo Bộ luật Lao động)",
+    "uptimeTargetPercent": 99.5,
+    "plannedMaintenanceWindow": "22h00 – 04h00 các ngày cuối tuần hoặc ngoài giờ hành chính; Bên B phải thông báo trước cho Bên A tối thiểu 48 (bốn mươi tám) giờ bằng email chính thức (trừ trường hợp vá lỗ hổng bảo mật khẩn cấp Zero-day).",
+    "supportChannels": {
+      "helpdeskPortal": "[CẦN ĐIỀN - HỆ THỐNG TICKET / HELPDESK HOẶC KÊNH HỖ TRỢ CHÍNH THỨC]",
+      "email": "[CẦN ĐIỀN - EMAIL TIẾP NHẬN SỰ CỐ CHÍNH THỨC CỦA BÊN B]",
+      "hotline": "[CẦN ĐIỀN - SỐ HOTLINE KHẨN CẤP P1 CỦA BÊN B]"
+    },
+    "severityMatrix": [
+      {
+        "level": "P1 – Khẩn cấp (Critical)",
+        "definition": "Hệ thống ngừng hoạt động hoàn toàn trên Production, lỗi mất/sai lệch dữ liệu nghiệp vụ trọng yếu hoặc sự cố an ninh mạng/rò rỉ dữ liệu nghiêm trọng ảnh hưởng toàn bộ người dùng.",
+        "responseSla": "≤ 30 phút",
+        "workaroundSla": "≤ 02 giờ",
+        "resolutionSla": "≤ 04 – 08 giờ",
+        "coverage": "24x7 (kể cả ngoài giờ & ngày nghỉ)"
+      },
+      {
+        "level": "P2 – Nghiêm trọng (High)",
+        "definition": "Phân hệ hoặc chức năng nghiệp vụ cốt lõi bị gián đoạn diện rộng hay hiệu năng suy giảm nặng nhưng hệ thống chưa ngừng hoàn toàn; chưa có phương án thay thế phù hợp.",
+        "responseSla": "≤ 01 giờ làm việc",
+        "workaroundSla": "≤ 04 giờ làm việc",
+        "resolutionSla": "≤ 01 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      },
+      {
+        "level": "P3 – Trung bình (Medium)",
+        "definition": "Lỗi cục bộ ảnh hưởng một nhóm nhỏ người dùng hoặc một chức năng phụ, đã có phương án xử lý tạm thời (workaround) để duy trì hoạt động nghiệp vụ.",
+        "responseSla": "≤ 04 giờ làm việc",
+        "workaroundSla": "≤ 01 ngày làm việc",
+        "resolutionSla": "≤ 03 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      },
+      {
+        "level": "P4 – Thấp / Hỗ trợ vận hành (Low)",
+        "definition": "Lỗi hiển thị, câu chữ, câu hỏi hướng dẫn sử dụng hoặc yêu cầu tra soát nhỏ không gây gián đoạn luồng nghiệp vụ.",
+        "responseSla": "≤ 08 giờ làm việc",
+        "workaroundSla": "Không bắt buộc",
+        "resolutionSla": "≤ 05 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      }
+    ],
+    "escalationMatrix": [
+      {
+        "tier": "Cấp 1 (L1 – Tiếp nhận & Hỗ trợ trực tiếp)",
+        "contactRole": "Kỹ sư Vận hành / Helpdesk trực ca",
+        "triggerCondition": "Ngay khi tiếp nhận phiếu sự cố P1–P4",
+        "contactInfo": "[CẦN ĐIỀN - HỌ TÊN / SĐT / EMAIL ĐẦU MỐI L1 BÊN B]"
+      },
+      {
+        "tier": "Cấp 2 (L2 – Kỹ sư Chuyên sâu / Tech Lead)",
+        "contactRole": "Trưởng nhóm Kỹ thuật (Tech Lead / DevOps)",
+        "triggerCondition": "P1 quá 01 giờ hoặc P2 quá 04 giờ làm việc chưa khoanh vùng được nguyên nhân",
+        "contactInfo": "[CẦN ĐIỀN - HỌ TÊN / SĐT / EMAIL ĐẦU MỐI L2 BÊN B]"
+      },
+      {
+        "tier": "Cấp 3 (L3 – Quản lý Cấp cao / Ban Giám đốc)",
+        "contactRole": "Giám đốc Kỹ thuật / Đại diện Ban Giám đốc Bên B",
+        "triggerCondition": "P1 quá 04 giờ chưa có phương án khắc phục hoặc có nguy cơ vi phạm SLA / rò rỉ dữ liệu",
+        "contactInfo": "[CẦN ĐIỀN - HỌ TÊN / SĐT / EMAIL ĐẦU MỐI L3 BÊN B]"
+      }
+    ],
+    "rpoTarget": "≤ 24 giờ (sao lưu tự động hằng ngày)",
+    "rtoTarget": "≤ 04 giờ kể từ thời điểm xác nhận lệnh khôi phục",
+    "backupSchedule": "Sao lưu toàn phần (Full Backup) hằng tuần và sao lưu gia tăng (Daily Backup) hằng ngày vào khung 01h00 – 03h00; lưu giữ tối thiểu 30 ngày bản sao gần nhất tại vùng lưu trữ dự phòng tách biệt.",
+    "drDrillFrequency": "01 lần / quý trên môi trường Staging/UAT (lập Biên bản xác nhận kết quả diễn tập khôi phục)",
+    "serviceCreditEnabled": true,
+    "serviceCreditTiers": [
+      {
+        "condition": "Uptime thực tế trong kỳ đạt từ 99,0% đến dưới 99,5% hoặc vượt thời hạn khắc phục P1 từ 01–02 lần trong kỳ do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 2
+      },
+      {
+        "condition": "Uptime thực tế trong kỳ đạt từ 98,0% đến dưới 99,0% hoặc vượt thời hạn khắc phục P1 từ 03 lần trở lên trong kỳ do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 5
+      },
+      {
+        "condition": "Uptime thực tế trong kỳ dưới 98,0% do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 8
+      }
+    ],
+    "maxServiceCreditCapPercent": 8
+  },
+  "intellectualProperty": {
+    "patchOwnershipRule": "Căn cứ Điều 22 và Khoản 2 Điều 39 Luật Sở hữu trí tuệ số 50/2005/QH11 (được sửa đổi, bổ sung đến Luật số 131/2025/QH15), toàn bộ bản vá lỗi (hotfix/patch), mã nguồn nâng cấp, kịch bản cấu hình tùy chỉnh và tài liệu kỹ thuật được Bên B tạo ra riêng cho Hệ thống theo Hợp đồng này thuộc quyền sở hữu của Bên A kể từ thời điểm Bên A hoàn tất thanh toán phí kỳ tương ứng (hoặc khoản phí CR tương ứng). Hai Bên thống nhất bằng văn bản theo Khoản 1 Điều 22 Luật Sở hữu trí tuệ rằng Bên A có toàn quyền tự mình hoặc thuê bên thứ ba tiếp tục bảo trì, sửa chữa và nâng cấp các bản vá, mã nguồn đó.",
+    "backgroundIpLicenseRule": "Bên B bảo lưu quyền sở hữu đối với các công cụ giám sát, kịch bản tự động hóa, thư viện nội bộ và tri thức kỹ thuật chung đã tồn tại trước Hợp đồng hoặc được phát triển độc lập không sử dụng thông tin mật của Bên A (Background IP). Nếu các thành phần này được tích hợp vào bản vá hoặc Hệ thống, Bên B cấp cho Bên A quyền sử dụng vĩnh viễn, không độc quyền, miễn phí bản quyền và không hủy ngang để vận hành Hệ thống.",
+    "openSourceAllowedLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "copyleftRestrictionRule": "Trong quá trình vá lỗi hoặc nâng cấp, Bên B không được đưa vào Hệ thống thành phần mã nguồn mở có giấy phép ràng buộc công khai mã nguồn phái sinh (như GPL, AGPL, LGPL liên kết tĩnh) làm ảnh hưởng đến quyền sở hữu của Bên A nếu chưa có văn bản chấp thuận trước của Bên A.",
+    "aiDebuggingToolPolicy": "Trường hợp kỹ sư Bên B sử dụng công cụ Trí tuệ nhân tạo (AI) hỗ trợ phân tích lỗi, tối ưu truy vấn hoặc viết bản vá, Bên B phải rà soát, kiểm thử toàn diện và chịu trách nhiệm toàn bộ về chất lượng, bảo mật và tính hợp pháp của mã nguồn đầu ra theo Luật Sở hữu trí tuệ sửa đổi số 131/2025/QH15 và Luật Công nghiệp công nghệ số số 71/2025/QH15; tuyệt đối cấm nạp nhật ký hệ thống chứa dữ liệu cá nhân, bản sao cơ sở dữ liệu thật, thông tin xác thực quản trị hoặc mã nguồn độc quyền của Bên A vào công cụ AI công cộng có cơ chế lưu giữ hoặc huấn luyện mô hình."
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "[CẦN ĐIỀN - NHÓM DLCN CƠ BẢN TRÊN HỆ THỐNG THEO ĐIỀU 3 NĐ 356/2025/NĐ-CP, VD: Họ tên, SĐT, Email, Địa chỉ, Tài khoản người dùng]"
+    ],
+    "sensitivePersonalDataCategories": [],
+    "childrenDataInvolved": false,
+    "prohibitLocalProdDbCopyRule": true,
+    "dataResidency": "vietnam_only",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "securityMeasures": [
+      "Truy cập quản trị máy chủ qua kênh riêng tư VPN/Bastion Host, xác thực đa yếu tố (MFA) và tài khoản định danh riêng theo từng kỹ sư (không dùng chung tài khoản).",
+      "Tuyệt đối cấm tải hoặc sao chép bản sao cơ sở dữ liệu vận hành (Production DB) chứa dữ liệu thật về máy tính cá nhân của kỹ sư Bên B; khi cần tái hiện lỗi phải sử dụng dữ liệu ẩn danh hoặc giả lập trên môi trường Staging.",
+      "Áp dụng bản vá lỗ hổng bảo mật nghiêm trọng (Critical CVE) khẩn cấp, duy trì mã hóa đường truyền HTTPS/TLS 1.2+, tường lửa, phân quyền tối thiểu (RBAC) và nhật ký truy cập (Audit Log).",
+      "Giám sát toàn vẹn sao lưu tự động định kỳ và lưu giữ bản sao dự phòng trong vùng lưu trữ riêng tư (Private Storage) đúng vị trí lưu trữ đã cam kết."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 1 hoặc Cấp độ 2 theo quy mô hệ thống (Nghị định 331/2026/NĐ-CP)",
+    "dataReturnAndDeletionWorkDays": 10
+  },
+  "liabilityAndTermination": {
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapType": "annual_fee",
+    "liabilityCapPercent": 100,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA) hoặc sao chép trái phép cơ sở dữ liệu vận hành",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do bản vá hoặc mã nguồn nâng cấp của Bên B gây ra",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu"
+    ],
+    "nonSolicitationMonths": 12,
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 30,
+    "handoverTransitionDays": 15,
+    "handoverDeliverables": [
+      "Bản mã nguồn cập nhật mới nhất (kèm toàn bộ bản vá, nhánh quản lý phiên bản và lịch sử thay đổi/Changelog) đã đồng bộ đầy đủ lên kho mã nguồn của Bên A.",
+      "Tài liệu vận hành cập nhật (Runbook), sơ đồ kiến trúc, quy trình triển khai, cấu hình giám sát và danh sách chứng chỉ/giấy phép sắp hết hạn.",
+      "Toàn bộ nhật ký xử lý sự cố (Ticket History), báo cáo bảo trì các kỳ, danh mục lỗi tồn đọng (Known Issues) và khuyến nghị kỹ thuật.",
+      "Biên bản xác nhận thu hồi 100% tài khoản/quyền truy cập quản trị của Bên B và văn bản xác nhận đã xóa bỏ hoàn toàn không thể khôi phục mọi bản sao tạm thời dữ liệu của Bên A."
+    ]
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "court",
+    "courtLocation": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ NƠI TÒA ÁN CÓ THẨM QUYỀN GIẢI QUYẾT]",
+    "viacPlaceAndLanguage": ""
+  }
+}

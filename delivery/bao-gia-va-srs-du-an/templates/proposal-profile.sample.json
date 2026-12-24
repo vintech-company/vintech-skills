@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "2026.1",
+  "proposalMeta": {
+    "proposalNo": "BG-2026/108-SV-AP",
+    "documentTitle": "ĐỀ XUẤT KỸ THUẬT, ĐẶC TẢ SRS SƠ BỘ VÀ BẢNG BÁO GIÁ PHẦN MỀM",
+    "projectName": "Hệ thống Quản lý Điều phối Giao nhận và Kho thông minh An Phát (AnPhat Logistics Portal)",
+    "projectPhase": "Giai đoạn 1 — Nền tảng Web Điều hành Kho, Vận đơn và Đối soát COD",
+    "issueDate": "2026-09-10",
+    "issueCity": "Thành phố Hà Nội",
+    "validDays": 30,
+    "pricingModel": "fixed_price",
+    "currency": "VND",
+    "executiveSummary": "Đề xuất này xây dựng nền tảng Web Điều hành Kho và Giao nhận tập trung cho Công ty Cổ phần Vận tải và Kho vận An Phát nhằm số hóa toàn trình từ tiếp nhận vận đơn, phân tuyến giao hàng, kiểm soát nhập xuất tồn đa kho đến đối soát tiền thu hộ (COD) và đồng bộ chứng từ kế toán. Phạm vi Giai đoạn 1 gồm 03 phân hệ lõi với tổng công sức ước lượng theo phương pháp PERT 3 điểm là 55,0 ngày công cơ sở (63,25 ngày công bao gồm 15% dự phòng rủi ro), triển khai trong 12 tuần trên hạ tầng đặt 100% tại lãnh thổ Việt Nam.",
+    "tmRateCardNote": ""
+  },
+  "client": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY CỔ PHẦN VẬN TẢI VÀ KHO VẬN AN PHÁT",
+    "taxOrBudgetCode": "0309988771",
+    "address": "Tầng 5, Tòa nhà Logistics Nam Sài Gòn, Số 120 Đường Nguyễn Văn Linh, Phường Tân Phú, Thành phố Hồ Chí Minh",
+    "contactName": "Trần Quốc Bảo",
+    "contactTitle": "Trưởng phòng Điều hành & Công nghệ",
+    "representativeName": "Nguyễn Minh Tuấn",
+    "representativeTitle": "Tổng Giám đốc",
+    "phone": "028-3999-8805",
+    "email": "lienhe@anphat-logistics.example.vn"
+  },
+  "vendor": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY TNHH GIẢI PHÁP PHẦN MỀM SAO VIỆT",
+    "taxOrBudgetCode": "0109988775",
+    "address": "Tầng 8, Tòa nhà Công nghệ Sao Việt, Số 18 Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội",
+    "representativeName": "Phạm Hoàng Long",
+    "representativeTitle": "Giám đốc",
+    "phone": "024-3888-7709",
+    "email": "kinhdoanh@saoviet-soft.example.vn",
+    "bankAccountNo": "19036688990011",
+    "bankName": "Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank) — Chi nhánh Cầu Giấy",
+    "preparedByName": "Lê Thu Hà",
+    "preparedByPhone": "0912-000-555",
+    "preparedByEmail": "ha.lt@saoviet-soft.example.vn"
+  },
+  "estimation": {
+    "method": "PERT_3_POINT",
+    "hoursPerManDay": 8,
+    "pricingBasis": "role_rates",
+    "blendedDayRateVnd": 0,
+    "contingencyPercent": 15,
+    "contingencyReason": "Dự phòng 15% cho các tình huống biên trong đối soát COD đa kỳ, kiểm thử tích hợp API kế toán hiện hữu và hiệu chỉnh mẫu biểu báo cáo trong quá trình chốt SRS.",
+    "roundingUnitVnd": 100000,
+    "roleAllocation": [
+      {
+        "code": "BA_UI",
+        "name": "Phân tích nghiệp vụ (BA) & Thiết kế UI/UX",
+        "weightPercent": 15,
+        "dayRateVnd": 3000000
+      },
+      {
+        "code": "FE",
+        "name": "Lập trình Giao diện (Frontend)",
+        "weightPercent": 25,
+        "dayRateVnd": 3200000
+      },
+      {
+        "code": "BE",
+        "name": "Lập trình Hệ thống, API & CSDL (Backend)",
+        "weightPercent": 35,
+        "dayRateVnd": 3600000
+      },
+      {
+        "code": "QA",
+        "name": "Kiểm thử chất lượng (QA/Tester & Hỗ trợ UAT)",
+        "weightPercent": 15,
+        "dayRateVnd": 2600000
+      },
+      {
+        "code": "PM_DEVOPS",
+        "name": "Quản lý dự án (PM), DevOps & Triển khai",
+        "weightPercent": 10,
+        "dayRateVnd": 3500000
+      }
+    ]
+  },
+  "srs": {
+    "objective": "Xây dựng và triển khai Hệ thống Quản lý Điều phối Giao nhận và Kho thông minh An Phát (Giai đoạn 1) nhằm chuẩn hóa quy trình tạo và phân tuyến vận đơn, quản trị xuất nhập tồn đa kho theo mã kiện, đối soát công nợ thu hộ COD minh bạch và tổng hợp báo cáo điều hành thời gian thực.",
+    "architectureOverview": "Kiến trúc ứng dụng Web 03 tầng tách biệt (SPA Frontend React/TypeScript giao tiếp qua HTTPS RESTful API tới Backend Spring Boot 3, lưu trữ CSDL quan hệ PostgreSQL 16 kèm bộ nhớ đệm Redis và vùng lưu trữ tệp riêng tư), đóng gói bằng Docker và triển khai sau Reverse Proxy Nginx trên máy chủ đặt tại Trung tâm dữ liệu trong lãnh thổ Việt Nam.",
+    "platformTypes": [
+      "Web Application (Responsive Quản trị & Cổng Đối tác gửi hàng)",
+      "RESTful API Backend"
+    ],
+    "techStack": [
+      "Frontend: React 19 + TypeScript + Tailwind CSS",
+      "Backend: Java Spring Boot 3 / OpenAPI 3.1 REST API",
+      "Database & Cache: PostgreSQL 16 + Redis 7",
+      "Triển khai: Docker Compose + Nginx + Ubuntu 24.04 LTS (Datacenter Việt Nam)"
+    ],
+    "userRoles": [
+      {
+        "code": "ADMIN",
+        "name": "Quản trị hệ thống (System Admin)",
+        "description": "Nhân sự CNTT được ủy quyền của An Phát",
+        "permissions": "Quản lý tài khoản, vai trò RBAC đa kho, cấu hình danh mục hệ thống, tra cứu Audit Log và giám sát sao lưu."
+      },
+      {
+        "code": "MANAGER",
+        "name": "Ban Giám đốc / Điều hành tổng",
+        "description": "Lãnh đạo công ty và trưởng vùng",
+        "permissions": "Xem Dashboard tổng quan toàn quốc, phê duyệt bảng giá cước đặc thù, xem báo cáo doanh thu, SLA giao nhận và tuổi nợ."
+      },
+      {
+        "code": "DISPATCHER",
+        "name": "Nhân viên Điều phối & Kho vận",
+        "description": "Tổ điều phối và thủ kho tại từng chi nhánh",
+        "permissions": "Tiếp nhận vận đơn, phân tuyến đội xe/tài xế, in nhãn mã QR, lập phiếu nhập – xuất – chuyển kho và kiểm kê kiện hàng."
+      },
+      {
+        "code": "ACCOUNTANT",
+        "name": "Kế toán Công nợ & Đối soát COD",
+        "description": "Phòng Tài chính – Kế toán",
+        "permissions": "Đối soát phiên thu hộ COD, chốt công nợ khách hàng theo kỳ, xuất bảng kê Excel/PDF và kích hoạt đồng bộ API phần mềm kế toán."
+      },
+      {
+        "code": "PARTNER",
+        "name": "Khách hàng / Đối tác gửi hàng",
+        "description": "Doanh nghiệp ký hợp đồng vận chuyển với An Phát",
+        "permissions": "Đăng nhập cổng riêng tạo vận đơn, theo dõi trạng thái hành trình thời gian thực và xem lịch sử đối soát COD của đơn vị mình."
+      }
+    ],
+    "modules": [
+      {
+        "code": "M1",
+        "name": "Quản lý Danh mục Khách hàng, Tuyến vận chuyển và Phân quyền RBAC",
+        "overrideSubtotalVnd": 0,
+        "features": [
+          {
+            "code": "1.1",
+            "name": "Quản lý hồ sơ khách hàng, bảng giá cước theo vùng & hợp đồng khung",
+            "description": "Quản lý hồ sơ đối tác gửi hàng, tải lên hợp đồng khung (PDF lưu vùng riêng tư), cấu hình biểu cước theo trọng lượng/vùng miền và phụ phí COD.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 4.0,
+            "mostLikelyDays": 6.0,
+            "pessimisticDays": 8.0,
+            "notes": "Hỗ trợ nhiều bảng giá theo thời gian hiệu lực"
+          },
+          {
+            "code": "1.2",
+            "name": "Quản lý kho chi nhánh, đội xe, tài xế & tuyến giao nhận",
+            "description": "Khai báo kho trung chuyển, danh sách phương tiện/tải trọng, hồ sơ tài xế và bản đồ phân tuyến theo khu vực hành chính.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 3.0,
+            "mostLikelyDays": 5.0,
+            "pessimisticDays": 7.0,
+            "notes": ""
+          },
+          {
+            "code": "1.3",
+            "name": "Phân quyền RBAC đa kho & Nhật ký thao tác (Audit Log)",
+            "description": "Phân quyền chi tiết theo 05 vai trò và phạm vi kho phụ trách; tự động ghi nhận lịch sử đăng nhập và mọi thao tác tạo/sửa/hủy chứng từ trọng yếu.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 3.0,
+            "mostLikelyDays": 4.0,
+            "pessimisticDays": 8.0,
+            "notes": "Đáp ứng kiểm soát truy cập & truy vết sự cố"
+          }
+        ]
+      },
+      {
+        "code": "M2",
+        "name": "Điều phối Vận đơn, Quản lý Kho và Đối soát Thu hộ (COD)",
+        "overrideSubtotalVnd": 0,
+        "features": [
+          {
+            "code": "2.1",
+            "name": "Tiếp nhận vận đơn trực tuyến, phân tuyến & in nhãn mã QR",
+            "description": "Cổng đối tác tạo đơn lẻ hoặc nhập Excel hàng loạt, tự tính cước dự kiến, điều phối gán xe/tài xế, sinh mã vận đơn và in phiếu gửi có mã QR.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 6.0,
+            "mostLikelyDays": 8.0,
+            "pessimisticDays": 13.0,
+            "notes": "Bao gồm validate file Excel nhập liệu lớn"
+          },
+          {
+            "code": "2.2",
+            "name": "Quản lý nhập – xuất – chuyển kho theo mã kiện & cảnh báo tồn",
+            "description": "Quản lý vòng đời kiện hàng qua các trạng thái nhập kho, trung chuyển, đang giao, giao thành công/hoàn hàng; lập phiếu kiểm kê và cảnh báo kiện lưu kho quá hạn.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 7.0,
+            "mostLikelyDays": 9.0,
+            "pessimisticDays": 14.0,
+            "notes": "Luồng trạng thái chặt chẽ chống sai lệch tồn kho"
+          },
+          {
+            "code": "2.3",
+            "name": "Đối soát thu hộ COD, công nợ định kỳ & nhắc nợ Email",
+            "description": "Tổng hợp phiên đối soát tiền thu hộ COD, cấn trừ phí vận chuyển, theo dõi tuổi nợ (>15/30/60 ngày), ghi nhận thanh toán chuyển khoản và gửi bảng kê qua Email.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 5.0,
+            "mostLikelyDays": 7.0,
+            "pessimisticDays": 12.0,
+            "notes": "Tích hợp mẫu bảng kê đối soát chuẩn kế toán"
+          }
+        ]
+      },
+      {
+        "code": "M3",
+        "name": "Dashboard Điều hành, Báo cáo Tài chính và Tích hợp API Kế toán",
+        "overrideSubtotalVnd": 0,
+        "features": [
+          {
+            "code": "3.1",
+            "name": "Dashboard điều hành thời gian thực & chỉ số SLA giao nhận",
+            "description": "Biểu đồ sản lượng vận đơn theo ngày/chi nhánh, tỷ lệ giao đúng hẹn SLA, tỷ lệ hoàn hàng, dòng tiền COD và cảnh báo công nợ quá hạn.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 4.0,
+            "mostLikelyDays": 6.0,
+            "pessimisticDays": 11.0,
+            "notes": ""
+          },
+          {
+            "code": "3.2",
+            "name": "Xuất báo cáo Excel/PDF & REST API đồng bộ phần mềm kế toán",
+            "description": "Xuất 06 bộ báo cáo doanh thu, xuất nhập kho, đối soát COD chuẩn Excel/PDF và cung cấp REST API (kèm tài liệu OpenAPI) đồng bộ chứng từ sang phần mềm kế toán hiện hữu.",
+            "unit": "Nhóm tính năng",
+            "qty": 1,
+            "optimisticDays": 5.0,
+            "mostLikelyDays": 7.0,
+            "pessimisticDays": 12.0,
+            "notes": "Phụ thuộc tài liệu & môi trường Sandbox kế toán của Khách hàng"
+          }
+        ]
+      }
+    ],
+    "nonFunctionalRequirements": [
+      "Hiệu năng: Đáp ứng ổn định tối thiểu 120 người dùng truy cập đồng thời (CCU); thời gian phản hồi trung bình dưới 02 giây với màn hình danh sách vận đơn và dưới 05 giây với báo cáo tổng hợp.",
+      "Tương thích: Hoạt động ổn định trên Chrome, Edge, Firefox, Safari phiên bản hiện hành và hỗ trợ thao tác tra cứu trên máy tính bảng tại kho.",
+      "Bảo mật & Kiểm soát truy cập: Phân quyền RBAC đa kho, lưu nhật ký Audit Log tối thiểu 12 tháng, băm mật khẩu bằng bcrypt, mã hóa truyền tải HTTPS/TLS 1.3 và phòng chống lỗ hổng theo chuẩn OWASP.",
+      "Sao lưu & Khôi phục: Sao lưu cơ sở dữ liệu tự động hằng ngày (RPO ≤ 24 giờ, RTO ≤ 04 giờ) và lưu trữ bản sao dự phòng 100% tại lãnh thổ Việt Nam."
+    ],
+    "acceptanceCriteria": [
+      "Đạt tối thiểu 98% tổng số kịch bản kiểm thử (Test Case) đã thống nhất và 100% kịch bản kiểm thử cho các luồng tạo vận đơn, xuất nhập kho và đối soát công nợ COD.",
+      "Không còn lỗi nghiêm trọng (Critical/Blocker) hoặc sai lệch số liệu kiện tồn kho, cước vận chuyển và tổng tiền COD.",
+      "Hệ thống vận hành ổn định liên tục tối thiểu 03 ngày làm việc trong giai đoạn chạy thử UAT bằng dữ liệu giả định và triển khai thành công trên môi trường Production.",
+      "Bàn giao đầy đủ mã nguồn biên dịch/triển khai thành công độc lập, tài liệu SRS/ERD/OpenAPI, video đào tạo và toàn bộ tài khoản quản trị gốc."
+    ],
+    "deliverables": [
+      "Hệ thống Web AnPhat Logistics Portal hoạt động ổn định trên môi trường Production đặt tại Việt Nam.",
+      "Toàn bộ mã nguồn (Frontend, Backend, kịch bản migration CSDL) kèm tài liệu hướng dẫn biên dịch và triển khai (build/deploy).",
+      "Tài liệu đặc tả yêu cầu chi tiết (SRS), lược đồ CSDL (ERD), tài liệu OpenAPI/Swagger và Báo cáo kiểm thử (Test Report).",
+      "Bộ tài liệu hướng dẫn sử dụng, video đào tạo theo từng vai trò và tổ chức 02 buổi đào tạo chuyển giao cho nhân sự An Phát.",
+      "Toàn bộ thông tin tài khoản quản trị cao nhất (Root/Admin ứng dụng, Cloud Server VPS, CSDL và tên miền)."
+    ],
+    "exclusions": [
+      "Ứng dụng di động (iOS/Android) dành cho tài xế giao hàng và quét mã vạch offline (dự kiến triển khai ở Giai đoạn 2 theo báo giá riêng).",
+      "Chi phí dịch vụ gửi SMS Brandname, Email SMTP số lượng lớn, bản đồ định vị GPS thời gian thực của bên thứ ba.",
+      "Công việc nhập liệu thủ công hoặc làm sạch, chuyển đổi dữ liệu lịch sử từ hệ thống Excel rời rạc cũ (nếu Khách hàng có nhu cầu sẽ báo giá riêng theo khối lượng dữ liệu).",
+      "Chi phí gia hạn tên miền, gia hạn Cloud Server VPS và mở rộng dung lượng lưu trữ từ năm thứ 02 trở đi."
+    ],
+    "assumptions": [
+      "Khách hàng cử đầu mối điều hành có thẩm quyền chốt biểu mẫu vận đơn, bảng giá cước và phản hồi duyệt SRS/Demo/UAT đúng thời hạn cam kết.",
+      "Trong toàn bộ giai đoạn phát triển và kiểm thử UAT chỉ sử dụng dữ liệu giả định (Mock Data); Khách hàng chỉ nhập dữ liệu khách hàng/vận đơn thật sau khi nhận bàn giao tài khoản quản trị gốc khi Go-live.",
+      "Khách hàng cung cấp tài liệu kỹ thuật và môi trường Sandbox của phần mềm kế toán hiện hữu chậm nhất trong Tuần 02 của dự án."
+    ],
+    "thirdPartyDependencies": [
+      "API của phần mềm kế toán hiện hữu do Công ty Cổ phần Vận tải và Kho vận An Phát quản lý và cấp quyền kết nối.",
+      "Dịch vụ gửi Email SMTP, Nhà đăng ký tên miền quốc gia .vn và Nhà cung cấp Trung tâm dữ liệu (Datacenter) tại Việt Nam."
+    ],
+    "dataAndCompliance": {
+      "usesPersonalData": true,
+      "basicPersonalDataCategories": [
+        "Họ và tên nhân sự vận hành, tài xế, người đại diện đối tác và người nhận hàng (Khoản 1 Điều 3 NĐ 356/2025/NĐ-CP)",
+        "Số điện thoại, địa chỉ giao nhận hàng hóa (Khoản 4, Khoản 7 Điều 3 NĐ 356/2025/NĐ-CP)",
+        "Địa chỉ email, tên tài khoản đăng nhập và phân quyền hệ thống (Khoản 10 Điều 3 NĐ 356/2025/NĐ-CP)"
+      ],
+      "sensitivePersonalDataCategories": [
+        "Nhật ký truy cập, địa chỉ IP và thông tin thiết bị đăng nhập hệ thống (Điểm l Khoản 1 Điều 4 NĐ 356/2025/NĐ-CP)"
+      ],
+      "childrenDataInvolved": false,
+      "dataResidency": "vietnam_only",
+      "crossBorderCountries": [],
+      "crossBorderServices": [],
+      "infoSystemSecurityLevel": "Cấp độ 1 (theo Nghị định số 331/2026/NĐ-CP về bảo vệ an ninh mạng đối với hệ thống thông tin theo cấp độ)",
+      "eInvoiceOrETransactionCompliance": true,
+      "eInvoiceOrETransactionNote": "Các phiếu vận đơn, phiếu nhập xuất kho và bảng kê đối soát COD điện tử bảo đảm tính toàn vẹn, khả năng tra cứu và lưu vết chống sửa đổi trái phép theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP."
+    }
+  },
+  "infrastructureItems": [
+    {
+      "code": "HT1",
+      "name": "Thuê Cloud Server VPS đặt tại Datacenter Việt Nam (12 tháng đầu)",
+      "description": "Cấu hình 04 vCPU, 08 GB RAM, 160 GB NVMe SSD đặt tại Trung tâm dữ liệu trong lãnh thổ Việt Nam kèm sao lưu tự động hằng ngày (dịch vụ viễn thông/DC theo Luật Viễn thông 24/2023/QH15 & Phụ lục I NĐ 174/2025/NĐ-CP).",
+      "unit": "Gói 12 tháng",
+      "qty": 1,
+      "vatRatePercent": 10,
+      "taxLabel": "10%",
+      "amountVnd": 9000000
+    },
+    {
+      "code": "HT2",
+      "name": "Cài đặt, cấu hình máy chủ, Docker/Nginx & bảo mật SSL/Firewall",
+      "description": "Thiết lập hệ điều hành Ubuntu 24.04 LTS, Docker, Nginx, PostgreSQL, Redis, chứng chỉ HTTPS/SSL, tường lửa, giám sát và sao lưu tự động (dịch vụ CNTT giảm thuế 8% đến 31/12/2026 theo NQ 204/2025 & NĐ 174/2025/NĐ-CP).",
+      "unit": "Gói triển khai",
+      "qty": 1,
+      "vatRatePercent": 8,
+      "taxLabel": "8%",
+      "amountVnd": 3000000
+    },
+    {
+      "code": "HT3",
+      "name": "Lệ phí đăng ký & phí duy trì nhà nước tên miền quốc gia .vn (12 tháng)",
+      "description": "Khoản thu hộ lệ phí đăng ký và phí duy trì sử dụng tên miền quốc gia .vn theo biểu phí nhà nước (thuộc diện không chịu thuế GTGT — KCT).",
+      "unit": "Năm",
+      "qty": 1,
+      "vatRatePercent": 0,
+      "taxLabel": "KCT",
+      "amountVnd": 450000
+    },
+    {
+      "code": "HT4",
+      "name": "Phí dịch vụ quản trị tên miền & cấu hình bản ghi DNS/SPF/DKIM",
+      "description": "Phí dịch vụ kỹ thuật quản trị tên miền và cấu hình định tuyến DNS, bản ghi xác thực Email gửi thông báo đối soát (thuế suất giảm 8% theo NQ 204/2025 & NĐ 174/2025/NĐ-CP).",
+      "unit": "Gói",
+      "qty": 1,
+      "vatRatePercent": 8,
+      "taxLabel": "8%",
+      "amountVnd": 200000
+    }
+  ],
+  "pricingAndVat": {
+    "softwareVatExempt": true,
+    "softwareVatRatePercent": 0,
+    "defaultInfraVatRatePercent": 8,
+    "discountVnd": 0,
+    "discountNote": "",
+    "vatPolicyNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, tổng giá trị phát triển Phần mềm (205.600.000 VNĐ) thuộc đối tượng KHÔNG CHỊU THUẾ GTGT (trên hóa đơn ghi KCT). Phần hạ tầng & tên miền tách riêng (12.650.000 VNĐ) được bóc tách chính xác theo từng nhóm thuế suất năm 2026: (i) dịch vụ thuê Cloud Server VPS tại Datacenter (9.000.000 VNĐ) thuộc nhóm dịch vụ viễn thông/DC theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10% (900.000 VNĐ); (ii) dịch vụ cài đặt/cấu hình CNTT và phí dịch vụ quản trị tên miền (3.200.000 VNĐ) áp dụng thuế suất giảm 8% đến hết ngày 31/12/2026 theo Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP (256.000 VNĐ); (iii) lệ phí nhà nước tên miền quốc gia .vn (450.000 VNĐ) thuộc diện KCT (0 VNĐ). Tổng thuế GTGT dự kiến: 1.156.000 VNĐ. Hóa đơn điện tử xuất bóc tách từng dòng phù hợp Nghị định 123/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC."
+  },
+  "scheduleAndPayment": {
+    "totalDurationText": "12 (mười hai) tuần",
+    "startTriggerCondition": "Tính từ ngày hai Bên ký Hợp đồng, Khách hàng hoàn tất thanh toán tạm ứng Đợt 1 và cung cấp đầy đủ biểu mẫu vận đơn, bảng giá cước cùng tài liệu API phần mềm kế toán.",
+    "deliveryLocation": "Trụ sở Công ty Cổ phần Vận tải và Kho vận An Phát (Thành phố Hồ Chí Minh) và triển khai trực tuyến trên môi trường Production.",
+    "milestones": [
+      {
+        "phase": "Chặng 1",
+        "period": "Tuần 1 – 2",
+        "workSummary": "Khảo sát chi tiết nghiệp vụ kho vận, thiết kế UI/UX, kiến trúc hệ thống và lược đồ CSDL (ERD).",
+        "deliverables": "Tài liệu đặc tả SRS chi tiết, nguyên mẫu UI/UX và lược đồ ERD được Khách hàng phê duyệt.",
+        "weightPercent": 15,
+        "note": "Chốt phạm vi kỹ thuật"
+      },
+      {
+        "phase": "Chặng 2",
+        "period": "Tuần 3 – 5",
+        "workSummary": "Phát triển Module 1 (Khách hàng, Bảng giá cước, Kho/Đội xe, Phân quyền RBAC & Audit Log) và kiểm thử đơn vị.",
+        "deliverables": "Bản dựng Demo Module 1 trên môi trường Staging và báo cáo kiểm thử nội bộ.",
+        "weightPercent": 25,
+        "note": "Demo & Xác nhận Chặng 2"
+      },
+      {
+        "phase": "Chặng 3",
+        "period": "Tuần 6 – 8",
+        "workSummary": "Phát triển Module 2 (Vận đơn QR, Nhập xuất chuyển kho theo kiện, Đối soát COD & Nhắc nợ Email) và kiểm thử tích hợp.",
+        "deliverables": "Bản dựng Demo Module 2 trên Staging và báo cáo kiểm thử tích hợp.",
+        "weightPercent": 30,
+        "note": "Demo & Xác nhận Chặng 3"
+      },
+      {
+        "phase": "Chặng 4",
+        "period": "Tuần 9 – 10",
+        "workSummary": "Phát triển Module 3 (Dashboard SLA, 06 báo cáo Excel/PDF, API kế toán), kiểm thử toàn hệ thống và chạy thử UAT.",
+        "deliverables": "Hệ thống hoàn chỉnh trên Staging, tài liệu OpenAPI và Báo cáo kiểm thử UAT.",
+        "weightPercent": 20,
+        "note": "Nghiệm thu chạy thử UAT"
+      },
+      {
+        "phase": "Chặng 5",
+        "period": "Tuần 11 – 12",
+        "workSummary": "Triển khai Production, cấu hình bảo mật/SSL/backup, đào tạo sử dụng, bàn giao mã nguồn và nghiệm thu chính thức.",
+        "deliverables": "Hệ thống Go-live, toàn bộ mã nguồn + tài liệu build/deploy, video đào tạo và Biên bản nghiệm thu chính thức.",
+        "weightPercent": 10,
+        "note": "Go-live & Bắt đầu bảo hành"
+      }
+    ],
+    "installments": [
+      {
+        "stage": "Đợt 1",
+        "conditionAndDocs": "Tạm ứng khởi động dự án và đăng ký hạ tầng (Đề nghị tạm ứng của Đơn vị phát triển).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Hợp đồng"
+      },
+      {
+        "stage": "Đợt 2",
+        "conditionAndDocs": "Hoàn thành và Demo Module 1 & Module 2 trên môi trường Staging (Biên bản xác nhận Chặng 2–3 và Đề nghị thanh toán).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Biên bản xác nhận hoàn thành Chặng 2–3"
+      },
+      {
+        "stage": "Đợt 3",
+        "conditionAndDocs": "Hoàn thành Module 3, tích hợp toàn hệ thống và ký Biên bản nghiệm thu chạy thử UAT (kèm Đề nghị thanh toán).",
+        "percent": 30,
+        "dueWorkDays": 5,
+        "dueTrigger": "kể từ ngày hai Bên ký Biên bản nghiệm thu UAT"
+      },
+      {
+        "stage": "Đợt 4",
+        "conditionAndDocs": "Triển khai Production (Go-live), hoàn tất đào tạo, bàn giao đủ mã nguồn/tài liệu/tài khoản quản trị, xuất hóa đơn điện tử bóc tách hợp lệ và ký Biên bản nghiệm thu chính thức.",
+        "percent": 10,
+        "dueWorkDays": 7,
+        "dueTrigger": "kể từ ngày ký Biên bản nghiệm thu chính thức và nhận đủ hóa đơn điện tử hợp lệ"
+      }
+    ],
+    "warrantyMonths": 6,
+    "warrantySummary": "Bảo hành miễn phí 06 tháng đối với mọi lỗi kỹ thuật mã nguồn kể từ ngày nghiệm thu chính thức (Go-live); hỗ trợ tiếp nhận giờ hành chính (08h00 – 17h00, Thứ Hai đến Thứ Sáu), phản hồi ban đầu ≤ 04 giờ làm việc."
+  },
+  "contractHandoff": {
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "disputeForum": "viac",
+    "courtLocation": "",
+    "viacPlaceAndLanguage": "Địa điểm giải quyết tranh chấp tại Thành phố Hà Nội; ngôn ngữ trọng tài là tiếng Việt; Hội đồng Trọng tài gồm 03 (ba) Trọng tài viên"
+  }
+}

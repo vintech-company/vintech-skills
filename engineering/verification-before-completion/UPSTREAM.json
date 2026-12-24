@@ -1,0 +1,10 @@
+{
+  "name": "verification-before-completion",
+  "repo": "https://github.com/obra/superpowers.git",
+  "branch": "main",
+  "sourcePath": "skills/verification-before-completion",
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "commitDate": "2026-12-11T16:00:15-08:00",
+  "commitMessage": "Release v7.1.0: fewer brainstorming questions, quicker small fixes, safer worktree cleanup (#2792)",
+  "syncedAt": "2026-12-24T00:11:30Z"
+}

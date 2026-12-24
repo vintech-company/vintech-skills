@@ -1,0 +1,12 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:e648ad5025b1e7d11703cccb25755cbcb054984ff51f8c87db86326dde5ac411
+  rule_id: MP3
+  file: README.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    MP3 matches React documentation prose ''Define clear context interfaces'' in README.md:28;
+    confirmed benign.'

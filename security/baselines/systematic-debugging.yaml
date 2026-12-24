@@ -1,0 +1,51 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:e8a1671d081fbc61599f560bb85b1e9b17e88208c89cf312a760fbc1772322d9
+  rule_id: E4
+  file: defense-in-depth.md
+  reason: 'Audited official MIT skill (obra/superpowers@522986d): PE3 matches macOS
+    CI codesign diagnostic example in SKILL.md:98-99; E4 matches stack trace logging
+    prose ''Capture context'' in defense-in-depth.md:77; EA4 matches anti-pattern
+    warning against ''Loop forever'' in condition-based-waiting.md:89; AE1 reflects
+    partial doc parse; find-polluter.sh and condition-based-waiting-example.ts manually
+    inspected and confirmed benign.'
+- hash: sha256:0b71861a0578ae8d5beaebe548893267a29d67bcbe3e772b91c48a2f4f166a9a
+  rule_id: EA4
+  file: condition-based-waiting.md
+  reason: 'Audited official MIT skill (obra/superpowers@522986d): PE3 matches macOS
+    CI codesign diagnostic example in SKILL.md:98-99; E4 matches stack trace logging
+    prose ''Capture context'' in defense-in-depth.md:77; EA4 matches anti-pattern
+    warning against ''Loop forever'' in condition-based-waiting.md:89; AE1 reflects
+    partial doc parse; find-polluter.sh and condition-based-waiting-example.ts manually
+    inspected and confirmed benign.'
+- hash: sha256:6d25225a12cc75ca6cd87f4aa4c80ca1494da760d916ff1f39b1bd0efb425c71
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'Audited official MIT skill (obra/superpowers@522986d): PE3 matches macOS
+    CI codesign diagnostic example in SKILL.md:98-99; E4 matches stack trace logging
+    prose ''Capture context'' in defense-in-depth.md:77; EA4 matches anti-pattern
+    warning against ''Loop forever'' in condition-based-waiting.md:89; AE1 reflects
+    partial doc parse; find-polluter.sh and condition-based-waiting-example.ts manually
+    inspected and confirmed benign.'
+- hash: sha256:bb53c493c05dcbe15bbf1ae7c439ca050fd37383afd2e03916417323e7449710
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'Audited official MIT skill (obra/superpowers@522986d): PE3 matches macOS
+    CI codesign diagnostic example in SKILL.md:98-99; E4 matches stack trace logging
+    prose ''Capture context'' in defense-in-depth.md:77; EA4 matches anti-pattern
+    warning against ''Loop forever'' in condition-based-waiting.md:89; AE1 reflects
+    partial doc parse; find-polluter.sh and condition-based-waiting-example.ts manually
+    inspected and confirmed benign.'
+- hash: sha256:f600946fdb593493118fed96e934acf83529bdbd87cce50f72b48f72f86cf6ea
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official MIT skill (obra/superpowers@522986d): PE3 matches macOS
+    CI codesign diagnostic example in SKILL.md:98-99; E4 matches stack trace logging
+    prose ''Capture context'' in defense-in-depth.md:77; EA4 matches anti-pattern
+    warning against ''Loop forever'' in condition-based-waiting.md:89; AE1 reflects
+    partial doc parse; find-polluter.sh and condition-based-waiting-example.ts manually
+    inspected and confirmed benign.'

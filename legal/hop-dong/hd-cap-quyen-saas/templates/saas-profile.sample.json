@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "24/2026/HĐSAAS-BM-SM",
+    "contractTitle": "HỢP ĐỒNG CUNG CẤP DỊCH VỤ PHẦN MỀM (SAAS)",
+    "serviceName": "Nền tảng Quản trị Bán lẻ và Chăm sóc Khách hàng Đám mây Sao Mai RetailCloud",
+    "planName": "Gói Doanh nghiệp Đa chi nhánh (Enterprise Multi-Branch)",
+    "signingDate": "2026-10-10",
+    "signingCity": "Thành phố Hà Nội",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2,
+    "basedOnOrderFormRef": "Đơn đặt hàng dịch vụ (Order Form) số OF-2026/104 ngày 02/10/2026 đã được hai Bên xác nhận",
+    "onlineTermsUrl": "https://saomai-cloud.example.vn/terms-of-service"
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY CỔ PHẦN BÁN LẺ BÌNH MINH",
+    "taxOrBudgetCode": "0109977661",
+    "businessLicenseOrIdNo": "0109977661",
+    "idIssueDate": "2020-06-15",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hà Nội",
+    "address": "Tầng 8, Tòa nhà Hòa Bình, Số 120 Phố Trần Duy Hưng, Phường Yên Hòa, Thành phố Hà Nội",
+    "representativeName": "Vũ Thanh Tùng",
+    "representativeTitle": "Tổng Giám đốc",
+    "authorizationRef": "",
+    "phone": "024-3777-6601",
+    "email": "hopdong@binhminh.example.vn",
+    "bankAccountNo": "102777666001",
+    "bankName": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank) — Chi nhánh Thăng Long",
+    "contactPersonName": "Đỗ Lan Anh",
+    "contactPersonPhone": "0913-000-333",
+    "contactPersonEmail": "it.admin@binhminh.example.vn"
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY TNHH NỀN TẢNG ĐÁM MÂY SAO MAI",
+    "taxOrBudgetCode": "0109977662",
+    "businessLicenseOrIdNo": "0109977662",
+    "idIssueDate": "2022-03-18",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hồ Chí Minh",
+    "address": "Tầng 12, Tòa nhà Ánh Sáng, Số 45 Đường Nguyễn Cơ Thạch, Phường An Khánh, Thành phố Hồ Chí Minh",
+    "representativeName": "Trần Quang Huy",
+    "representativeTitle": "Giám đốc",
+    "authorizationRef": "",
+    "phone": "028-3888-9902",
+    "email": "phapche@saomai-cloud.example.vn",
+    "bankAccountNo": "19066677788801",
+    "bankName": "Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank) — Chi nhánh Thủ Thiêm",
+    "contactPersonName": "Nguyễn Minh Khoa",
+    "contactPersonPhone": "0989-000-444",
+    "contactPersonEmail": "csm@saomai-cloud.example.vn"
+  },
+  "saasScope": {
+    "serviceDescription": "Cung cấp quyền truy cập và sử dụng nền tảng phần mềm quản trị chuỗi cửa hàng bán lẻ, tồn kho đa chi nhánh, quản lý thành viên CRM, đồng bộ hóa đơn bán hàng và phân tích doanh thu theo thời gian thực trên hạ tầng đám mây đa khách hàng (SaaS).",
+    "accessChannels": [
+      "Ứng dụng Web Quản trị (HTTPS Portal)",
+      "Ứng dụng Di động Quản lý & POS (iOS / Android)",
+      "RESTful OpenAPI & Webhook đồng bộ ERP/HĐĐT"
+    ],
+    "deploymentArchitecture": "multi_tenant_cloud",
+    "territory": "Lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam (và người dùng được ủy quyền của Bên A truy cập hợp pháp qua mạng Internet)",
+    "tenantDomainOrId": "binhminh.saomai-cloud.example.vn (Tenant ID: TEN-BM-2026)",
+    "includedModules": [
+      {
+        "code": "S1",
+        "name": "Quản lý Bán hàng POS & Chuỗi Chi nhánh",
+        "description": "Quản lý danh mục SKU, bảng giá khuyến mãi, đơn hàng bán lẻ đa chi nhánh, ca thu ngân và đối soát thanh toán."
+      },
+      {
+        "code": "S2",
+        "name": "Quản trị Tồn kho, Nhập – Xuất – Điều chuyển",
+        "description": "Theo dõi tồn kho thời gian thực theo lô/hạn dùng, điều chuyển nội bộ giữa các cửa hàng và cảnh báo tồn tối thiểu."
+      },
+      {
+        "code": "S3",
+        "name": "Quản trị Khách hàng (CRM) & Tích điểm Thành viên",
+        "description": "Lưu hồ sơ hội viên, lịch sử mua hàng, phân hạng thẻ, chiến dịch voucher và báo cáo hành vi mua sắm."
+      },
+      {
+        "code": "S4",
+        "name": "Báo cáo Điều hành, Phân tích AI Dự báo Tồn kho & OpenAPI",
+        "description": "Dashboard doanh thu – lợi nhuận gộp, trợ lý AI gợi ý đặt hàng bù tồn kho trên riêng dữ liệu Tenant Bên A và cổng API mở kết nối kế toán/HĐĐT."
+      }
+    ],
+    "quotas": {
+      "maxAuthorizedUsers": 75,
+      "maxTenantsOrBranches": 5,
+      "storageLimitGb": 200,
+      "apiCallsPerMonth": 500000,
+      "additionalQuotaNotes": "Bao gồm 50 người dùng trong gói chuẩn Enterprise và 25 người dùng mở rộng; phí mua thêm dung lượng lưu trữ ngoài hạn mức áp dụng theo bảng giá niêm yết (150.000 VNĐ / 50 GB / tháng, KCT GTGT)."
+    },
+    "exclusions": [
+      "Thiết bị phần cứng POS, máy in hóa đơn, máy quét mã vạch, máy tính cá nhân và đường truyền Internet tại các cửa hàng của Bên A.",
+      "Yêu cầu lập trình tùy biến riêng mã nguồn nền tảng ngoài cấu hình chuẩn của gói Enterprise.",
+      "Chi phí gửi SMS Brandname và Email Marketing vượt hạn mức gói Add-on đã đăng ký tại Phụ lục A.",
+      "Phí bản quyền phần mềm kế toán hoặc dịch vụ phát hành hóa đơn điện tử của bên thứ ba mà Bên A ký trực tiếp."
+    ],
+    "onboarding": {
+      "provisioningWorkDays": 3,
+      "configurationScope": "Khởi tạo không gian dữ liệu riêng (Tenant), cấu hình tên miền phụ, thiết lập sơ đồ 05 chi nhánh, phân quyền RBAC theo 06 vai trò, cấu hình kết nối API cổng hóa đơn điện tử và nhập danh mục 5.000 SKU ban đầu.",
+      "trainingSessions": 2,
+      "trainingFormat": "02 buổi đào tạo trực tiếp tại trụ sở Bên A (Hà Nội) kết hợp cấp quyền truy cập thư viện video hướng dẫn trực tuyến",
+      "dataMigrationIncluded": true,
+      "dataMigrationNote": "Hỗ trợ kiểm tra định dạng và nhập dữ liệu danh mục sản phẩm, tồn kho đầu kỳ và danh sách hội viên từ tệp Excel chuẩn do Bên A cung cấp trong vòng 05 ngày làm việc."
+    },
+    "thirdPartyIntegrations": [
+      "Cổng hóa đơn điện tử đối tác (do Bên A ký hợp đồng trực tiếp) thông qua đầu nối API chuẩn của Sao Mai RetailCloud.",
+      "Nhà mạng viễn thông trong nước cung cấp đầu số SMS Brandname và dịch vụ chuyển tiếp Email SMTP."
+    ],
+    "apiDeprecationNoticeDays": 90,
+    "subVendorPolicy": "notify_prior_written"
+  },
+  "subscriptionTerm": {
+    "initialTermMonths": 12,
+    "serviceStartDate": "2026-10-15",
+    "billingCycle": "annual",
+    "renewalMode": "manual_renew",
+    "nonRenewalNoticeDays": 30,
+    "downgradeNoticeDays": 30,
+    "upgradeProrationRule": "Bên A có quyền nâng cấp gói cước hoặc mua bổ sung người dùng/chi nhánh/dung lượng bất kỳ lúc nào trong kỳ thuê bao; phí bổ sung được tính theo tỷ lệ số ngày thực tế còn lại của kỳ hiện hành (pro-rata) và kích hoạt trong vòng 01 ngày làm việc."
+  },
+  "pricingAndBilling": {
+    "currency": "VND",
+    "saasVatExempt": true,
+    "saasVatRatePercent": 0,
+    "subscriptionItems": [
+      {
+        "code": "SAAS-01",
+        "name": "Gói Sao Mai RetailCloud Enterprise (50 Users, 05 Chi nhánh, 200 GB)",
+        "description": "Quyền sử dụng trọn bộ 04 phân hệ S1–S4, 500.000 API calls/tháng, SLA Uptime 99,9% và hỗ trợ kỹ thuật P1 24/7.",
+        "unit": "Gói / tháng",
+        "qty": 1,
+        "unitPricePerMonthVnd": 6500000,
+        "monthsInInitialTerm": 12
+      },
+      {
+        "code": "SAAS-02",
+        "name": "Gói mở rộng Người dùng được ủy quyền (25 Users bổ sung)",
+        "description": "Mở rộng tổng hạn mức lên 75 Người dùng được ủy quyền truy cập đồng thời trên cùng Tenant Bên A.",
+        "unit": "User / tháng",
+        "qty": 25,
+        "unitPricePerMonthVnd": 100000,
+        "monthsInInitialTerm": 12
+      }
+    ],
+    "onboardingItems": [
+      {
+        "code": "ONB-01",
+        "name": "Khởi tạo Tenant, cấu hình RBAC & nhập dữ liệu danh mục ban đầu",
+        "description": "Dịch vụ cài đặt, cấu hình phần mềm gắn liền gói SaaS (đối tượng KCT GTGT theo K21 Điều 5 Luật 48/2024/QH15).",
+        "unit": "Gói 01 lần",
+        "qty": 1,
+        "unitPriceVnd": 8000000,
+        "isSoftwareService": true,
+        "vatRatePercent": 0
+      },
+      {
+        "code": "ONB-02",
+        "name": "Đào tạo triển khai trực tiếp tại trụ sở Bên A",
+        "description": "02 buổi đào tạo chuyên sâu cho quản trị viên, cửa hàng trưởng và thu ngân (thuế suất GTGT 8% đến 31/12/2026 theo NĐ 174/2025/NĐ-CP).",
+        "unit": "Buổi",
+        "qty": 2,
+        "unitPriceVnd": 2500000,
+        "isSoftwareService": false,
+        "vatRatePercent": 8
+      }
+    ],
+    "addonItems": [
+      {
+        "code": "ADD-01",
+        "name": "Gói dịch vụ tin nhắn SMS Brandname chăm sóc khách hàng",
+        "description": "Hạn mức 1.250 tin nhắn SMS Brandname/tháng qua nhà mạng viễn thông VN (dịch vụ viễn thông chịu thuế GTGT 10% theo Luật Viễn thông 24/2023/QH15 & Phụ lục I NĐ 174/2025/NĐ-CP).",
+        "unit": "Gói / tháng",
+        "qty": 1,
+        "unitPriceVnd": 1000000,
+        "billingFrequency": "monthly",
+        "vatRatePercent": 10
+      },
+      {
+        "code": "ADD-02",
+        "name": "Gói dịch vụ gửi Email Marketing tự động (50.000 email/tháng)",
+        "description": "Hạ tầng gửi email chiến dịch chăm sóc hội viên tách riêng ngoài phần mềm (thuế suất GTGT 8% đến 31/12/2026 theo NQ 204/2025/QH15 & NĐ 174/2025/NĐ-CP).",
+        "unit": "Gói / tháng",
+        "qty": 1,
+        "unitPriceVnd": 500000,
+        "billingFrequency": "monthly",
+        "vatRatePercent": 8
+      }
+    ],
+    "defaultAddonVatRatePercent": 8,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, phí thuê bao dịch vụ phần mềm SaaS (108.000.000 VNĐ/năm) và gói cấu hình cài đặt phần mềm ban đầu (8.000.000 VNĐ) thuộc đối tượng KHÔNG CHỊU THUẾ GTGT (hóa đơn ghi KCT). Các dịch vụ bổ trợ ngoài phần mềm được bóc tách riêng từng dòng thuế suất: (i) Gói SMS Brandname (12.000.000 VNĐ/năm) thuộc nhóm dịch vụ viễn thông theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10% (1.200.000 VNĐ); (ii) Gói đào tạo tại chỗ (5.000.000 VNĐ) và Gói Email Marketing (6.000.000 VNĐ/năm) áp dụng thuế suất giảm 8% (880.000 VNĐ) đến hết ngày 31/12/2026 theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP (tổng thuế GTGT kỳ đầu: 2.080.000 VNĐ). Hóa đơn điện tử xuất bóc tách dòng theo Nghị định số 123/2020/NĐ-CP (sửa đổi bởi Nghị định số 70/2025/NĐ-CP) và Thông tư số 32/2025/TT-BTC.",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "paymentDueWorkDays": 7,
+    "priceChangeNoticeDays": 60,
+    "maxRenewalPriceIncreasePercent": 5,
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "Trường hợp Bên A chậm thanh toán quá 07 (bảy) ngày làm việc so với hạn thanh toán mà không có tranh chấp hóa đơn thiện chí, Bên B có quyền yêu cầu trả lãi chậm trả theo mức lãi suất nợ quá hạn trung bình của ít nhất 03 (ba) ngân hàng thương mại tại địa phương theo Điều 306 Luật Thương mại số 36/2005/QH11 và Điều 11 Nghị quyết số 01/2019/NQ-HĐTP (không tính lãi trên tiền phạt vi phạm hay tiền bồi thường thiệt hại theo Án lệ số 09/2016/AL).",
+    "suspensionAfterLateDays": 15,
+    "dataRetentionBeforeDeletionDays": 30
+  },
+  "ipAndAiPolicy": {
+    "saasIpOwnershipStatement": "Bên B giữ toàn bộ 100% quyền sở hữu trí tuệ đối với nền tảng Sao Mai RetailCloud, mã nguồn, thuật toán, mô hình nền tảng, giao diện, bản cập nhật và dữ liệu đo lường hiệu năng đã ẩn danh hoàn toàn không thể định danh Bên A hay bất kỳ cá nhân nào. Hợp đồng này chỉ cấp quyền sử dụng dịch vụ có thời hạn và KHÔNG chuyển giao quyền sở hữu mã nguồn cho Bên A.",
+    "customerDataOwnershipStatement": "Căn cứ Luật Dữ liệu số 60/2024/QH15 và Nghị định số 165/2025/NĐ-CP, Bên A giữ toàn bộ 100% quyền sở hữu hợp pháp đối với toàn bộ Dữ liệu Khách hàng, danh mục hàng hóa, lịch sử giao dịch và dữ liệu hội viên tạo lập trên Tenant Bên A.",
+    "reverseEngineeringProhibition": "Bên A cam kết không thực hiện và không cho phép bên thứ ba thực hiện hành vi dịch ngược (reverse engineering), tháo gỡ, dịch mã, sao chép mã nguồn hoặc tạo lập sản phẩm cạnh tranh phái sinh từ nền tảng SaaS phù hợp Điều 22 và Điều 28 Luật Sở hữu trí tuệ (được sửa đổi, bổ sung đến Luật số 131/2025/QH15).",
+    "aiFeaturesEnabled": true,
+    "allowCustomerDataForAiTraining": false,
+    "aiPolicyNote": "Phân hệ S4 cung cấp tính năng AI dự báo nhu cầu tồn kho và gợi ý nhập hàng vận hành cô lập trên riêng dữ liệu Tenant của Bên A; kết quả đầu ra AI thuộc quyền sử dụng của Bên A và chỉ mang tính tham khảo hỗ trợ quyết định (Bên A chịu trách nhiệm kiểm duyệt nhân sự trước khi đặt hàng). Bên B tuyệt đối KHÔNG sử dụng dữ liệu đầu vào, đầu ra hay nhật ký giao dịch của Bên A để huấn luyện, tinh chỉnh mô hình AI dùng chung nếu chưa có văn bản đồng ý tách riêng của Bên A (phù hợp Luật SHTT sửa đổi 131/2025/QH15, Luật Công nghiệp công nghệ số 71/2025/QH15 và Luật BVDLCN 91/2025/QH15)."
+  },
+  "slaAndSupport": {
+    "uptimeCommitmentPercent": 99.9,
+    "scheduledMaintenanceWindow": "Từ 01h00 đến 04h00 sáng Chủ Nhật tuần thứ hai hằng tháng (giờ Việt Nam, GMT+7)",
+    "maintenanceNoticeHours": 72,
+    "supportChannels": "Cổng hỗ trợ Ticket Portal (support.saomai-cloud.example.vn), Email chính thức và Hotline kỹ thuật 24/7",
+    "supportHours": "Giờ hành chính (08h00 – 17h30, Thứ Hai đến Thứ Sáu; trực sự cố P1 24/7 kể cả ngày lễ)",
+    "serviceCreditTiers": [
+      {
+        "uptimeRange": "Từ 99,5% đến dưới 99,9%",
+        "creditPercentOfMonthlyFee": 10
+      },
+      {
+        "uptimeRange": "Từ 99,0% đến dưới 99,5%",
+        "creditPercentOfMonthlyFee": 25
+      },
+      {
+        "uptimeRange": "Dưới 99,0%",
+        "creditPercentOfMonthlyFee": 50
+      }
+    ],
+    "serviceCreditClaimDays": 15,
+    "maxMonthlyCreditPercent": 50,
+    "slaChronicBreachMonths": 3,
+    "incidentSlaLevels": [
+      {
+        "level": "P1 – Nghiêm trọng (Critical)",
+        "description": "Ngừng toàn bộ hệ thống bán hàng POS/Web hoặc lỗi bảo mật, sai lệch số liệu doanh thu/tồn kho diện rộng",
+        "responseTarget": "≤ 30 phút (24/7)",
+        "resolutionTarget": "≤ 04 giờ"
+      },
+      {
+        "level": "P2 – Cao (High)",
+        "description": "Gián đoạn phân hệ CRM, báo cáo điều hành hoặc đầu nối API HĐĐT nhưng POS vẫn vận hành",
+        "responseTarget": "≤ 02 giờ làm việc",
+        "resolutionTarget": "≤ 08 giờ làm việc"
+      },
+      {
+        "level": "P3 – Trung bình (Medium)",
+        "description": "Lỗi chức năng phụ trợ, xuất báo cáo chậm hoặc đã có phương án xử lý tạm thời",
+        "responseTarget": "≤ 04 giờ làm việc",
+        "resolutionTarget": "≤ 02 ngày làm việc"
+      },
+      {
+        "level": "P4 – Thấp (Low)",
+        "description": "Lỗi giao diện nhỏ, câu chữ hoặc yêu cầu tư vấn sử dụng thông thường",
+        "responseTarget": "≤ 08 giờ làm việc",
+        "resolutionTarget": "≤ 05 ngày làm việc"
+      }
+    ],
+    "backupFrequency": "Sao lưu gia tăng mỗi 06 giờ và sao lưu toàn phần hằng ngày sang vùng dự phòng độc lập trong lãnh thổ Việt Nam, lưu giữ 30 ngày",
+    "rpoHours": 6,
+    "rtoHours": 4
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "Họ và tên nhân viên cửa hàng và khách hàng thành viên (Khoản 1 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Số điện thoại, địa chỉ giao hàng và ngày sinh khách hàng thành viên (Khoản 2, Khoản 4, Khoản 7 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Địa chỉ email, mã tài khoản đăng nhập và lịch sử tích điểm (Khoản 10 Điều 3 NĐ 356/2025/NĐ-CP)"
+    ],
+    "sensitivePersonalDataCategories": [
+      "Lịch sử giao dịch thanh toán bán lẻ và nhật ký truy cập thiết bị/IP (Điểm h, Điểm l Khoản 1 Điều 4 NĐ 356/2025/NĐ-CP)"
+    ],
+    "childrenDataInvolved": false,
+    "dataResidency": "vietnam_only",
+    "hostingLocationSummary": "Cụm máy chủ chính tại Trung tâm dữ liệu Tier III — Thành phố Hồ Chí Minh và cụm sao lưu dự phòng (DR) tại Thành phố Hà Nội, 100% trong lãnh thổ Việt Nam",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "multiTenantIsolationMeasures": [
+      "Cách ly logic nghiêm ngặt theo mã Tenant (Row-Level Security & khóa mã hóa dữ liệu riêng cho từng Tenant) chống tuyệt đối truy cập chéo (Cross-tenant/IDOR).",
+      "Mã hóa đường truyền TLS 1.3, mã hóa dữ liệu lưu trữ AES-256, băm mật khẩu bằng Argon2id và kiểm thử xâm nhập (Pentest) định kỳ hằng năm.",
+      "Phân quyền RBAC chi tiết, bắt buộc xác thực 02 yếu tố (MFA) đối với tài khoản Quản trị Tenant, tường lửa WAF/chống DDoS và lưu Audit Log tối thiểu 12 tháng."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 2 (đã được thẩm định hồ sơ đề xuất cấp độ theo Nghị định số 331/2026/NĐ-CP)",
+    "eTransactionOrEInvoiceCompliance": true,
+    "eTransactionOrEInvoiceNote": "Chứng từ bán hàng điện tử, nhật ký xác nhận ca thu ngân và dữ liệu đồng bộ sang cổng hóa đơn điện tử bảo đảm tính toàn vẹn, khả năng tra cứu và chống sửa đổi trái phép theo Luật Giao dịch điện tử số 20/2023/QH15, Nghị định số 137/2024/NĐ-CP, Nghị định số 23/2025/NĐ-CP, Nghị định số 70/2025/NĐ-CP và Thông tư số 32/2025/TT-BTC.",
+    "dataExportWindowDays": 30,
+    "dataExportFormats": [
+      "CSV (UTF-8)",
+      "Excel (.xlsx)",
+      "JSON",
+      "PostgreSQL Dump / Tệp đính kèm gốc (.zip)"
+    ],
+    "dataDeletionAfterExportWorkDays": 10
+  },
+  "liabilityAndTermination": {
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapMonths": 12,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA)",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do lỗi nền tảng SaaS của Bên B",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu",
+      "Nghĩa vụ thanh toán phí dịch vụ đến hạn của Bên A"
+    ],
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 30
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "viac",
+    "courtLocation": "",
+    "viacPlaceAndLanguage": "Địa điểm giải quyết tranh chấp tại Thành phố Hà Nội; ngôn ngữ trọng tài là tiếng Việt; Hội đồng Trọng tài gồm 03 (ba) Trọng tài viên"
+  }
+}

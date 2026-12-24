@@ -1,0 +1,10 @@
+{
+  "name": "vercel-react-best-practices",
+  "repo": "https://github.com/vercel-labs/agent-skills.git",
+  "branch": "main",
+  "sourcePath": "skills/react-best-practices",
+  "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "commitDate": "2026-12-11T13:33:57+01:00",
+  "commitMessage": "fix: Use REFERENCE.md files instead of AGENTS.md to not leak tokens (#388)",
+  "syncedAt": "2026-12-24T00:11:30Z"
+}

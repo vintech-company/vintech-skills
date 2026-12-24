@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "[CẦN ĐIỀN - SỐ HỢP ĐỒNG, VD: 01/2026/HĐSAAS-AB]",
+    "contractTitle": "HỢP ĐỒNG CUNG CẤP DỊCH VỤ PHẦN MỀM (SAAS)",
+    "serviceName": "[CẦN ĐIỀN - TÊN NỀN TẢNG / DỊCH VỤ PHẦN MỀM SAAS]",
+    "planName": "[CẦN ĐIỀN - TÊN GÓI CƯỚC THUÊ BAO, VD: Gói Doanh nghiệp (Enterprise)]",
+    "signingDate": "",
+    "signingCity": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ KÝ HỢP ĐỒNG]",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2,
+    "basedOnOrderFormRef": "[CẦN ĐIỀN - CĂN CỨ ĐƠN ĐẶT HÀNG (ORDER FORM) / BẢNG BÁO GIÁ SỐ ... NGÀY ...]",
+    "onlineTermsUrl": ""
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN A (KHÁCH HÀNG) THEO GCNĐKDN / QĐ THÀNH LẬP / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP / MÃ ĐVQHNS BÊN A]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN A (ĐỊA CHỈ 2 CẤP: PHƯỜNG/XÃ, TỈNH/THÀNH PHỐ)]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN A]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN A]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN A]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN A]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG / KHO BẠC BÊN A]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN A]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ BÊN B (NHÀ CUNG CẤP SAAS) THEO GCNĐKDN / CCCD]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ / MÃ SỐ DOANH NGHIỆP BÊN B]",
+    "businessLicenseOrIdNo": "",
+    "idIssueDate": "",
+    "idIssuePlace": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ CHÍNH / THƯỜNG TRÚ BÊN B (ĐỊA CHỈ 2 CẤP: PHƯỜNG/XÃ, TỈNH/THÀNH PHỐ)]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÊN B]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN BÊN B]",
+    "authorizationRef": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI BÊN B]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC BÊN B]",
+    "bankAccountNo": "[CẦN ĐIỀN - SỐ TÀI KHOẢN NGÂN HÀNG BÊN B]",
+    "bankName": "[CẦN ĐIỀN - TÊN NGÂN HÀNG & CHI NHÁNH BÊN B]",
+    "contactPersonName": "",
+    "contactPersonPhone": "",
+    "contactPersonEmail": ""
+  },
+  "saasScope": {
+    "serviceDescription": "[CẦN ĐIỀN - MÔ TẢ NGẮN GỌN CHỨC NĂNG VÀ MỤC TIÊU SỬ DỤNG DỊCH VỤ PHẦN MỀM SAAS]",
+    "accessChannels": [],
+    "deploymentArchitecture": "multi_tenant_cloud",
+    "territory": "Lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam (và người dùng được ủy quyền của Bên A truy cập hợp pháp qua mạng Internet)",
+    "tenantDomainOrId": "[CẦN ĐIỀN - TÊN MIỀN PHỤ TENANT / MÃ KHÔNG GIAN DỮ LIỆU, VD: khachhang.nentaang.vn]",
+    "includedModules": [],
+    "quotas": {
+      "maxAuthorizedUsers": 0,
+      "maxTenantsOrBranches": 1,
+      "storageLimitGb": 0,
+      "apiCallsPerMonth": 0,
+      "additionalQuotaNotes": ""
+    },
+    "exclusions": [
+      "[CẦN ĐIỀN - DANH MỤC HẠNG MỤC LOẠI TRỪ, VD: Tùy biến mã nguồn riêng, thiết bị đầu cuối, đường truyền Internet của Bên A, phí SMS/Email vượt hạn mức gói...]"
+    ],
+    "onboarding": {
+      "provisioningWorkDays": 3,
+      "configurationScope": "[CẦN ĐIỀN - PHẠM VI KHỞI TẠO TENANT, CẤU HÌNH PHÂN QUYỀN, IMPORT DANH MỤC CƠ BẢN...]",
+      "trainingSessions": 2,
+      "trainingFormat": "Đào tạo trực tuyến kèm bộ tài liệu và video hướng dẫn sử dụng chi tiết theo từng vai trò",
+      "dataMigrationIncluded": false,
+      "dataMigrationNote": ""
+    },
+    "thirdPartyIntegrations": [],
+    "apiDeprecationNoticeDays": 60,
+    "subVendorPolicy": "notify_prior_written"
+  },
+  "subscriptionTerm": {
+    "initialTermMonths": 12,
+    "serviceStartDate": "",
+    "billingCycle": "annual",
+    "renewalMode": "manual_renew",
+    "nonRenewalNoticeDays": 30,
+    "downgradeNoticeDays": 30,
+    "upgradeProrationRule": "Bên A có quyền yêu cầu nâng cấp gói cước, mua thêm người dùng được ủy quyền, chi nhánh/Tenant hoặc dung lượng lưu trữ bất kỳ lúc nào trong kỳ thuê bao; phí bổ sung được tính theo tỷ lệ số ngày thực tế còn lại của chu kỳ hiện hành (pro-rata) và kích hoạt trong vòng 01–02 ngày làm việc sau khi hai Bên xác nhận."
+  },
+  "pricingAndBilling": {
+    "currency": "VND",
+    "saasVatExempt": true,
+    "saasVatRatePercent": 0,
+    "subscriptionItems": [],
+    "onboardingItems": [],
+    "addonItems": [],
+    "defaultAddonVatRatePercent": 8,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, phí cung cấp dịch vụ phần mềm SaaS và các gói tính năng phần mềm thuộc đối tượng KHÔNG CHỊU THUẾ GTGT (trên hóa đơn điện tử ghi KCT). Đối với các dịch vụ bổ trợ ngoài phần mềm (nếu có): (i) dịch vụ SMS Brandname, viễn thông và thuê hạ tầng máy chủ/trung tâm dữ liệu riêng (Cloud/VPS/DC) thuộc nhóm dịch vụ viễn thông theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10%; (ii) dịch vụ cài đặt, cấu hình CNTT, Email marketing và đào tạo tại chỗ tách riêng áp dụng thuế suất giảm 8% đến hết ngày 31/12/2026 theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP (trở lại 10% từ ngày 01/01/2027 nếu không có nghị quyết gia hạn). Bên B có trách nhiệm bóc tách rõ từng dòng dịch vụ theo đúng thuế suất trên hóa đơn điện tử phù hợp Nghị định số 123/2020/NĐ-CP (sửa đổi bởi Nghị định số 70/2025/NĐ-CP) và Thông tư số 32/2025/TT-BTC.",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "paymentDueWorkDays": 7,
+    "priceChangeNoticeDays": 60,
+    "maxRenewalPriceIncreasePercent": 7,
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "",
+    "suspensionAfterLateDays": 15,
+    "dataRetentionBeforeDeletionDays": 30
+  },
+  "ipAndAiPolicy": {
+    "saasIpOwnershipStatement": "Bên B (hoặc bên cấp phép của Bên B) giữ toàn bộ 100% quyền sở hữu trí tuệ đối với nền tảng SaaS, mã nguồn, kiến trúc, thuật toán, giao diện, tài liệu, các bản cập nhật, nâng cấp và dữ liệu đo lường vận hành đã được ẩn danh hoàn toàn không thể định danh Bên A hay bất kỳ cá nhân nào. Hợp đồng này chỉ cấp quyền sử dụng dịch vụ có thời hạn và KHÔNG chuyển giao quyền sở hữu mã nguồn cho Bên A.",
+    "customerDataOwnershipStatement": "Căn cứ Luật Dữ liệu số 60/2024/QH15 và Nghị định số 165/2025/NĐ-CP, Bên A giữ toàn bộ 100% quyền sở hữu hợp pháp đối với Dữ liệu Khách hàng do Bên A tải lên, khởi tạo hoặc lưu trữ trên Dịch vụ SaaS.",
+    "reverseEngineeringProhibition": "Bên A cam kết không thực hiện và không cho phép bên thứ ba thực hiện hành vi dịch ngược (reverse engineering), tháo gỡ, dịch mã, sao chép mã nguồn, thăm dò lỗ hổng trái phép hoặc xây dựng sản phẩm cạnh tranh phái sinh từ nền tảng SaaS phù hợp Điều 22 và Điều 28 Luật Sở hữu trí tuệ (được sửa đổi, bổ sung đến Luật số 131/2025/QH15).",
+    "aiFeaturesEnabled": false,
+    "allowCustomerDataForAiTraining": false,
+    "aiPolicyNote": ""
+  },
+  "slaAndSupport": {
+    "uptimeCommitmentPercent": 99.5,
+    "scheduledMaintenanceWindow": "Từ 00h00 đến 04h00 sáng Chủ Nhật hằng tuần (giờ Việt Nam, GMT+7)",
+    "maintenanceNoticeHours": 48,
+    "supportChannels": "Cổng hỗ trợ kỹ thuật (Ticket Portal), Email chính thức và Hotline hỗ trợ sự cố",
+    "supportHours": "Giờ hành chính (08h00 – 17h30, Thứ Hai đến Thứ Sáu; tiếp nhận sự cố khẩn cấp P1 24/7)",
+    "serviceCreditTiers": [
+      {
+        "uptimeRange": "Từ 99,0% đến dưới 99,5%",
+        "creditPercentOfMonthlyFee": 10
+      },
+      {
+        "uptimeRange": "Từ 98,0% đến dưới 99,0%",
+        "creditPercentOfMonthlyFee": 25
+      },
+      {
+        "uptimeRange": "Dưới 98,0%",
+        "creditPercentOfMonthlyFee": 50
+      }
+    ],
+    "serviceCreditClaimDays": 15,
+    "maxMonthlyCreditPercent": 50,
+    "slaChronicBreachMonths": 3,
+    "incidentSlaLevels": [
+      {
+        "level": "P1 – Nghiêm trọng (Critical)",
+        "description": "Toàn bộ hệ thống SaaS ngừng hoạt động hoặc lỗi bảo mật/sai lệch dữ liệu diện rộng không có giải pháp thay thế tạm",
+        "responseTarget": "≤ 30 phút (24/7)",
+        "resolutionTarget": "≤ 04 giờ"
+      },
+      {
+        "level": "P2 – Cao (High)",
+        "description": "Phân hệ nghiệp vụ trọng yếu gặp sự cố ảnh hưởng lớn tới hoạt động nhưng phần còn lại vẫn truy cập được",
+        "responseTarget": "≤ 02 giờ làm việc",
+        "resolutionTarget": "≤ 08 giờ làm việc"
+      },
+      {
+        "level": "P3 – Trung bình (Medium)",
+        "description": "Lỗi một phần chức năng phụ trợ và đã có phương án xử lý tạm thời (workaround)",
+        "responseTarget": "≤ 04 giờ làm việc",
+        "resolutionTarget": "≤ 02 ngày làm việc"
+      },
+      {
+        "level": "P4 – Thấp (Low)",
+        "description": "Lỗi hiển thị nhỏ, câu chữ hoặc yêu cầu hướng dẫn sử dụng không ảnh hưởng luồng nghiệp vụ",
+        "responseTarget": "≤ 08 giờ làm việc",
+        "resolutionTarget": "≤ 05 ngày làm việc"
+      }
+    ],
+    "backupFrequency": "Sao lưu tự động hằng ngày (Daily Incremental) và sao lưu toàn phần hằng tuần (Weekly Full Backup), lưu giữ bản sao lưu tối thiểu 30 ngày",
+    "rpoHours": 24,
+    "rtoHours": 4
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "[CẦN ĐIỀN - NHÓM DLCN CƠ BẢN THEO ĐIỀU 3 NĐ 356/2025/NĐ-CP, VD: Họ tên, SĐT, Email, Địa chỉ, Tài khoản số]"
+    ],
+    "sensitivePersonalDataCategories": [],
+    "childrenDataInvolved": false,
+    "dataResidency": "vietnam_only",
+    "hostingLocationSummary": "[CẦN ĐIỀN - TRUNG TÂM DỮ LIỆU / VÙNG CLOUD LƯU TRỮ, VD: Datacenter Tier III tại Thành phố Hà Nội và Thành phố Hồ Chí Minh, Việt Nam]",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "multiTenantIsolationMeasures": [
+      "Tách biệt logic không gian dữ liệu theo từng Tenant (Tenant ID/Schema riêng) kèm kiểm soát truy vấn bắt buộc ở tầng ứng dụng và cơ sở dữ liệu nhằm ngăn chặn tuyệt đối truy cập chéo (Cross-tenant/IDOR).",
+      "Mã hóa đường truyền HTTPS/TLS 1.3, mã hóa dữ liệu lưu trữ nhạy cảm (AES-256) và băm mật khẩu một chiều bằng thuật toán an toàn (bcrypt/Argon2).",
+      "Phân quyền truy cập theo vai trò tối thiểu (RBAC), hỗ trợ xác thực đa yếu tố (MFA/SSO), tường lửa ứng dụng web (WAF), phòng chống lỗ hổng OWASP và lưu nhật ký thao tác (Audit Log) tối thiểu 12 tháng."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 2 (theo Nghị định số 331/2026/NĐ-CP về bảo vệ an ninh mạng đối với hệ thống thông tin theo cấp độ)",
+    "eTransactionOrEInvoiceCompliance": false,
+    "eTransactionOrEInvoiceNote": "",
+    "dataExportWindowDays": 30,
+    "dataExportFormats": [
+      "CSV",
+      "Excel (.xlsx)",
+      "JSON",
+      "SQL / Tệp đính kèm gốc (.zip)"
+    ],
+    "dataDeletionAfterExportWorkDays": 10
+  },
+  "liabilityAndTermination": {
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapMonths": 12,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA)",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do lỗi nền tảng SaaS của Bên B",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu",
+      "Nghĩa vụ thanh toán phí dịch vụ đến hạn của Bên A"
+    ],
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 0
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "court",
+    "courtLocation": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ NƠI TÒA ÁN CÓ THẨM QUYỀN GIẢI QUYẾT]",
+    "viacPlaceAndLanguage": ""
+  }
+}

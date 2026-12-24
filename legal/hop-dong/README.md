@@ -11,11 +11,9 @@ Mỗi kỹ năng hợp đồng trong thư mục này là một **module hoàn to
 ```text
 legal/hop-dong/
 ├── README.md                          # Tổng quan kiến trúc & lộ trình họ skill Hợp đồng
-└── hd-phat-trien-phan-mem/            # Skill 1 (ĐÃ HOÀN THIỆN — Sẵn sàng sử dụng)
-    ├── SKILL.md                       # Quy trình chuẩn 06 bước & nguyên tắc chống ảo giác
-    ├── references/                    # Căn cứ pháp lý 2026, hướng dẫn đàm phán 3 vị thế, kịch bản phỏng vấn
-    ├── templates/                     # JSON khởi tạo trống (blank), mẫu minh họa giả định (sample), phiếu khảo sát
-    └── scripts/                       # Quét dự án, Wizard phỏng vấn 2 chế độ, Render HTML + DOCX thuần stdlib, Kiểm định chéo
+├── hd-phat-trien-phan-mem/            # Skill 1 (ĐÃ HOÀN THIỆN): Phát triển / Gia công Phần mềm (17 Điều + PL A/B/C/D)
+├── hd-cap-quyen-saas/                 # Skill 2 (ĐÃ HOÀN THIỆN): Cung cấp Dịch vụ SaaS / Cấp quyền sử dụng (17 Điều + PL A/B/C/D)
+└── hd-bao-tri-phan-mem/               # Skill 3 (ĐÃ HOÀN THIỆN): Bảo trì, Vận hành & SLA Retainer (16 Điều + PL A/B/C/D)
 ```
 
 ### 04 Nguyên tắc cốt lõi bắt buộc ở mọi kỹ năng hợp đồng
@@ -32,40 +30,48 @@ legal/hop-dong/
 
 | STT | Mã Skill | Loại Hợp đồng | Trạng thái | Căn cứ pháp lý trụ cột (2026) |
 |---:|---|---|---|---|
-| 1 | **`hd-phat-trien-phan-mem`** | **Hợp đồng Phát triển / Gia công Phần mềm theo đơn đặt hàng** *(kèm Phụ lục A SRS & Giá, Phụ lục B Tiến độ & Thanh toán, Phụ lục C Biên bản nghiệm thu, Phụ lục D DPA)* | **Hoàn thiện (`v2026.1`)** | BLDS `91/2015`, LTM `36/2005`, LSHTT `50/2005` (sửa đổi đến `131/2025/QH15`), Luật CNCNS `71/2025`, Luật CĐS `148/2025`, Luật BVDLCN `91/2025` & NĐ `356/2025`, Luật ANM `116/2025`, Luật Dữ liệu `60/2024`, Luật GDĐT `20/2023`, Luật Thuế GTGT `48/2024` & NĐ `181/2025`, `174/2025` |
-| 2 | `hd-bao-tri-phan-mem` | Hợp đồng Bảo trì, Vận hành & Hỗ trợ Kỹ thuật Phần mềm (SLA / Retainer) | *Lộ trình* | BLDS `91/2015`, LTM `36/2005`, Luật CNCNS `71/2025`, Luật BVDLCN `91/2025`, Luật ANM `116/2025`, Luật Thuế GTGT `48/2024` |
-| 3 | `hd-cap-quyen-saas` | Hợp đồng Cung cấp Dịch vụ Phần mềm (SaaS) / Cấp quyền sử dụng (Software License) | *Lộ trình* | LSHTT (sửa đổi `131/2025/QH15` Điều 22), Luật BVDLCN `91/2025` & NĐ `356/2025`, Luật Dữ liệu `60/2024`, Luật Giao dịch ĐT `20/2023` |
+| 1 | **`hd-phat-trien-phan-mem`** | **Hợp đồng Phát triển / Gia công Phần mềm theo đơn đặt hàng** *(17 Điều + Phụ lục A SRS & Giá, B Tiến độ & Thanh toán, C Biên bản nghiệm thu, D DPA)* | **Hoàn thiện (`v2026.1`)** | BLDS `91/2015`, LTM `36/2005`, LSHTT `50/2005` (sửa đổi đến `131/2025/QH15`), Luật CNCNS `71/2025`, Luật CĐS `148/2025`, Luật BVDLCN `91/2025` & NĐ `356/2025`, Luật ANM `116/2025`, Luật Dữ liệu `60/2024`, Luật GDĐT `20/2023`, Luật Thuế GTGT `48/2024` & NĐ `181/2025`, `174/2025` |
+| 2 | **`hd-cap-quyen-saas`** | **Hợp đồng Cung cấp Dịch vụ Phần mềm (SaaS) / Cấp quyền Sử dụng** *(17 Điều + Phụ lục A Gói cước/Hạn mức/VAT, B SLA Uptime & Service Credit, C Xuất & Xóa dữ liệu 01 trang A4, D DPA)* | **Hoàn thiện (`v2026.1`)** | BLDS `91/2015`, LTM `36/2005`, LSHTT sửa đổi `131/2025/QH15` (`Đ22`, AI), Luật Dữ liệu `60/2024` & NĐ `165/2025`, Luật BVDLCN `91/2025`, NĐ `356/2025` & NĐ `330/2026`, Luật ANM `116/2025`, Luật GDĐT `20/2023` & NĐ `23/2025`, Luật Thuế GTGT `48/2024`, NĐ `181/2025`, `174/2025`, Luật Viễn thông `24/2023` |
+| 3 | **`hd-bao-tri-phan-mem`** | **Hợp đồng Bảo trì, Vận hành & Hỗ trợ Kỹ thuật Phần mềm (SLA Retainer)** *(16 Điều + Phụ lục A Hệ thống/Danh mục Bảo trì/VAT, B Ma trận SLA P1–P4 & RPO/RTO, C Nghiệm thu định kỳ & CR Hour-Bank 01 trang A4, D DPA)* | **Hoàn thiện (`v2026.1`)** | BLDS `91/2015`, LTM `36/2005`, LSHTT sửa đổi `131/2025/QH15`, Luật CNCNS `71/2025`, Luật CĐS `148/2025`, Luật BVDLCN `91/2025` & NĐ `356/2025`, Luật ANM `116/2025` & NĐ `331/333/2026`, Luật Thuế GTGT `48/2024` & NĐ `181/2025`, `174/2025` |
 | 4 | `hd-bao-mat-nda` | Thỏa thuận Bảo mật Thông tin (NDA một chiều / hai chiều) & Không lôi kéo nhân sự | *Lộ trình* | BLDS `91/2015`, LTM `36/2005`, LSHTT (bí mật kinh doanh), Luật BVDLCN `91/2025`, BLLĐ `45/2019` |
 | 5 | `hd-hop-tac-kinh-doanh` | Hợp đồng Hợp tác Kinh doanh (BCC) / Phân phối / Đại lý Phần mềm | *Lộ trình* | Luật Đầu tư `61/2020`, BLDS `91/2015`, LTM `36/2005`, Luật Thuế GTGT `48/2024` |
 | 6 | `hd-lao-dong` | Hợp đồng Lao động & Phụ lục Chuyển giao Quyền SHTT / Bảo mật cho Kỹ sư Phần mềm | *Lộ trình* | BLLĐ `45/2019`, LSHTT Điều 39 K1 (tác phẩm giao nhiệm vụ), Luật BVDLCN `91/2025` Điều 25 (NLĐ) |
 
 ---
 
-## 3. Hướng dẫn nhanh dùng `hd-phat-trien-phan-mem`
+## 3. Hướng dẫn nhanh sử dụng 03 kỹ năng Hợp đồng đã hoàn thiện
 
+### A. `hd-phat-trien-phan-mem` (Hợp đồng Phát triển / Gia công — có thể nhận thẳng từ `bao-gia-va-srs-du-an`)
 ```bash
 # 1) (Tùy chọn) Quét mã nguồn / tài liệu dự án ở chế độ chỉ đọc để trích xuất phạm vi kỹ thuật
 python3 hd-phat-trien-phan-mem/scripts/scan_project_scope.py /duong/dan/du-an \
   --out phieu-khao-sat-pham-vi.md --json phieu-khao-sat-pham-vi.json
 
-# 2) Khởi tạo hồ sơ hợp đồng từ mẫu TRỐNG (không copy từ sample!)
+# 2) Khởi tạo từ mẫu TRỐNG (hoặc dùng contract-profile.draft.json xuất từ bao-gia-va-srs-du-an)
 cp hd-phat-trien-phan-mem/templates/contract-profile.blank.json contract-profile.json
 
-# 3) Thu thập thông tin còn thiếu theo 1 trong 2 chế độ:
-#    Option 1 (Điền tay offline bảo mật tối đa):
-python3 hd-phat-trien-phan-mem/scripts/interview_contract_profile.py \
-  --profile contract-profile.json --mode manual-checklist --out phieu-can-tu-dien.md
-#    Option 2 (Phỏng vấn từng vòng ngắn 3–5 câu):
-python3 hd-phat-trien-phan-mem/scripts/interview_contract_profile.py \
-  --profile contract-profile.json --mode next-round --batch-size 5
+# 3) Option 1 (điền tay offline) hoặc Option 2 (phỏng vấn 3–5 câu/vòng)
+python3 hd-phat-trien-phan-mem/scripts/interview_contract_profile.py --profile contract-profile.json --mode next-round --batch-size 5
 
-# 4) Xuất Hợp đồng trọn bộ (17 Điều + Phụ lục A/B/C/D) ra BOTH HTML A4 + Word .docx
-python3 hd-phat-trien-phan-mem/scripts/render_contract.py \
-  --profile contract-profile.json --out ./hop-dong-xuat --format both
+# 4) Xuất Hợp đồng trọn bộ (17 Điều + Phụ lục A/B/C/D) ra HTML A4 + Word .docx và kiểm định độc lập
+python3 hd-phat-trien-phan-mem/scripts/render_contract.py --profile contract-profile.json --out ./hop-dong-xuat --format both
+python3 hd-phat-trien-phan-mem/scripts/validate_contract.py --profile contract-profile.json --output-dir ./hop-dong-xuat --out bao-cao-tham-dinh-hd.md
+```
 
-# 5) Kiểm định pháp lý, số học & nhất quán chéo trên JSON + HTML + DOCX
-python3 hd-phat-trien-phan-mem/scripts/validate_contract.py \
-  --profile contract-profile.json --output-dir ./hop-dong-xuat --out bao-cao-tham-dinh-hd.md
+### B. `hd-cap-quyen-saas` (Hợp đồng Cung cấp Dịch vụ SaaS / Software License)
+```bash
+cp hd-cap-quyen-saas/templates/saas-profile.blank.json saas-profile.json
+python3 hd-cap-quyen-saas/scripts/interview_saas_profile.py --profile saas-profile.json --mode next-round --batch-size 5
+python3 hd-cap-quyen-saas/scripts/render_saas_contract.py --profile saas-profile.json --out ./hop-dong-saas-xuat --format both
+python3 hd-cap-quyen-saas/scripts/validate_saas_contract.py --profile saas-profile.json --output-dir ./hop-dong-saas-xuat --out bao-cao-tham-dinh-saas.md
+```
+
+### C. `hd-bao-tri-phan-mem` (Hợp đồng Bảo trì, Vận hành & SLA Retainer)
+```bash
+cp hd-bao-tri-phan-mem/templates/maint-profile.blank.json maint-profile.json
+python3 hd-bao-tri-phan-mem/scripts/interview_maint_profile.py --profile maint-profile.json --mode next-round --batch-size 5
+python3 hd-bao-tri-phan-mem/scripts/render_maint_contract.py --profile maint-profile.json --out ./hop-dong-bao-tri-xuat --format both
+python3 hd-bao-tri-phan-mem/scripts/validate_maint_contract.py --profile maint-profile.json --output-dir ./hop-dong-bao-tri-xuat --out bao-cao-tham-dinh-bao-tri.md
 ```
 
 > **Lưu ý bảo mật:** Tuyệt đối không commit `contract-profile.json` chứa thông tin thật, `phieu-can-tu-dien.md` hay thư mục `./hop-dong-xuat` lên kho Git công khai (luôn thêm vào `.gitignore`).

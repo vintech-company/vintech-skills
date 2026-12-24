@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "2026.1",
+  "contractMeta": {
+    "contractNo": "26/2026/HĐBTPM-BN-AP",
+    "contractTitle": "HỢP ĐỒNG BẢO TRÌ, VẬN HÀNH VÀ HỖ TRỢ KỸ THUẬT PHẦN MỀM",
+    "systemName": "Hệ thống Điều phối Vận tải và Quản lý Đội xe Bắc Nam (TMS Portal)",
+    "originalContractRef": "Hợp đồng phát triển phần mềm số 10/2025/HĐPTPM-BN-AP, Biên bản nghiệm thu chính thức ngày 15/09/2025 và Báo giá dịch vụ bảo trì năm thứ 02 số BG-BT2026/12 ngày 01/09/2026",
+    "signingDate": "2026-09-20",
+    "signingCity": "Thành phố Hà Nội",
+    "effectiveDateRule": "Hợp đồng có hiệu lực kể từ ngày đại diện có thẩm quyền của hai Bên ký tên và đóng dấu (hoặc ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP).",
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "originalCopiesTotal": 4,
+    "copiesPartyA": 2,
+    "copiesPartyB": 2
+  },
+  "partyA": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY CỔ PHẦN VẬN TẢI VÀ LOGISTICS BẮC NAM",
+    "taxOrBudgetCode": "0108877661",
+    "businessLicenseOrIdNo": "0108877661",
+    "idIssueDate": "2018-06-15",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hà Nội",
+    "address": "Tầng 8, Tòa nhà Vận Tải, Số 108 Đường Trần Duy Hưng, Phường Yên Hòa, Thành phố Hà Nội",
+    "representativeName": "Vũ Thanh Tùng",
+    "representativeTitle": "Tổng Giám đốc",
+    "authorizationRef": "",
+    "phone": "024-3777-6601",
+    "email": "hopdong@bacnamlogistics.example.vn",
+    "bankAccountNo": "102999888001",
+    "bankName": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank) — Chi nhánh Sở Giao dịch",
+    "contactPersonName": "Nguyễn Thu Trang",
+    "contactPersonPhone": "0913-000-118",
+    "contactPersonEmail": "it.ops@bacnamlogistics.example.vn"
+  },
+  "partyB": {
+    "entityType": "enterprise",
+    "name": "CÔNG TY TNHH GIẢI PHÁP PHẦN MỀM AN PHÁT",
+    "taxOrBudgetCode": "0108877662",
+    "businessLicenseOrIdNo": "0108877662",
+    "idIssueDate": "2020-03-10",
+    "idIssuePlace": "Phòng Đăng ký kinh doanh — Sở Tài chính Thành phố Hà Nội",
+    "address": "Tầng 12, Tòa nhà Sông Hồng, Số 42 Phố Thái Hà, Phường Đống Đa, Thành phố Hà Nội",
+    "representativeName": "Đặng Minh Khôi",
+    "representativeTitle": "Giám đốc",
+    "authorizationRef": "",
+    "phone": "024-3666-5502",
+    "email": "baotri@anphatsoft.example.vn",
+    "bankAccountNo": "19022233344402",
+    "bankName": "Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank) — Chi nhánh Đống Đa",
+    "contactPersonName": "Trần Quang Huy",
+    "contactPersonPhone": "0989-000-226",
+    "contactPersonEmail": "sre@anphatsoft.example.vn"
+  },
+  "systemInventory": {
+    "description": "Hệ thống Điều phối Vận tải và Quản lý Đội xe Bắc Nam (TMS Portal) phục vụ khoảng 250 nhân sự điều độ, kế toán, kho bãi và 180 khách hàng doanh nghiệp đặt chuyến trực tuyến, vận hành liên tục trên cụm máy chủ đặt tại Trung tâm dữ liệu trong lãnh thổ Việt Nam.",
+    "productionUrls": [
+      "https://tms.bacnamlogistics.example.vn",
+      "https://api-tms.bacnamlogistics.example.vn"
+    ],
+    "platformTypes": [
+      "Web Application (Admin Điều độ & Cổng Khách hàng)",
+      "RESTful API Backend"
+    ],
+    "techStack": [
+      "Frontend: React 19 + TypeScript",
+      "Backend: Java Spring Boot 3 / REST API",
+      "Database: PostgreSQL 16 + Redis 7",
+      "Vận hành: Ubuntu 24.04 LTS + Docker Compose + Nginx"
+    ],
+    "modulesInScope": [
+      "Phân hệ 1: Quản lý đơn vận chuyển, bảng giá cước và điều phối tuyến xe",
+      "Phân hệ 2: Theo dõi hành trình giao nhận, biên bản điện tử và quản lý đội xe/lái xe",
+      "Phân hệ 3: Đối soát công nợ vận tải, kết xuất chứng từ và tích hợp API kế toán",
+      "Phân hệ 4: Quản trị phân quyền RBAC, nhật ký thao tác (Audit Log) và Dashboard điều hành"
+    ],
+    "hostingLocation": "Cụm Cloud Server VPS đặt tại Trung tâm dữ liệu (Datacenter) Việt Nam (Hà Nội) thuộc quyền sở hữu tài khoản quản trị của Bên A",
+    "environments": [
+      "Môi trường vận hành chính thức (Production)",
+      "Môi trường kiểm thử bản vá & diễn tập khôi phục (Staging / UAT)"
+    ],
+    "thirdPartyDependencies": [
+      "Nhà cung cấp Trung tâm dữ liệu (Datacenter/Cloud Server) và đường truyền Internet tại Việt Nam",
+      "Dịch vụ gửi Email SMTP thông báo chuyến và API phần mềm kế toán do Bên A quản lý"
+    ]
+  },
+  "maintenanceScope": {
+    "correctiveServices": [
+      "Tiếp nhận, chẩn đoán, khoanh vùng nguyên nhân gốc (Root Cause Analysis) và khắc phục lỗi mã nguồn (bug), lỗi tính toán cước phí hoặc lỗi cấu hình ứng dụng phát sinh trên 04 phân hệ của TMS Portal.",
+      "Khắc phục sự cố gián đoạn ứng dụng, treo dịch vụ, rò rỉ bộ nhớ, nghẽn truy vấn cơ sở dữ liệu và phối hợp khôi phục hệ thống từ bản sao lưu khi xảy ra sự cố kỹ thuật."
+    ],
+    "preventiveServices": [
+      "Giám sát liên tục trạng thái sẵn sàng (Uptime), chỉ số CPU/RAM/ổ đĩa, dung lượng PostgreSQL/Redis và cảnh báo sớm khi vượt ngưỡng 80%.",
+      "Kiểm tra nhật ký ứng dụng (Error/Slow Query Logs), tối ưu chỉ mục cơ sở dữ liệu định kỳ hằng tháng và kiểm tra toàn vẹn bản sao lưu tự động hằng tuần.",
+      "Cập nhật bản vá bảo mật (Security Patching) cho Ubuntu LTS, Docker image, thư viện Java/Node phụ thuộc và theo dõi gia hạn chứng chỉ SSL/HTTPS."
+    ],
+    "adaptiveServices": [
+      "Điều chỉnh tương thích nhẹ khi trình duyệt phổ biến (Chrome, Edge, Safari, Firefox) hoặc bản vá nhỏ của hệ điều hành/CSDL cập nhật không làm thay đổi kiến trúc hệ thống.",
+      "Hỗ trợ nhóm đầu mối vận hành (Admin/Điều độ viên chủ chốt) của Bên A giải đáp vướng mắc kỹ thuật và hỗ trợ tra soát nhật ký thao tác."
+    ],
+    "routineChecklist": [
+      {
+        "code": "BT1",
+        "category": "Giám sát Uptime & Tài nguyên",
+        "task": "Giám sát Uptime 24/7, chỉ số CPU/RAM/Disk, độ trễ API và rà soát cảnh báo ngưỡng tài nguyên",
+        "frequency": "Liên tục tự động / Rà soát hằng tuần"
+      },
+      {
+        "code": "BT2",
+        "category": "Sao lưu & Diễn tập khôi phục",
+        "task": "Kiểm tra nhật ký sao lưu hằng ngày (PostgreSQL + tệp chứng từ) và diễn tập khôi phục mẫu trên Staging",
+        "frequency": "Kiểm tra hằng tuần / Diễn tập hằng quý"
+      },
+      {
+        "code": "BT3",
+        "category": "Vá lỗi bảo mật & Chứng chỉ SSL",
+        "task": "Rà soát lỗ hổng CVE nghiêm trọng của OS, Docker, Spring/React dependencies và kiểm tra chứng chỉ SSL",
+        "frequency": "Hằng tháng / Khẩn cấp khi có Critical CVE"
+      },
+      {
+        "code": "BT4",
+        "category": "Tối ưu CSDL & Xoay vòng Log",
+        "task": "Tối ưu truy vấn chậm (Slow Query), kiểm tra chỉ mục PostgreSQL, xoay vòng log và dọn dẹp tệp tạm",
+        "frequency": "Hằng tháng"
+      },
+      {
+        "code": "BT5",
+        "category": "Báo cáo bảo trì & Đối soát giờ CR",
+        "task": "Lập Báo cáo vận hành quý gồm danh mục sự cố, Uptime thực tế, đối soát giờ công CR và đề xuất cải tiến",
+        "frequency": "Định kỳ hằng quý (trong 05 ngày LV sau cuối quý)"
+      }
+    ],
+    "exclusions": [
+      "Phát triển phân hệ nghiệp vụ mới hoàn toàn (VD: ứng dụng di động iOS/Android cho lái xe, cổng kết nối định vị GPS thời gian thực mới).",
+      "Thiết kế lại toàn bộ giao diện người dùng (UI/UX Redesign) hoặc tái cấu trúc kiến trúc hệ thống sang nền tảng công nghệ khác.",
+      "Chi phí mua mới chứng thư số, phí gửi tin nhắn SMS Brandname, phí gọi API bản đồ trả phí của bên thứ ba và chi phí mở rộng thêm cấu hình máy chủ ngoài gói đã ghi tại Phụ lục A.",
+      "Công việc nhập liệu hộ, rà soát sai sót do nhân sự Bên A nhập sai dữ liệu nghiệp vụ hoặc khắc phục sự cố do Bên A/bên thứ ba không được ủy quyền tự ý can thiệp mã nguồn/CSDL."
+    ],
+    "subcontractingPolicy": "prior_written_consent",
+    "controlledAccessRule": "Bên A giữ toàn quyền quản trị cao nhất (Root/Super Admin). Khi phát sinh sự cố hoặc lịch bảo trì định kỳ, Bên A cấp quyền truy cập tạm thời có kiểm soát theo nguyên tắc đặc quyền tối thiểu (Least Privilege / Just-in-Time) gắn mã phiếu yêu cầu (Ticket) cụ thể và thu hồi quyền ngay sau khi đóng Ticket."
+  },
+  "crHourBank": {
+    "enabled": true,
+    "includedHoursPerCycle": 24,
+    "cycleUnit": "quý",
+    "rolloverPolicy": "rollover_next_cycle_cap",
+    "rolloverCapPercent": 25,
+    "overageHourlyRateVnd": 350000,
+    "overageVatExempt": true,
+    "overageVatRatePercent": 0,
+    "minBillingIncrementMinutes": 30,
+    "estimationResponseWorkDays": 3,
+    "eligibleMinorTasks": [
+      "Bổ sung cột thống kê, bộ lọc tìm kiếm hoặc tinh chỉnh mẫu xuất báo cáo Excel/PDF trên 04 phân hệ hiện hữu.",
+      "Cập nhật công thức tính phụ phí nhỏ, bổ sung trường thông tin đơn giản hoặc điều chỉnh quy tắc kiểm tra dữ liệu (validation).",
+      "Hỗ trợ trích xuất dữ liệu đột xuất phục vụ kiểm toán/đối soát công nợ theo yêu cầu bằng văn bản của Bên A."
+    ],
+    "majorChangeThresholdHours": 16
+  },
+  "termAndRenewal": {
+    "termMonths": 12,
+    "startDate": "2026-10-01",
+    "endDate": "2027-09-30",
+    "acceptanceCycle": "quarterly",
+    "reportDueWorkDaysAfterCycle": 5,
+    "acceptanceReviewWorkDays": 5,
+    "deemedAcceptanceEnabled": true,
+    "renewalMechanism": "written_agreement",
+    "renewalNoticeDays": 30,
+    "priceAdjustmentCapPercent": 10
+  },
+  "pricingAndPayment": {
+    "currency": "VND",
+    "billingCycle": "quarterly",
+    "billingPeriodsCount": 4,
+    "infraBillingMode": "upfront_once",
+    "maintenanceItems": [
+      {
+        "code": "MT1",
+        "name": "Dịch vụ bảo trì, vận hành ứng dụng và hỗ trợ kỹ thuật định kỳ TMS Portal (SLA 8x5 + P1 24x7)",
+        "description": "Bao gồm bảo trì khắc phục, bảo trì phòng ngừa (giám sát Uptime, backup, vá lỗ hổng định kỳ), bảo trì thích ứng nhẹ và hỗ trợ đầu mối vận hành trong 12 tháng.",
+        "unit": "Tháng",
+        "qty": 12,
+        "unitPriceVnd": 6500000,
+        "amountVnd": 78000000,
+        "vatExempt": true,
+        "vatRatePercent": 0
+      },
+      {
+        "code": "MT2",
+        "name": "Gói giờ công nâng cấp nhỏ định kỳ (CR Hour-Bank: 24 giờ/quý = 96 giờ/năm)",
+        "description": "Gói giờ công linh hoạt phục vụ tinh chỉnh báo cáo, bổ sung trường/bộ lọc nhỏ và hỗ trợ trích xuất dữ liệu (cộng dồn tối đa 25% sang quý liền kề).",
+        "unit": "Quý",
+        "qty": 4,
+        "unitPriceVnd": 6000000,
+        "amountVnd": 24000000,
+        "vatExempt": true,
+        "vatRatePercent": 0
+      }
+    ],
+    "infrastructureRenewalItems": [
+      {
+        "code": "HT1",
+        "name": "Gia hạn thuê Cloud Server VPS đặt tại Datacenter Việt Nam (12 tháng năm thứ 02)",
+        "description": "Cấu hình 04 vCPU, 16 GB RAM, 240 GB NVMe SSD kèm vùng lưu trữ sao lưu dự phòng tại Việt Nam (dịch vụ viễn thông/DC theo Luật Viễn thông 24/2023/QH15 và Phụ lục I NĐ 174/2025/NĐ-CP).",
+        "unit": "Gói 12 tháng",
+        "qty": 1,
+        "unitPriceVnd": 12000000,
+        "amountVnd": 12000000,
+        "vatExempt": false,
+        "vatRatePercent": 10
+      },
+      {
+        "code": "HT2",
+        "name": "Dịch vụ cấu hình tối ưu bảo mật máy chủ, chứng chỉ SSL và tường lửa tách riêng",
+        "description": "Cấu hình hardening Ubuntu LTS, tường lửa WAF/Firewall, gia hạn và cấu hình tự động SSL/HTTPS, thiết lập giám sát tài nguyên (dịch vụ CNTT giảm thuế GTGT 8% đến hết 31/12/2026 theo NQ 204/2025 & NĐ 174/2025).",
+        "unit": "Gói 12 tháng",
+        "qty": 1,
+        "unitPriceVnd": 4000000,
+        "amountVnd": 4000000,
+        "vatExempt": false,
+        "vatRatePercent": 8
+      },
+      {
+        "code": "HT3",
+        "name": "Lệ phí duy trì tên miền quốc gia .vn (thu hộ/chi hộ theo biểu phí nhà nước)",
+        "description": "Lệ phí nhà nước duy trì tên miền bacnamlogistics.example.vn trong 12 tháng (thuộc đối tượng không chịu thuế GTGT).",
+        "unit": "Năm",
+        "qty": 1,
+        "unitPriceVnd": 350000,
+        "amountVnd": 350000,
+        "vatExempt": true,
+        "vatRatePercent": 0
+      },
+      {
+        "code": "HT4",
+        "name": "Phí dịch vụ quản trị và duy trì DNS tên miền của nhà đăng ký",
+        "description": "Phí dịch vụ kỹ thuật quản trị bản ghi DNS tên miền năm thứ 02 (thuế suất GTGT 8% đến hết 31/12/2026 theo NĐ 174/2025/NĐ-CP).",
+        "unit": "Năm",
+        "qty": 1,
+        "unitPriceVnd": 150000,
+        "amountVnd": 150000,
+        "vatExempt": false,
+        "vatRatePercent": 8
+      }
+    ],
+    "softwareMaintenanceVatExempt": true,
+    "vatSeparationNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, tổng phí dịch vụ bảo trì phần mềm và gói giờ công nâng cấp nhỏ (102.000.000 VNĐ) thuộc đối tượng KHÔNG CHỊU THUẾ GTGT (trên hóa đơn điện tử ghi KCT). Phần quản trị gia hạn hạ tầng năm thứ 02 tách riêng (16.500.000 VNĐ trước thuế) được bóc tách chính xác từng dòng: (i) gia hạn thuê Cloud Server VPS tại Datacenter Việt Nam (12.000.000 VNĐ) chịu thuế suất 10% (1.200.000 VNĐ) theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I NĐ 174/2025/NĐ-CP; (ii) dịch vụ cấu hình bảo mật máy chủ (4.000.000 VNĐ) và phí dịch vụ quản trị DNS tên miền (150.000 VNĐ) chịu thuế suất giảm 8% (332.000 VNĐ) đến hết ngày 31/12/2026 theo NQ 204/2025/QH15 và NĐ 174/2025/NĐ-CP; (iii) lệ phí nhà nước duy trì tên miền .vn (350.000 VNĐ) thuộc diện KCT (tổng thuế GTGT dự kiến: 1.532.000 VNĐ). Trường hợp lập hóa đơn hạng mục chịu thuế sau ngày 31/12/2026 hoặc có thay đổi chính sách thuế, thuế suất được áp dụng theo quy định pháp luật tại thời điểm xuất hóa đơn điện tử theo NĐ 123/2020/NĐ-CP (sửa đổi bởi NĐ 70/2025/NĐ-CP) và TT 32/2025/TT-BTC.",
+    "paymentTiming": "postpaid",
+    "paymentDueWorkDays": 7,
+    "paymentScheduleNote": "Phí dịch vụ bảo trì & gói giờ công CR được thanh toán định kỳ sau mỗi Quý (04 kỳ × 25.500.000 VNĐ/quý, KCT) căn cứ Biên bản nghiệm thu bảo trì định kỳ (Phụ lục C) và hóa đơn điện tử hợp lệ; riêng phần gia hạn hạ tầng năm thứ 02 (16.500.000 VNĐ + 1.532.000 VNĐ VAT = 18.032.000 VNĐ) thanh toán một lần ngay trong Kỳ 1 để Bên B thực hiện gia hạn liên tục với nhà cung cấp hạ tầng. Khoản phí giờ công vượt gói (nếu có) và giảm trừ phí SLA (nếu có) được đối soát trực tiếp trên Biên bản nghiệm thu từng Quý.",
+    "paymentMethod": "Chuyển khoản ngân hàng bằng Đồng Việt Nam (VNĐ) vào tài khoản của Bên B ghi tại phần đầu Hợp đồng.",
+    "latePaymentGraceWorkDays": 7,
+    "latePaymentInterestRule": "Trường hợp Bên A chậm thanh toán quá 07 (bảy) ngày làm việc so với thời hạn quy định mà không có lý do chính đáng, Bên B có quyền yêu cầu trả tiền lãi trên số tiền chậm trả theo mức lãi suất nợ quá hạn trung bình trên thị trường của ít nhất 03 (ba) ngân hàng thương mại tại địa phương tại thời điểm thanh toán theo Điều 306 Luật Thương mại số 36/2005/QH11 và Điều 11 Nghị quyết số 01/2019/NQ-HĐTP (không tính lãi trên tiền phạt vi phạm hoặc bồi thường thiệt hại theo Án lệ số 09/2016/AL).",
+    "suspensionAfterLateWorkDays": 15
+  },
+  "slaAndSupport": {
+    "supportWindowType": "8x5_plus_p1_24x7",
+    "businessHoursText": "08h00 – 17h00, Thứ Hai đến Thứ Sáu (không bao gồm ngày nghỉ lễ, tết theo Bộ luật Lao động)",
+    "uptimeTargetPercent": 99.5,
+    "plannedMaintenanceWindow": "22h00 – 04h00 Chủ Nhật hoặc ngoài giờ hành chính; Bên B thông báo trước tối thiểu 48 (bốn mươi tám) giờ qua email chính thức (trừ trường hợp vá lỗ hổng bảo mật khẩn cấp Zero-day).",
+    "supportChannels": {
+      "helpdeskPortal": "https://support.anphatsoft.example.vn (Cổng Ticket Helpdesk chính thức)",
+      "email": "hotro-tms@anphatsoft.example.vn",
+      "hotline": "024-3666-5599 (Trực khẩn cấp P1 24x7)"
+    },
+    "severityMatrix": [
+      {
+        "level": "P1 – Khẩn cấp (Critical)",
+        "definition": "Hệ thống TMS Portal ngừng hoạt động hoàn toàn trên Production, lỗi sai lệch cước phí/công nợ diện rộng hoặc sự cố an ninh mạng/rò rỉ dữ liệu nghiêm trọng.",
+        "responseSla": "≤ 30 phút",
+        "workaroundSla": "≤ 02 giờ",
+        "resolutionSla": "≤ 04 – 08 giờ",
+        "coverage": "24x7 (kể cả ngoài giờ & ngày nghỉ)"
+      },
+      {
+        "level": "P2 – Nghiêm trọng (High)",
+        "definition": "Một phân hệ điều phối chuyến hoặc xuất biên bản điện tử bị gián đoạn diện rộng hay hiệu năng suy giảm nặng nhưng chưa sập toàn hệ thống.",
+        "responseSla": "≤ 01 giờ làm việc",
+        "workaroundSla": "≤ 04 giờ làm việc",
+        "resolutionSla": "≤ 01 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      },
+      {
+        "level": "P3 – Trung bình (Medium)",
+        "definition": "Lỗi cục bộ tại một báo cáo hoặc tính năng phụ, đã có cách xử lý thay thế tạm thời để không ách tắc giao nhận.",
+        "responseSla": "≤ 04 giờ làm việc",
+        "workaroundSla": "≤ 01 ngày làm việc",
+        "resolutionSla": "≤ 03 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      },
+      {
+        "level": "P4 – Thấp / Hỗ trợ vận hành (Low)",
+        "definition": "Lỗi giao diện nhỏ, câu chữ, câu hỏi hướng dẫn sử dụng hoặc yêu cầu tra cứu nhật ký đơn giản.",
+        "responseSla": "≤ 08 giờ làm việc",
+        "workaroundSla": "Không bắt buộc",
+        "resolutionSla": "≤ 05 ngày làm việc",
+        "coverage": "Giờ hành chính (8x5)"
+      }
+    ],
+    "escalationMatrix": [
+      {
+        "tier": "Cấp 1 (L1 – Tiếp nhận & Hỗ trợ trực tiếp)",
+        "contactRole": "Kỹ sư Vận hành trực ca (SRE / Helpdesk)",
+        "triggerCondition": "Ngay khi mở phiếu sự cố P1–P4",
+        "contactInfo": "Lê Văn Hùng — SĐT: 0989-000-231 — Email: hung.lv@anphatsoft.example.vn"
+      },
+      {
+        "tier": "Cấp 2 (L2 – Kỹ sư Chuyên sâu / Tech Lead)",
+        "contactRole": "Trưởng nhóm Kỹ thuật Vận hành",
+        "triggerCondition": "P1 quá 01 giờ hoặc P2 quá 04 giờ làm việc chưa khoanh vùng nguyên nhân",
+        "contactInfo": "Trần Quang Huy — SĐT: 0989-000-226 — Email: sre@anphatsoft.example.vn"
+      },
+      {
+        "tier": "Cấp 3 (L3 – Quản lý Cấp cao / Ban Giám đốc)",
+        "contactRole": "Giám đốc Công ty TNHH Giải pháp Phần mềm An Phát",
+        "triggerCondition": "P1 quá 04 giờ chưa có phương án khắc phục hoặc có nguy cơ vi phạm SLA / sự cố dữ liệu",
+        "contactInfo": "Đặng Minh Khôi — SĐT: 0989-000-200 — Email: khoi.dm@anphatsoft.example.vn"
+      }
+    ],
+    "rpoTarget": "≤ 24 giờ (sao lưu tự động hằng ngày lúc 02h00)",
+    "rtoTarget": "≤ 04 giờ kể từ thời điểm xác nhận lệnh khôi phục",
+    "backupSchedule": "Sao lưu toàn phần (Full Backup) vào 02h00 Chủ Nhật hằng tuần và sao lưu gia tăng (Daily Backup) vào 02h00 các ngày còn lại; lưu giữ tối thiểu 30 ngày bản sao tại vùng lưu trữ dự phòng tách biệt trong lãnh thổ Việt Nam.",
+    "drDrillFrequency": "01 lần / quý trên môi trường Staging/UAT (lập Biên bản xác nhận kết quả diễn tập khôi phục đính kèm Báo cáo quý)",
+    "serviceCreditEnabled": true,
+    "serviceCreditTiers": [
+      {
+        "condition": "Uptime thực tế trong Quý đạt từ 99,0% đến dưới 99,5% hoặc vượt SLA khắc phục P1 từ 01–02 lần trong Quý do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 2
+      },
+      {
+        "condition": "Uptime thực tế trong Quý đạt từ 98,0% đến dưới 99,0% hoặc vượt SLA khắc phục P1 từ 03 lần trở lên trong Quý do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 5
+      },
+      {
+        "condition": "Uptime thực tế trong Quý dưới 98,0% do lỗi chủ quan của Bên B",
+        "creditPercentOfCycleFee": 8
+      }
+    ],
+    "maxServiceCreditCapPercent": 8
+  },
+  "intellectualProperty": {
+    "patchOwnershipRule": "Căn cứ Điều 22 và Khoản 2 Điều 39 Luật Sở hữu trí tuệ số 50/2005/QH11 (được sửa đổi, bổ sung đến Luật số 131/2025/QH15), toàn bộ bản vá lỗi (hotfix/patch), mã nguồn nâng cấp nhỏ trong gói CR hoặc CR ngoài gói, kịch bản cấu hình tùy chỉnh và tài liệu kỹ thuật được Bên B tạo ra riêng cho Hệ thống TMS Portal thuộc quyền sở hữu của Bên A kể từ thời điểm Bên A hoàn tất thanh toán phí kỳ tương ứng. Hai Bên thống nhất bằng văn bản theo Khoản 1 Điều 22 Luật Sở hữu trí tuệ rằng Bên A có toàn quyền tự mình hoặc thuê bên thứ ba tiếp tục bảo trì, sửa chữa và nâng cấp mã nguồn đó.",
+    "backgroundIpLicenseRule": "Bên B bảo lưu quyền sở hữu đối với các công cụ giám sát, kịch bản tự động hóa, thư viện nội bộ và tri thức kỹ thuật chung đã tồn tại trước Hợp đồng hoặc được phát triển độc lập không sử dụng thông tin mật của Bên A (Background IP). Nếu các thành phần này được tích hợp vào bản vá hoặc Hệ thống, Bên B cấp cho Bên A quyền sử dụng vĩnh viễn, không độc quyền, miễn phí bản quyền và không hủy ngang để duy trì vận hành Hệ thống.",
+    "openSourceAllowedLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "copyleftRestrictionRule": "Trong quá trình vá lỗi hoặc nâng cấp, Bên B không được đưa vào Hệ thống thành phần mã nguồn mở có giấy phép ràng buộc công khai mã nguồn phái sinh (như GPL, AGPL, LGPL liên kết tĩnh) làm ảnh hưởng đến quyền sở hữu của Bên A nếu chưa có văn bản chấp thuận trước của Bên A.",
+    "aiDebuggingToolPolicy": "Trường hợp kỹ sư Bên B sử dụng công cụ Trí tuệ nhân tạo (AI) hỗ trợ phân tích lỗi, tối ưu truy vấn hoặc viết bản vá, Bên B phải rà soát, kiểm thử toàn diện và chịu trách nhiệm toàn bộ về chất lượng, bảo mật và tính hợp pháp của mã nguồn đầu ra theo Luật Sở hữu trí tuệ sửa đổi số 131/2025/QH15 và Luật Công nghiệp công nghệ số số 71/2025/QH15; tuyệt đối cấm nạp nhật ký hệ thống chứa dữ liệu cá nhân, bản sao cơ sở dữ liệu thật, thông tin xác thực quản trị hoặc mã nguồn độc quyền của Bên A vào công cụ AI công cộng có cơ chế lưu giữ hoặc huấn luyện mô hình."
+  },
+  "dataAndSecurity": {
+    "ndaSurvivalYears": 3,
+    "usesPersonalData": true,
+    "basicPersonalDataCategories": [
+      "Họ và tên nhân sự điều độ, lái xe và đầu mối giao nhận của khách hàng (Khoản 1 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Số điện thoại, địa chỉ giao nhận hàng hóa (Khoản 4, Khoản 7 Điều 3 NĐ 356/2025/NĐ-CP)",
+      "Địa chỉ email, tên tài khoản đăng nhập và phân quyền hệ thống (Khoản 10 Điều 3 NĐ 356/2025/NĐ-CP)"
+    ],
+    "sensitivePersonalDataCategories": [
+      "Nhật ký truy cập, địa chỉ IP và dữ liệu định vị/lịch sử hành trình giao nhận gắn với lái xe (Điểm g, Điểm l Khoản 1 Điều 4 NĐ 356/2025/NĐ-CP)"
+    ],
+    "childrenDataInvolved": false,
+    "prohibitLocalProdDbCopyRule": true,
+    "dataResidency": "vietnam_only",
+    "crossBorderDetails": {
+      "recipientCountries": [],
+      "services": [],
+      "dtiaResponsibility": "",
+      "mandatory7ClausesIncluded": true,
+      "recipientLawSafeguards": ""
+    },
+    "incidentNotifyHoursBToA": 24,
+    "securityMeasures": [
+      "Truy cập quản trị máy chủ qua kênh riêng tư VPN/Bastion Host, xác thực đa yếu tố (MFA) và tài khoản định danh riêng theo từng kỹ sư (không dùng chung tài khoản).",
+      "Tuyệt đối cấm tải hoặc sao chép bản sao cơ sở dữ liệu vận hành (Production DB) chứa dữ liệu thật về máy tính cá nhân của kỹ sư Bên B; mọi hoạt động tái hiện lỗi sử dụng dữ liệu ẩn danh hoặc giả lập trên môi trường Staging.",
+      "Vá khẩn cấp lỗ hổng bảo mật nghiêm trọng (Critical CVE) trong vòng 24–72 giờ kể từ khi nhà cung cấp phát hành bản vá; duy trì HTTPS/TLS 1.3, tường lửa, RBAC và Audit Log tối thiểu 12 tháng.",
+      "Kiểm tra toàn vẹn sao lưu tự động hằng tuần và lưu bản sao dự phòng trong vùng lưu trữ riêng tư tại Việt Nam."
+    ],
+    "infoSystemSecurityLevel": "Cấp độ 2 (theo Nghị định số 331/2026/NĐ-CP về bảo vệ an ninh mạng đối với hệ thống thông tin theo cấp độ)",
+    "dataReturnAndDeletionWorkDays": 10
+  },
+  "liabilityAndTermination": {
+    "maxPenaltyCapPercent": 8,
+    "liabilityCapType": "annual_fee",
+    "liabilityCapPercent": 100,
+    "liabilityCapCarveOuts": [
+      "Hành vi cố ý gây thiệt hại hoặc gian lận",
+      "Vi phạm nghĩa vụ bảo mật thông tin (NDA) hoặc sao chép trái phép cơ sở dữ liệu vận hành",
+      "Xâm phạm quyền sở hữu trí tuệ của bên thứ ba do bản vá hoặc mã nguồn nâng cấp của Bên B gây ra",
+      "Vi phạm nghiêm trọng pháp luật về bảo vệ dữ liệu cá nhân và an ninh mạng gây lộ lọt dữ liệu"
+    ],
+    "nonSolicitationMonths": 12,
+    "forceMajeureNotifyWorkDays": 5,
+    "forceMajeureTerminateDays": 30,
+    "terminationCureDays": 15,
+    "terminationForConvenienceNoticeDays": 30,
+    "handoverTransitionDays": 15,
+    "handoverDeliverables": [
+      "Bản mã nguồn cập nhật mới nhất (kèm toàn bộ bản vá, nhánh quản lý phiên bản và lịch sử thay đổi/Changelog) đã đồng bộ đầy đủ lên kho lưu trữ của Bên A.",
+      "Tài liệu vận hành cập nhật (Runbook), sơ đồ kiến trúc, quy trình triển khai, cấu hình giám sát và danh mục chứng chỉ/hạ tầng sắp hết hạn.",
+      "Toàn bộ nhật ký xử lý sự cố (Ticket History), báo cáo bảo trì các quý, danh mục lỗi tồn đọng (Known Issues) và khuyến nghị kỹ thuật.",
+      "Biên bản xác nhận thu hồi 100% tài khoản quản trị/VPN của Bên B và văn bản xác nhận đã xóa bỏ hoàn toàn không thể khôi phục mọi bản sao tạm thời dữ liệu của Bên A."
+    ]
+  },
+  "disputeResolution": {
+    "negotiationDays": 30,
+    "forum": "court",
+    "courtLocation": "Thành phố Hà Nội",
+    "viacPlaceAndLanguage": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "supabase-postgres-best-practices",
+  "repo": "https://github.com/supabase/agent-skills.git",
+  "branch": "main",
+  "sourcePath": "skills/supabase-postgres-best-practices",
+  "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+  "commitDate": "2026-10-02T14:34:48+02:00",
+  "commitMessage": "chore: release main (#609)",
+  "syncedAt": "2026-12-24T00:11:30Z"
+}

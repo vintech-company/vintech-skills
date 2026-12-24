@@ -1,0 +1,190 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:b9294a46c6fb0f0a44c1ec1464bbc6018a13562900f1a9d61ab08bc4f82969b2
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:0b76feffdbedda05e68aca1fd4235effa48919b1ce9f273b7afa2630f9906a4e
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:f37648ef61b5b4f1f926e51eabff89afaf3d27dd5f3d0597b6f25eb938621be6
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:5b1d20c128b610bef04ca3e942a6c0663a7cfdaa647c270c149654d4b5bcf427
+  rule_id: RP1
+  file: references/playwright-tests.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:35bdb8607c75583c34e1b0e57733edc408c120b6d7c7ec5b0f444b94d251d87a
+  rule_id: RP1
+  file: references/playwright-tests.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:4f7d00bcdb979ccab207ce10b9e26600090c003b91aae08b4e5e528850baf3a1
+  rule_id: RP1
+  file: references/playwright-tests.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:2c8468f776951fb14e4b0fa3db55a4361f9a9a0d1746b835d7cc38ee0b8b4d6c
+  rule_id: RP1
+  file: references/pr-attachments.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:5e5109cfae282060cddfb50257d19c3bf0a6ab54b05ca2f7bf019696085fe039
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:b0c792ddcc9d982a82fd70189e03b1a0d3c968cfad767147dceb86e3d4045b1a
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:f4b95b6a8775e438727b2d443499a38e7d0e67083c38e03f8a280b616dbb86ed
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:b20aef6ac69dc9047ed63dba051f1fefaff15353ce5517e087825e0c132f9f87
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:422264a0ad72f3529fb58ca65eae6450100224b093ecd243c2add2b8d8ab7b87
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:efc68d8d32fc1ee4016945bef4528392c0aaa4c6f9158f523514440a08ab13be
+  rule_id: RP1
+  file: references/test-generation.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:b8c377fa481127f4a878f9224d6dd039605b4cc191872907a5ccac6b1b1e848d
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:b5dac94cfa7b7eec4dfe183c752bf3d270d18bf1a385adb3f074254d6154bc25
+  rule_id: E1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:f9be85196a310bceb1632aed6f155f989b576d5238835b60960a45fcc26ecc7c
+  rule_id: E1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:5391914d07cfb3141088498b968ae7ae21fa1f39187b992ba753360c87f2793c
+  rule_id: E1
+  file: references/request-mocking.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:b376ce9a17fda4ccc4b34a40643da9a5361a7bca3c2c2b31c772779d6139658d
+  rule_id: MP3
+  file: references/storage-state.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:1f83dff0e749443a18fc78bea65218a71b6ab90de6ad0f94be96b8b3b51d5edd
+  rule_id: RA2
+  file: references/storage-state.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:f574ed610232a708da452b3ad2dc099aeea72ea16fb19ddc4a2a989903541cb5
+  rule_id: TM3
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:432775b0542aaac1b13383b0d3182a2a4255eac81864916a2f23124cba9411c5
+  rule_id: TM3
+  file: references/request-mocking.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:a2a0df4fe53466e273663bd7c5f80015a91672184673e82463776613a5dbb58f
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'
+- hash: sha256:ba627318b276782c890cb7bb04440d6e0f4138316bd24d8d75d1c7e973b6c110
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official Apache-2.0 skill (microsoft/playwright-cli@e21cc1f, 0
+    scripts, tight allowed-tools): MP3 matches security best-practice advice ''Delete
+    state files after automation completes'' in references/storage-state.md:276; AE1
+    reflects partial parse of references/pr-attachments.md (read in full, benign gh
+    pr --attach docs); RP1 matches standard ''npx playwright'' CLI examples.'

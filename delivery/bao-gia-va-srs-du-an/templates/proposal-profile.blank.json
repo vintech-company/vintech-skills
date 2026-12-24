@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "2026.1",
+  "proposalMeta": {
+    "proposalNo": "[CẦN ĐIỀN - SỐ BÁO GIÁ / ĐỀ XUẤT, VD: BG-2026/001]",
+    "documentTitle": "ĐỀ XUẤT KỸ THUẬT, ĐẶC TẢ SRS SƠ BỘ VÀ BẢNG BÁO GIÁ PHẦN MỀM",
+    "projectName": "[CẦN ĐIỀN - TÊN DỰ ÁN / HỆ THỐNG PHẦN MỀM]",
+    "projectPhase": "[CẦN ĐIỀN - GIAI ĐOẠN DỰ ÁN, VD: Giai đoạn 1 — Hệ thống Web Quản trị & API]",
+    "issueDate": "",
+    "issueCity": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ PHÁT HÀNH BÁO GIÁ]",
+    "validDays": 30,
+    "pricingModel": "fixed_price",
+    "currency": "VND",
+    "executiveSummary": "[CẦN ĐIỀN - TÓM TẮT ĐIỀU HÀNH: BÀI TOÁN NGHIỆP VỤ, GIẢI PHÁP ĐỀ XUẤT VÀ GIÁ TRỊ MANG LẠI]",
+    "tmRateCardNote": ""
+  },
+  "client": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ KHÁCH HÀNG / BÊN NHẬN BÁO GIÁ]",
+    "taxOrBudgetCode": "",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ KHÁCH HÀNG]",
+    "contactName": "[CẦN ĐIỀN - HỌ TÊN ĐẦU MỐI NHẬN BÁO GIÁ]",
+    "contactTitle": "[CẦN ĐIỀN - CHỨC VỤ ĐẦU MỐI KHÁCH HÀNG]",
+    "representativeName": "",
+    "representativeTitle": "",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI KHÁCH HÀNG]",
+    "email": "[CẦN ĐIỀN - EMAIL KHÁCH HÀNG]"
+  },
+  "vendor": {
+    "entityType": "enterprise",
+    "name": "[CẦN ĐIỀN - TÊN ĐẦY ĐỦ ĐƠN VỊ PHÁT TRIỂN / PHÁT HÀNH BÁO GIÁ]",
+    "taxOrBudgetCode": "[CẦN ĐIỀN - MÃ SỐ THUẾ ĐƠN VỊ PHÁT TRIỂN]",
+    "address": "[CẦN ĐIỀN - ĐỊA CHỈ TRỤ SỞ ĐƠN VỊ PHÁT TRIỂN]",
+    "representativeName": "[CẦN ĐIỀN - HỌ TÊN NGƯỜI ĐẠI DIỆN KÝ BÁO GIÁ]",
+    "representativeTitle": "[CẦN ĐIỀN - CHỨC VỤ NGƯỜI ĐẠI DIỆN ĐƠN VỊ PHÁT TRIỂN]",
+    "phone": "[CẦN ĐIỀN - SỐ ĐIỆN THOẠI ĐƠN VỊ PHÁT TRIỂN]",
+    "email": "[CẦN ĐIỀN - EMAIL CHÍNH THỨC ĐƠN VỊ PHÁT TRIỂN]",
+    "bankAccountNo": "",
+    "bankName": "",
+    "preparedByName": "",
+    "preparedByPhone": "",
+    "preparedByEmail": ""
+  },
+  "estimation": {
+    "method": "PERT_3_POINT",
+    "hoursPerManDay": 8,
+    "pricingBasis": "role_rates",
+    "blendedDayRateVnd": 0,
+    "contingencyPercent": 15,
+    "contingencyReason": "Dự phòng rủi ro kỹ thuật, xử lý tình huống biên nghiệp vụ khi chốt SRS chi tiết và tích hợp môi trường vận hành (mức khuyến nghị 10%–25%).",
+    "roundingUnitVnd": 100000,
+    "roleAllocation": [
+      {
+        "code": "BA_UI",
+        "name": "Phân tích nghiệp vụ (BA) & Thiết kế UI/UX",
+        "weightPercent": 15,
+        "dayRateVnd": 3000000
+      },
+      {
+        "code": "FE",
+        "name": "Lập trình Giao diện (Frontend)",
+        "weightPercent": 25,
+        "dayRateVnd": 3200000
+      },
+      {
+        "code": "BE",
+        "name": "Lập trình Hệ thống, API & CSDL (Backend)",
+        "weightPercent": 35,
+        "dayRateVnd": 3500000
+      },
+      {
+        "code": "QA",
+        "name": "Kiểm thử chất lượng (QA/Tester & Hỗ trợ UAT)",
+        "weightPercent": 15,
+        "dayRateVnd": 2500000
+      },
+      {
+        "code": "PM_DEVOPS",
+        "name": "Quản lý dự án (PM), DevOps & Triển khai",
+        "weightPercent": 10,
+        "dayRateVnd": 3600000
+      }
+    ]
+  },
+  "srs": {
+    "objective": "[CẦN ĐIỀN - MỤC TIÊU NGHIỆP VỤ VÀ PHẠM VI TỔNG QUÁT CỦA HỆ THỐNG PHẦN MỀM]",
+    "architectureOverview": "[CẦN ĐIỀN - MÔ TẢ KIẾN TRÚC TỔNG THỂ, LUỒNG DỮ LIỆU CHÍNH VÀ MÔ HÌNH TRIỂN KHAI]",
+    "platformTypes": [],
+    "techStack": [],
+    "userRoles": [],
+    "modules": [],
+    "nonFunctionalRequirements": [
+      "[CẦN ĐIỀN - YÊU CẦU HIỆU NĂNG: SỐ NGƯỜI DÙNG ĐỒNG THỜI (CCU), THỜI GIAN PHẢN HỒI MỤC TIÊU]",
+      "Tương thích đầy đủ với các trình duyệt hiện hành (Chrome, Edge, Firefox, Safari) và hiển thị đáp ứng (Responsive).",
+      "Phân quyền truy cập theo vai trò tối thiểu (RBAC) và ghi nhận nhật ký thao tác trọng yếu (Audit Log).",
+      "Mã hóa đường truyền HTTPS/TLS 1.2+, băm mật khẩu một chiều (bcrypt/Argon2), tường lửa và sao lưu dữ liệu tự động định kỳ."
+    ],
+    "acceptanceCriteria": [
+      "Đạt tối thiểu 98% tổng số kịch bản kiểm thử (Test Case) đã thống nhất và 100% kịch bản kiểm thử cho các luồng nghiệp vụ cốt lõi.",
+      "Không còn lỗi nghiêm trọng (Critical/Blocker) hoặc lỗi làm sai lệch dữ liệu nghiệp vụ/tài chính trọng yếu.",
+      "Hệ thống vận hành ổn định trên môi trường Production, cấu hình đầy đủ chứng chỉ SSL và cơ chế sao lưu tự động.",
+      "Bàn giao đầy đủ mã nguồn biên dịch/triển khai thành công theo tài liệu hướng dẫn, bộ tài liệu kỹ thuật (SRS/ERD/API), đào tạo và tài khoản quản trị gốc."
+    ],
+    "deliverables": [
+      "Hệ thống phần mềm hoàn chỉnh đã triển khai và vận hành ổn định trên môi trường vận hành chính thức (Production).",
+      "Toàn bộ mã nguồn (source code) kèm tài liệu hướng dẫn biên dịch, cài đặt và triển khai (build/deploy).",
+      "Tài liệu đặc tả yêu cầu chi tiết (SRS), lược đồ cơ sở dữ liệu (ERD), tài liệu API (nếu có) và báo cáo kiểm thử (Test Report).",
+      "Tài liệu hoặc video hướng dẫn sử dụng và tổ chức đào tạo chuyển giao cho nhân sự vận hành của Khách hàng.",
+      "Toàn bộ thông tin tài khoản quản trị gốc (Admin/Root) theo thỏa thuận hạ tầng của Hợp đồng."
+    ],
+    "exclusions": [
+      "[CẦN ĐIỀN - LIỆT KÊ CÁC HẠNG MỤC LOẠI TRỪ KHỎI BÁO GIÁ, VD: APP MOBILE GIAI ĐOẠN 2, PHÍ DỊCH VỤ SMS/EMAIL BÊN THỨ BA, GIA HẠN HẠ TẦNG TỪ NĂM THỨ 2...]"
+    ],
+    "assumptions": [
+      "Khách hàng cử đầu mối nghiệp vụ có thẩm quyền phối hợp làm rõ yêu cầu, cung cấp biểu mẫu đầu vào và phản hồi duyệt SRS/Demo/UAT đúng thời hạn cam kết.",
+      "Dữ liệu thử nghiệm trong giai đoạn phát triển và UAT sử dụng dữ liệu giả định (Mock Data); dữ liệu thật chỉ được đưa lên môi trường Production sau khi bàn giao tài khoản quản trị.",
+      "Các dịch vụ/API bên thứ ba (nếu tích hợp) do Khách hàng đăng ký tài khoản chính chủ và cung cấp tài liệu kỹ thuật/môi trường Sandbox đúng tiến độ."
+    ],
+    "thirdPartyDependencies": [],
+    "dataAndCompliance": {
+      "usesPersonalData": true,
+      "basicPersonalDataCategories": [
+        "[CẦN ĐIỀN - NHÓM DLCN CƠ BẢN THEO ĐIỀU 3 NĐ 356/2025/NĐ-CP, VD: Họ tên, SĐT, Email, Địa chỉ, Tài khoản đăng nhập]"
+      ],
+      "sensitivePersonalDataCategories": [],
+      "childrenDataInvolved": false,
+      "dataResidency": "vietnam_only",
+      "crossBorderCountries": [],
+      "crossBorderServices": [],
+      "infoSystemSecurityLevel": "Cấp độ 1 hoặc Cấp độ 2 theo quy mô hệ thống (Nghị định 331/2026/NĐ-CP)",
+      "eInvoiceOrETransactionCompliance": false,
+      "eInvoiceOrETransactionNote": ""
+    }
+  },
+  "infrastructureItems": [],
+  "pricingAndVat": {
+    "softwareVatExempt": true,
+    "softwareVatRatePercent": 0,
+    "defaultInfraVatRatePercent": 8,
+    "discountVnd": 0,
+    "discountNote": "",
+    "vatPolicyNote": "Căn cứ Khoản 21 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 và Khoản 13 Điều 4 Nghị định số 181/2025/NĐ-CP, sản phẩm phần mềm và dịch vụ phát triển phần mềm thuộc đối tượng KHÔNG CHỊU THUẾ GTGT (trên hóa đơn ghi KCT). Đối với các hạng mục hạ tầng tách riêng (nếu có): (i) dịch vụ cài đặt, cấu hình CNTT và phí dịch vụ quản trị tên miền không thuộc nhóm viễn thông áp dụng thuế suất giảm 8% đến hết ngày 31/12/2026 theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP (trở lại 10% từ ngày 01/01/2027 nếu không gia hạn); (ii) phí, lệ phí nhà nước đối với tên miền quốc gia .vn thuộc diện KCT; (iii) dịch vụ thuê Cloud Server/VPS/Trung tâm dữ liệu thuộc nhóm dịch vụ viễn thông theo Luật Viễn thông số 24/2023/QH15 và Phụ lục I Nghị định 174/2025/NĐ-CP chịu thuế suất 10%. Hóa đơn điện tử được bóc tách từng dòng thuế suất phù hợp Nghị định 123/2020/NĐ-CP (sửa đổi bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC."
+  },
+  "scheduleAndPayment": {
+    "totalDurationText": "[CẦN ĐIỀN - TỔNG THỜI GIAN TRIỂN KHAI DỰ KIẾN, VD: 12 (mười hai) tuần]",
+    "startTriggerCondition": "Tính từ ngày hai Bên ký Hợp đồng, Khách hàng hoàn tất thanh toán tạm ứng Đợt 1 và bàn giao đầy đủ thông tin, biểu mẫu nghiệp vụ đầu vào.",
+    "deliveryLocation": "[CẦN ĐIỀN - ĐỊA ĐIỂM TRIỂN KHAI VÀ BÀN GIAO, VD: Trụ sở Khách hàng và trực tuyến trên môi trường Production]",
+    "milestones": [],
+    "installments": [],
+    "warrantyMonths": 6,
+    "warrantySummary": "Bảo hành lỗi kỹ thuật mã nguồn miễn phí kể từ ngày ký Biên bản nghiệm thu chính thức (Go-live); tiếp nhận hỗ trợ giờ hành chính (08h00 – 17h00, Thứ Hai đến Thứ Sáu)."
+  },
+  "contractHandoff": {
+    "governingRegime": "commercial",
+    "perspective": "balanced",
+    "disputeForum": "court",
+    "courtLocation": "[CẦN ĐIỀN - TỈNH/THÀNH PHỐ TÒA ÁN CÓ THẨM QUYỀN GIẢI QUYẾT TRANH CHẤP]",
+    "viacPlaceAndLanguage": ""
+  }
+}

@@ -1,0 +1,41 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.14.0
+rules: []
+fingerprints:
+- hash: sha256:d13f6c373f1d0a52c5be27bd0e74cf3790d957515069782cceec6b999839031d
+  rule_id: RP1
+  file: REFERENCE.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    OH1 matches hardcoded SSR dark-mode inline script example with zero user input
+    in rules/rendering-hydration-no-flicker.md:63 & REFERENCE.md:2537; RP1 matches
+    SVG CLI doc example ''npx svgo''; AE1 reflects large REFERENCE.md partial parse.'
+- hash: sha256:a6eacd1097a2e63b0625aa2402b7280aa55eb0c815e71eda4694dadea38a0d47
+  rule_id: RP1
+  file: rules/rendering-svg-precision.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    OH1 matches hardcoded SSR dark-mode inline script example with zero user input
+    in rules/rendering-hydration-no-flicker.md:63 & REFERENCE.md:2537; RP1 matches
+    SVG CLI doc example ''npx svgo''; AE1 reflects large REFERENCE.md partial parse.'
+- hash: sha256:f95f93c2167768a7bf0cb1d7e3490222d681e01d37fa04ba334105137a23909e
+  rule_id: OH1
+  file: REFERENCE.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    OH1 matches hardcoded SSR dark-mode inline script example with zero user input
+    in rules/rendering-hydration-no-flicker.md:63 & REFERENCE.md:2537; RP1 matches
+    SVG CLI doc example ''npx svgo''; AE1 reflects large REFERENCE.md partial parse.'
+- hash: sha256:6c2b57ef32ff1e7e0f6b98e80568c4464f6e159b0598a29a03d98b75fc11d5a2
+  rule_id: OH1
+  file: rules/rendering-hydration-no-flicker.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    OH1 matches hardcoded SSR dark-mode inline script example with zero user input
+    in rules/rendering-hydration-no-flicker.md:63 & REFERENCE.md:2537; RP1 matches
+    SVG CLI doc example ''npx svgo''; AE1 reflects large REFERENCE.md partial parse.'
+- hash: sha256:8722ffbfa56030475802a066185ffa3b829c270efbf48522d855b30f4e09b269
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'Audited official MIT skill (vercel-labs/agent-skills@18e8440, 0 scripts):
+    OH1 matches hardcoded SSR dark-mode inline script example with zero user input
+    in rules/rendering-hydration-no-flicker.md:63 & REFERENCE.md:2537; RP1 matches
+    SVG CLI doc example ''npx svgo''; AE1 reflects large REFERENCE.md partial parse.'
