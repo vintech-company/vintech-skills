@@ -3,8 +3,8 @@
   "repo": "https://github.com/vbc-official/vn-tmdt-compliance.git",
   "branch": "main",
   "sourcePath": "skills/vn-tmdt-compliance",
-  "commit": "3fb4971dd0d4cb997f39a6afcd7d12c30f3fde42",
-  "commitDate": "2026-12-18T17:23:01+07:00",
-  "commitMessage": "docs: add vbc-skill-cli ecosystem link",
-  "syncedAt": "2026-12-23T09:21:03Z"
+  "commit": "900e327e55020d2334eda942d981fc574803a68d",
+  "commitDate": "2026-12-24T21:56:09+07:00",
+  "commitMessage": "Revert to original structure at 75ef134: remove skills/vn-tmdt-compliance/README.md",
+  "syncedAt": "2026-12-26T08:25:39Z"
 }
